@@ -1,0 +1,11 @@
+public class BlueRobot extends Piece{
+    public BlueRobot(boolean player1){
+        super(player1);
+        this.setSign('B');
+    }
+
+    @Override
+    public boolean canMove(Board board, Field start, Field end) {
+        return true;
+    }
+}
