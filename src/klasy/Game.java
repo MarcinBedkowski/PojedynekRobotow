@@ -1,3 +1,38 @@
 public class Game {
-    //tutaj pewnie gracze, plansza, ruchy, logika czyli robienie ruchow i sprawdzanie warunkow
+    private Player[] players;
+    private Board board;
+    private Player turn;
+
+    public void startGame(Player player1, Player player2){
+        this.players=new Player[2];
+        this.players[0]=new Player(true,false);
+        this.players[1]=new Player(false,false);
+        this.board=new Board();
+        this.turn=players[0];
+    }
+
+    public Board getBoard(){
+        return this.board;
+    }
+
+    public boolean playerMove(Player player, int startx, int starty, int endx, int endy){
+        Field startField=board.getField(startx,starty);
+        Field endField=board.getField(endx,endy);
+        Move move=new Move(player,startField,endField);
+        return this.makeMove(player, move);
+    }
+    public boolean makeMove(Player player, Move move){
+        Piece startPiece=move.getStart().getPiece();
+        if(startPiece==null)return false;
+        if(!startPiece.canMove(board,move.getStart(),move.getEnd()))return false;
+        Piece endPiece=move.getEnd().getPiece();
+        if(endPiece!=null){
+            if(startPiece.isPlayer1()== endPiece.isPlayer1())return false;
+        }
+        move.getEnd().setPiece(startPiece);
+        move.getStart().setPiece(null);
+        if(this.turn==players[0])this.turn=players[1];
+        else this.turn=players[0];
+        return true;
+    }
 }

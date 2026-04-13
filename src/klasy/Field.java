@@ -18,6 +18,11 @@ public class Field {
     }
     public void setPiece(Piece piece){
         this.piece=piece;
+        if(piece!=null) {
+            this.setSymbol(piece.getSign());
+        } else{
+            this.setSymbol('0');
+        }
     }
     public int getX(){
         return this.x;
