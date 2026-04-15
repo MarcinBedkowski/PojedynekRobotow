@@ -11,7 +11,9 @@ public class Main {
         int startx,starty,endx,endy;
         while(!game.getShouldEnd()) {
             System.out.println("tura: "+game.getTurn());
+            player2.displayKilledPieces();
             game.getBoard().displayBoard();
+            player1.displayKilledPieces();
             System.out.println("nastepny ruch: (startx, starty, endx, endy)");
             startx = inputReader.nextInt();
             starty = inputReader.nextInt();

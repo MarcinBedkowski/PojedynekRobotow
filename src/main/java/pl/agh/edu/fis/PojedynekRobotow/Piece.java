@@ -28,4 +28,8 @@ public abstract class Piece {
     public char getSign(){
         return this.sign;
     }
+    @Override
+    public String toString(){
+        return "pion zbijany";
+    }
 }

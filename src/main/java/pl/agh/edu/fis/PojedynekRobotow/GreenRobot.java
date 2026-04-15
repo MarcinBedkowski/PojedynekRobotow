@@ -10,6 +10,6 @@ public class GreenRobot extends Piece{
 
     @Override
     public boolean canMove(Board board, Field start, Field end) {
-        return (abs(start.getX()-end.getX())==1&&abs(start.getY()-end.getY())==1);
+        return ((abs(start.getX()-end.getX())==1)&&(abs(start.getY()-end.getY())==1));
     }
 }

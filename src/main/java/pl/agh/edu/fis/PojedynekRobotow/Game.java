@@ -6,10 +6,11 @@ public class Game {
     private Player turn;
     private boolean shouldEnd;
 
+
     public void startGame(Player player1, Player player2){
         this.players=new Player[2];
-        this.players[0]=new Player(true,false);
-        this.players[1]=new Player(false,false);
+        this.players[0]=player1;
+        this.players[1]=player2;
         this.board=new Board();
         this.turn=players[0];
         this.shouldEnd=false;
@@ -34,6 +35,10 @@ public class Game {
         Piece endPiece=move.getEnd().getPiece();
         if(endPiece!=null){
             if(startPiece.isPlayer1()== endPiece.isPlayer1())return false;
+            else{
+                System.out.println(endPiece);
+                player.killPiece(endPiece);
+            }
         }
         if(endPiece instanceof YellowRobot)this.setShouldEnd();
         if(startPiece instanceof YellowRobot){
@@ -55,4 +60,5 @@ public class Game {
     public Player getTurn(){
         return this.turn;
     }
+
 }
