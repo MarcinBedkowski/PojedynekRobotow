@@ -30,10 +30,16 @@ public class Board {
     }
     public void displayBoard(){
         for(int j=0;j<4;j++){
+            System.out.print(" "+j+"  ");
             for(int i=0;i<3;i++){
                 System.out.print(fields[i][j].getSymbol()+" ");
             }
             System.out.println();
         }
+        System.out.print("y/x ");
+        for(int i=0;i<3;i++){
+            System.out.print(i+" ");
+        }
+        System.out.println();
     }
 }

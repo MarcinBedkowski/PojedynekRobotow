@@ -17,5 +17,9 @@ public class Move {
     public Field getEnd(){
         return this.end;
     }
+    @Override
+    public String toString(){
+        return "Ruch gracza "+player+" z ("+getStart().getX()+","+getStart().getY()+") do ("+getEnd().getX()+","+getEnd().getY()+")";
+    }
 
 }

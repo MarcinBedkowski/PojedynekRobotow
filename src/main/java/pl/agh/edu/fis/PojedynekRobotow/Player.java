@@ -13,4 +13,9 @@ public class Player {
     public boolean isAI(){
         return AI;
     }
+    @Override
+    public String toString(){
+        if (this.isSide1())return "Player1";
+        else return "Player2";
+    }
 }

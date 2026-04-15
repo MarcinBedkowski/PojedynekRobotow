@@ -8,6 +8,6 @@ public class BlueRobot extends Piece{
 
     @Override
     public boolean canMove(Board board, Field start, Field end) {
-        return true;
+        return ((this.isPlayer1()&&start.getY()==end.getY()-1)||(!this.isPlayer1()&&start.getY()==end.getY()+1));
     }
 }
