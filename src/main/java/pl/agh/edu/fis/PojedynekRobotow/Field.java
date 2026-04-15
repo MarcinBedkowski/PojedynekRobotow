@@ -1,3 +1,5 @@
+package pl.agh.edu.fis.PojedynekRobotow;
+
 public class Field {
     private Piece piece;
     private int x;

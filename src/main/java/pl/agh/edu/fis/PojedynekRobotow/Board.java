@@ -1,3 +1,5 @@
+package pl.agh.edu.fis.PojedynekRobotow;
+
 public class Board {
     private Field[][] fields;
     public Board(){

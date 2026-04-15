@@ -1,3 +1,5 @@
+package pl.agh.edu.fis.PojedynekRobotow;
+
 public abstract class Piece {
     private boolean player1;
     private boolean alive;

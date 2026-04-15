@@ -1,3 +1,5 @@
+package pl.agh.edu.fis.PojedynekRobotow;
+
 public class Player {
     private boolean side1;
     private boolean AI;

@@ -1,3 +1,5 @@
+package pl.agh.edu.fis.PojedynekRobotow;
+
 public class GreenRobot extends Piece{
     public GreenRobot(boolean player1){
         super(player1);
