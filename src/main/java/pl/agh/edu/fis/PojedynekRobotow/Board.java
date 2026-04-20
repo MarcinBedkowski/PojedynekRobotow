@@ -42,4 +42,7 @@ public class Board {
         }
         System.out.println();
     }
+    static public boolean outOfBounds(int x, int y){
+        return x < 0 || x > 2 || y < 0 || y > 3;
+    }
 }

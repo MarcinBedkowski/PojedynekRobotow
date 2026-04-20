@@ -18,6 +18,8 @@ public class Player {
         return AI;
     }
     public void killPiece(Piece piece){
+
+        piece.changePlayer();
         this.getKilledPieces().add(piece);
     }
     public ArrayList<Piece> getKilledPieces(){

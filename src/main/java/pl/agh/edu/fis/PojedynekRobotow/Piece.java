@@ -28,6 +28,9 @@ public abstract class Piece {
     public char getSign(){
         return this.sign;
     }
+    public void changePlayer(){
+        this.setPlayer1(!this.isPlayer1());
+    }
     @Override
     public String toString(){
         return "pion zbijany";
