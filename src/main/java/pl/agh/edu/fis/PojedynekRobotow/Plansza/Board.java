@@ -8,6 +8,10 @@ import java.util.TreeMap;
 
 public class Board {
 	//private boolean oddTurn = true;
+	public static final int MIN_X = 0;
+	public static final int MAX_X = 3;
+	public static final int MIN_Y = 0;
+	public static final int MAX_Y = 4;
 	private TreeMap<Field, Piece> gameBoard;
 	private ArrayList<Piece> killedPiecesOfSide1;
 	private ArrayList<Piece> killedPiecesOfSide2;
