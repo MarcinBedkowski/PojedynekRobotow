@@ -1,9 +1,9 @@
 package pl.agh.edu.fis.PojedynekRobotow.Plansza;
 
-import pl.agh.edu.fis.PojedynekRobotow.Pionki.Piece;
-import pl.agh.edu.fis.PojedynekRobotow.Pionki.RedRobot;
+import pl.agh.edu.fis.PojedynekRobotow.Pionki.*;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.TreeMap;
 
@@ -23,14 +23,29 @@ public class Board {
 		piecesOfSide1 = new ArrayList<>();
 		piecesOfSide2 = new ArrayList<>();
 
-		gameBoard.put(new BoardField(0,0), RedRobot.get());
-//        gameBoard.put(new BoardField(0,1), YellowRobot.get());
-//        gameBoard.put(new BoardField(0,2), GreenRobot.get());
-//        gameBoard.put(new BoardField(1,1), BlueRobot.get());
-//        gameBoard.put(new BoardField(1,2), BlueRobot.get());
-//        gameBoard.put(new BoardField(0,3), GreenRobot.get());
-//        gameBoard.put(new BoardField(1,3), YellowRobot.get());
-		gameBoard.put(new BoardField(2,3), RedRobot.get());
+
+		//--Tego ma docelowo nie być.--
+		Piece testPiece = new Piece() {
+			@Override
+			public boolean canMove(Move move) {
+				return false;
+			}
+
+			@Override
+			public char getSign() {
+				return 'T';
+			}
+		};
+		//-----------------------------
+
+		gameBoard.put(new BoardField(0,0), testPiece); // Chcemy mieć na przykład RedPiece.get() zamiast testPiece.
+        gameBoard.put(new BoardField(1,0), testPiece);
+        gameBoard.put(new BoardField(2,0), testPiece);
+        gameBoard.put(new BoardField(1,1), testPiece);
+        gameBoard.put(new BoardField(1,2), testPiece);
+        gameBoard.put(new BoardField(0,3), testPiece);
+        gameBoard.put(new BoardField(1,3), testPiece);
+		gameBoard.put(new BoardField(2,3), testPiece);
 
 		piecesOfSide2.add(gameBoard.get(new BoardField(0,0)));
 		piecesOfSide2.add(gameBoard.get(new BoardField(0,1)));
@@ -78,7 +93,52 @@ public class Board {
 
 	@Override
 	public String toString(){
-		return "board";
+		StringBuilder head = new StringBuilder("Zbite piony: ");
+		StringBuilder middle = new StringBuilder();
+		StringBuilder tail = new StringBuilder("Zbite piony: ");
+		char[][] gameBoardImage = new char[MAX_X - MIN_X][MAX_Y - MIN_Y];
+		Piece testedPiece;
+
+		for (int i = MIN_X; i < MAX_X; i++) {
+			Arrays.fill(gameBoardImage[i], '_');
+		}
+
+		for (int i = MIN_X; i < MAX_X; i++){
+			middle.append('\t');
+			middle.append(i);
+		}
+		middle.append('\n');
+
+		for(Field field : gameBoard.keySet()) {
+			testedPiece = gameBoard.get(field);
+			if (field instanceof KilledField) {
+				if (piecesOfSide1.contains(testedPiece)) {
+					tail.append(testedPiece.getSign());
+					tail.append(" ");
+				} else {
+					head.append(testedPiece.getSign());
+					head.append(" ");
+				}
+			} else if (field instanceof BoardField boardField) {
+				gameBoardImage[boardField.getX()][boardField.getY()] = testedPiece.getSign();
+			} else {
+				throw new RuntimeException("Nieznany rodzaj pionka.");
+			}
+		}
+
+		for (int i = MIN_Y; i < MAX_Y; i++) {
+			middle.append(i);
+			middle.append('\t');
+			for (int j = MIN_X; j < MAX_X; j++) {
+				middle.append(gameBoardImage[j][i]);
+				middle.append('\t');
+			}
+			middle.append('\n');
+		}
+		head.append('\n');
+		tail.append('\n');
+
+		return head.toString() + middle.toString() + tail.toString();
 	}
 
 }

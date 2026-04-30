@@ -4,4 +4,5 @@ import pl.agh.edu.fis.PojedynekRobotow.Plansza.Move;
 
 public interface Piece {
 	public boolean canMove(Move move);
+	public char getSign();
 }
