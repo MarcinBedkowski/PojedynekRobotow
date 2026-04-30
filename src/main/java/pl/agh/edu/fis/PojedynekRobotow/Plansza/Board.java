@@ -35,6 +35,11 @@ public class Board {
 			public char getSign() {
 				return 'T';
 			}
+
+			@Override
+			public int getId(){
+				return 0;
+			}
 		};
 		//-----------------------------
 
