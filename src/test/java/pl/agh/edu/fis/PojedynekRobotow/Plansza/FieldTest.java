@@ -15,17 +15,17 @@ class FieldTest {
     void compareTo() {
         fields[0] = new BoardField(2,1);
         fields[1] = new BoardField(1, 2);
-        fields[2] = new KilledField(false, 1);
-        fields[3] = new KilledField(true, 1);
+        fields[2] = new KilledField('B', 1);
+        fields[3] = new KilledField('Y', 1);
         fields[4] = new BoardField(1,1);
-        fields[5] = new KilledField(false, 0);
+        fields[5] = new KilledField('B', 0);
 
-        modelFields[0] = new KilledField(false, 0);
-        modelFields[1] = new KilledField(false, 1);
-        modelFields[2] = new BoardField(1,1);
-        modelFields[3] = new BoardField(1,2);
-        modelFields[4] = new BoardField(2,1);
-        modelFields[5] = new KilledField(true, 1);
+        modelFields[0] = new KilledField('B', 0);
+        modelFields[1] = new KilledField('B', 1);
+        modelFields[2] = new KilledField('Y', 1);
+        modelFields[3] = new BoardField(1,1);
+        modelFields[4] = new BoardField(1,2);
+        modelFields[5] = new BoardField(2,1);
         Arrays.sort(fields);
         assertArrayEquals(modelFields, fields);
     }

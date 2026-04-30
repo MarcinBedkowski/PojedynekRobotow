@@ -3,26 +3,27 @@ package pl.agh.edu.fis.PojedynekRobotow.Plansza;
 import java.util.TreeSet;
 
 public class KilledField implements Field {
-//	private static TreeSet<Field> knownFields = new TreeSet<>(); // Będzie cache
-	private final int index;        //Zamiast tego może będzie char (symbol robota)
-	private final boolean side1;    //i int (id robota)
+	//	private static TreeSet<Field> knownFields = new TreeSet<>(); // Będzie cache
+	private final char pieceSign;
+	private final int pieceId;
 
-	public KilledField(boolean side1, int index){
-		this.index = index;
-		this.side1 = side1;
+	public KilledField(char pieceSign, int pieceId){
+		this.pieceSign = pieceSign;
+		this.pieceId = pieceId;
 	}
 
-	public int getIndex() {return index;}
-	public boolean isSide1() {return side1;}
+	public char getPieceSign() {return pieceSign;}
+	public int getPieceId() {return pieceId;}
+
 	@Override
 	public String toString(){
-		return "<" + side1  + ", " + index + ">";
+		return "<" + pieceSign  + ", " + pieceId + ">";
 	}
 
 	@Override
 	public boolean equals(Object other){
 		if(other == null) return false;
-		if(other instanceof KilledField killedField) return (this.side1 == killedField.side1 && this.index == killedField.index);
+		if(other instanceof KilledField killedField) return (this.pieceSign == killedField.pieceSign && this.pieceId == killedField.pieceId);
 		else return false;
 	}
 
@@ -33,27 +34,15 @@ public class KilledField implements Field {
 		if(this == other){
 			return 0;
 		} else if (other instanceof  KilledField killedField){
-			if(this.side1){
-				if(killedField.side1){
-					return this.index - killedField.index;
-				} else {
-					return 1;
-				}
+			if(this.pieceSign == killedField.pieceSign){
+				return Integer.compare(this.pieceId, killedField.pieceId);
 			} else {
-				if(killedField.side1){
-					return -1;
-				} else {
-					return this.index - killedField.index;
-				}
+				return Character.compare(this.pieceSign, killedField.pieceSign);
 			}
 		} else if (other instanceof BoardField boardField){
-			if(this.side1){
-				return 1;
-			} else {
-				return -1;
-			}
+			return -1;
 		} else {
-			throw new RuntimeException();
+			throw new RuntimeException("Nieznany rodzaj pola.");
 		}
 	}
 }

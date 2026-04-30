@@ -29,28 +29,16 @@ public class BoardField implements Field {
 
 		if(this == other) {
 			return 0;
-		} else if (other instanceof BoardField bField) {
-			if(this.getX() > bField.getX()){
-				return 1;
-			} else if (this.getX() < bField.getX()) {
-				return -1;
+		} else if (other instanceof BoardField boardField) {
+			if (this.x == boardField.x) {
+				return Integer.compare(this.y, boardField.y);
 			} else {
-				if (this.getY() > bField.getY()) {
-					return 1;
-				} else if (this.getY() < bField.getY()) {
-					return -1;
-				} else {
-					return 0;
-				}
+				return Integer.compare(this.x, boardField.x);
 			}
-		} else if (other instanceof KilledField kField){
-			if(kField.isSide1()){
-				return -1;
-			} else {
-				return 1;
-			}
+		} else if (other instanceof KilledField){
+			return 1;
 		} else {
-			throw new RuntimeException();
+			throw new RuntimeException("Nieznany rodzaj pola.");
 		}
 	}
 }
