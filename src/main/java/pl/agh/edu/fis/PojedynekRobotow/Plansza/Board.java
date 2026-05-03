@@ -28,7 +28,7 @@ public class Board {
 		Piece testPiece = new Piece() {
 			@Override
 			public boolean canMove(Move move) {
-				return false;
+				return true;
 			}
 
 			@Override
@@ -40,6 +40,9 @@ public class Board {
 			public int getId(){
 				return 0;
 			}
+
+			@Override
+			public boolean equals(Object obj) {return false; }
 		};
 		//-----------------------------
 
@@ -58,15 +61,18 @@ public class Board {
 		piecesOfSide2.add(gameBoard.get(new BoardField(1,1)));
 
 		piecesOfSide1.add(gameBoard.get(new BoardField(1,2)));
-		piecesOfSide2.add(gameBoard.get(new BoardField(0,3)));
-		piecesOfSide2.add(gameBoard.get(new BoardField(1,3)));
-		piecesOfSide2.add(gameBoard.get(new BoardField(2,3)));
+		piecesOfSide1.add(gameBoard.get(new BoardField(0,3)));
+		piecesOfSide1.add(gameBoard.get(new BoardField(1,3)));
+		piecesOfSide1.add(gameBoard.get(new BoardField(2,3)));
 	}
 
 	public void performMove(Move move, boolean side){
 		validateMove(move, side);
+		Piece startPiece = gameBoard.remove(move.getStart());
+		Piece endPiece = gameBoard.remove(move.getEnd());
 
-
+		gameBoard.put(move.getEnd(), startPiece);
+		if(endPiece != null) gameBoard.put(new KilledField(endPiece.getSign(), endPiece.getId()), endPiece);
 	}
 
 	public void validateMove(Move move, boolean side){
@@ -83,6 +89,8 @@ public class Board {
 		Piece startPiece = gameBoard.get(startField);
 		Collection<Piece> pieces = side ? piecesOfSide1 : piecesOfSide2;
 		if(!pieces.contains(startPiece)) throw new RuntimeException("Nie twój pionek.");
+
+		if(!startPiece.canMove(move)) throw new RuntimeException("Ten pionek nie może wykonać takiego ruchu.");
 
 		if (endField instanceof KilledField) throw new RuntimeException("Ruch ze złego zakresu.");
 		if (endField instanceof BoardField boardField) {

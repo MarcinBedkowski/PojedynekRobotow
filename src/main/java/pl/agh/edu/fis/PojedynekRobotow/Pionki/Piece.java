@@ -6,4 +6,7 @@ public interface Piece {
 	public boolean canMove(Move move);
 	public char getSign();
 	public int getId();
+
+	@Override
+	public boolean equals(Object obj);
 }
