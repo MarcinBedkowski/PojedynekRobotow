@@ -23,7 +23,7 @@ public class EvolvedBlueRobot implements Piece {
         if(count>=2){
             throw new RuntimeException("Można utworzyć maksymalnie 2 instancje");
         }
-        EvolvedBlueRobot newRobot = new EvolvedBlueRobot(count);
+        EvolvedBlueRobot newRobot = new EvolvedBlueRobot(id);
         instances[count]=newRobot;
         count++;
         return newRobot;

@@ -53,9 +53,10 @@ public class Board {
 		List<Piece> opponentPieces = side ? piecesOfSide2 : piecesOfSide1;
 
 		if( (startPiece instanceof BlueRobot) && (move.getStart() instanceof BoardField) && (isEndField(move.getEnd(), side) ) ) {
-			gameBoard.put(move.getEnd(), EvolvedBlueRobot.get(startPiece.getId()));
+			Piece otherStartPiece = EvolvedBlueRobot.get(startPiece.getId());
+			gameBoard.put(move.getEnd(), otherStartPiece);
 			pieces.remove(startPiece);
-			pieces.add(EvolvedBlueRobot.get(startPiece.getId()));
+			pieces.add(otherStartPiece);
 		}else{
 			gameBoard.put(move.getEnd(), startPiece);
 		}
@@ -80,8 +81,8 @@ public class Board {
 			if (isEndField(move.getEnd(), side))
 				if (!canBeKilled(move.getEnd(), side))
 					status = side ? BoardStatus.SIDE1 : BoardStatus.SIDE2;
-				else
-					status = side ? BoardStatus.SIDE2 : BoardStatus.SIDE1;
+//				else
+//					status = side ? BoardStatus.SIDE2 : BoardStatus.SIDE1;
 	}
 
 	public void validateMove(Move move, boolean side){
@@ -179,7 +180,7 @@ public class Board {
 			} else if (field instanceof BoardField boardField) {
 				gameBoardImage[boardField.getX()][boardField.getY()] = testedPiece.getSign();
 			} else {
-				throw new RuntimeException("Nieznany rodzaj pionka.");
+				throw new RuntimeException("Nieznany rodzaj pola.");
 			}
 		}
 

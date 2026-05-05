@@ -23,7 +23,7 @@ public class GreenRobot implements Piece {
         if(count>=2){
             throw new RuntimeException("Można utworzyć maksymalnie 2 instancje");
         }
-        GreenRobot newRobot = new GreenRobot(count);
+        GreenRobot newRobot = new GreenRobot(id);
         instances[count]=newRobot;
         count++;
         return newRobot;

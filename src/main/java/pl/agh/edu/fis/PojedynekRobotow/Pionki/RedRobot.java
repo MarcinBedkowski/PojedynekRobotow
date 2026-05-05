@@ -24,7 +24,7 @@ public class RedRobot implements Piece {
         if(count>=2){
             throw new RuntimeException("Można utworzyć maksymalnie 2 instancje");
         }
-        RedRobot newRobot = new RedRobot(count);
+        RedRobot newRobot = new RedRobot(id);
         instances[count]=newRobot;
         count++;
         return newRobot;

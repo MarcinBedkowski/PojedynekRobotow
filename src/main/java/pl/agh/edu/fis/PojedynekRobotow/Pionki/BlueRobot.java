@@ -23,7 +23,7 @@ public class BlueRobot implements Piece {
         if(count>=2){
             throw new RuntimeException("Można utworzyć maksymalnie 2 instancje");
         }
-        BlueRobot newRobot = new BlueRobot(count);
+        BlueRobot newRobot = new BlueRobot(id);
         instances[count]=newRobot;
         count++;
         return newRobot;

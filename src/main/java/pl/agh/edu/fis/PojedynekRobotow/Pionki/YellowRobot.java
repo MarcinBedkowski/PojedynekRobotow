@@ -23,7 +23,7 @@ public class YellowRobot implements Piece {
         if(count>=2){
             throw new RuntimeException("Można utworzyć maksymalnie 2 instancje");
         }
-        YellowRobot newRobot = new YellowRobot(count);
+        YellowRobot newRobot = new YellowRobot(id);
         instances[count]=newRobot;
         count++;
         return newRobot;
