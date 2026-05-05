@@ -7,12 +7,9 @@ import pl.agh.edu.fis.PojedynekRobotow.Plansza.Move;
 import java.util.Scanner;
 
 public class Human implements Player{
-    Scanner input;
-    Human(){
-        input = new Scanner(System.in);
-    }
     @Override
     public Move getMove(Board board) {
+        Scanner input = new Scanner(System.in);
         System.out.println(board);
         System.out.println("Wykonaj następny ruch: (x1,y1) -> (x2,y2) lub (znak,id) -> (x2,y2)");
         int startx,starty,endx,endy, id;
