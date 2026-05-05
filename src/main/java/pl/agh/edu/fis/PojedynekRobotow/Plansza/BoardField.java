@@ -74,4 +74,6 @@ public class BoardField implements Field {
 			throw new RuntimeException("Nieznany rodzaj pola.");
 		}
 	}
+
+
 }

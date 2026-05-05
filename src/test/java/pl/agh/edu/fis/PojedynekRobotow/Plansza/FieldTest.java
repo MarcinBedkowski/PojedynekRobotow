@@ -4,6 +4,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.Arrays;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -41,5 +42,13 @@ class FieldTest {
         Field field4 = KilledField.of('T',0);
 
         assertSame(field4, field3);
+    }
+
+    @Test
+    void testGetAdjacentFields() {
+        BoardField boardField = BoardField.of(0,0);
+
+        List<Field> adjacent = boardField.getAdjacentFields();
+        assertEquals(8, adjacent.size());
     }
 }

@@ -2,10 +2,7 @@ package pl.agh.edu.fis.PojedynekRobotow.Plansza;
 
 import pl.agh.edu.fis.PojedynekRobotow.Pionki.*;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.TreeMap;
+import java.util.*;
 
 public class Board {
 	//private boolean oddTurn = true;
@@ -50,6 +47,18 @@ public class Board {
 
 		gameBoard.put(move.getEnd(), startPiece);
 		if(endPiece != null) gameBoard.put(KilledField.of(endPiece.getSign(), endPiece.getId()), endPiece);
+
+		if(endPiece instanceof YellowRobot)
+			status = side ? BoardStatus.SIDE1 : BoardStatus.SIDE2;
+
+		if(startPiece instanceof BlueRobot)
+			if(isEndField(move.getEnd(), side))
+				gameBoard.put(move.getEnd(), EvolvedBlueRobot.get(startPiece.getId()));
+
+		if(startPiece instanceof YellowRobot)
+			if(isEndField(move.getEnd(), side))
+				if(!canBeKilled(move.getEnd(), side))
+					status = side ? BoardStatus.SIDE1 : BoardStatus.SIDE2;
 	}
 
 	public void validateMove(Move move, boolean side){
@@ -79,6 +88,37 @@ public class Board {
 			Piece endPiece = gameBoard.get(endField);
 			if (pieces.contains(endPiece)) throw new RuntimeException("Nie można zbić własnego pionka.");
 		}
+	}
+
+	private boolean isEndField(Field field, boolean side) {
+		int endY = side ? MIN_Y : MAX_Y;
+		if (field instanceof BoardField boardField) {
+			if (boardField.getY() == endY)
+				return true;
+			else
+				return false;
+		} else {
+			throw new RuntimeException("Błąd w mechanice rozgrywki.");
+		}
+	}
+
+	private Boolean canBeKilled(Field field, boolean side) {
+        if(field instanceof BoardField boardField){
+			List<Field> threateningFields = boardField.getAdjacentFields();
+
+			for(Field tField : threateningFields) {
+				if(gameBoard.containsKey(tField)) {
+					Piece tPiece = gameBoard.get(tField);
+					List<Piece> enemyPieces = side ? piecesOfSide2 : piecesOfSide1;
+                    if( enemyPieces.contains(tPiece) && tPiece.canMove(new Move(field, tField), side))
+						return true;
+				}
+			}
+		}
+		else
+			throw new RuntimeException("Błąd w logice rozgrywki");
+
+		return false;
 	}
 
 	@Override
