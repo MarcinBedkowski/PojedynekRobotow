@@ -2,10 +2,7 @@ package pl.agh.edu.fis.PojedynekRobotow.Plansza;
 
 import pl.agh.edu.fis.PojedynekRobotow.Pionki.*;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.TreeMap;
+import java.util.*;
 
 public class Board {
 	//private boolean oddTurn = true;
@@ -13,9 +10,9 @@ public class Board {
 	public static final int MAX_X = 3;
 	public static final int MIN_Y = 0;
 	public static final int MAX_Y = 4;
-	private TreeMap<Field, Piece> gameBoard;
-	private ArrayList<Piece> piecesOfSide1;
-	private ArrayList<Piece> piecesOfSide2;
+	private final TreeMap<Field, Piece> gameBoard;
+	private final ArrayList<Piece> piecesOfSide1;
+	private final ArrayList<Piece> piecesOfSide2;
 	private BoardStatus status = BoardStatus.IN_PROGRESS;
 
 	public Board(){
@@ -23,47 +20,24 @@ public class Board {
 		piecesOfSide1 = new ArrayList<>();
 		piecesOfSide2 = new ArrayList<>();
 
+		gameBoard.put(BoardField.of(0,0), RedRobot.get(0));
+        gameBoard.put(BoardField.of(1,0), YellowRobot.get(0));
+        gameBoard.put(BoardField.of(2,0), GreenRobot.get(0));
+        gameBoard.put(BoardField.of(1,1), BlueRobot.get(0));
+        gameBoard.put(BoardField.of(1,2), BlueRobot.get(1));
+        gameBoard.put(BoardField.of(0,3), GreenRobot.get(1));
+        gameBoard.put(BoardField.of(1,3), YellowRobot.get(1));
+		gameBoard.put(BoardField.of(2,3), RedRobot.get(1));
 
-//		//--Tego ma docelowo nie być.--
-//		Piece testPiece = new Piece() {
-//			@Override
-//			public boolean canMove(Move move) {
-//				return true;
-//			}
-//
-//			@Override
-//			public char getSign() {
-//				return 'T';
-//			}
-//
-//			@Override
-//			public int getId(){
-//				return 0;
-//			}
-//
-//			@Override
-//			public boolean equals(Object obj) {return false; }
-//		};
-//		//-----------------------------
+		piecesOfSide2.add(gameBoard.get(BoardField.of(0,0)));
+		piecesOfSide2.add(gameBoard.get(BoardField.of(0,1)));
+		piecesOfSide2.add(gameBoard.get(BoardField.of(0,2)));
+		piecesOfSide2.add(gameBoard.get(BoardField.of(1,1)));
 
-		gameBoard.put(new BoardField(0,0), RedRobot.get(0)); // Chcemy mieć na przykład RedPiece.get() zamiast testPiece.
-        gameBoard.put(new BoardField(1,0), YellowRobot.get(0));
-        gameBoard.put(new BoardField(2,0), GreenRobot.get(0));
-        gameBoard.put(new BoardField(1,1), BlueRobot.get(0));
-        gameBoard.put(new BoardField(1,2), BlueRobot.get(1));
-        gameBoard.put(new BoardField(0,3), GreenRobot.get(1));
-        gameBoard.put(new BoardField(1,3), YellowRobot.get(1));
-		gameBoard.put(new BoardField(2,3), RedRobot.get(1));
-
-		piecesOfSide2.add(gameBoard.get(new BoardField(0,0)));
-		piecesOfSide2.add(gameBoard.get(new BoardField(0,1)));
-		piecesOfSide2.add(gameBoard.get(new BoardField(0,2)));
-		piecesOfSide2.add(gameBoard.get(new BoardField(1,1)));
-
-		piecesOfSide1.add(gameBoard.get(new BoardField(1,2)));
-		piecesOfSide1.add(gameBoard.get(new BoardField(0,3)));
-		piecesOfSide1.add(gameBoard.get(new BoardField(1,3)));
-		piecesOfSide1.add(gameBoard.get(new BoardField(2,3)));
+		piecesOfSide1.add(gameBoard.get(BoardField.of(1,2)));
+		piecesOfSide1.add(gameBoard.get(BoardField.of(0,3)));
+		piecesOfSide1.add(gameBoard.get(BoardField.of(1,3)));
+		piecesOfSide1.add(gameBoard.get(BoardField.of(2,3)));
 	}
 
 	public void performMove(Move move, boolean side){
@@ -72,8 +46,19 @@ public class Board {
 		Piece endPiece = gameBoard.remove(move.getEnd());
 
 		gameBoard.put(move.getEnd(), startPiece);
-		if(endPiece != null) gameBoard.put(new KilledField(endPiece.getSign(), endPiece.getId()), endPiece);
-		//tutaj chyba if(endPiece instanceof EvolvedBlueRobot robot)endPiece=BlueRobot(robot); w srodku
+		if(endPiece != null) gameBoard.put(KilledField.of(endPiece.getSign(), endPiece.getId()), endPiece);
+
+		if(endPiece instanceof YellowRobot)
+			status = side ? BoardStatus.SIDE1 : BoardStatus.SIDE2;
+
+		if(startPiece instanceof BlueRobot)
+			if(isEndField(move.getEnd(), side))
+				gameBoard.put(move.getEnd(), EvolvedBlueRobot.get(startPiece.getId()));
+
+		if(startPiece instanceof YellowRobot)
+			if(isEndField(move.getEnd(), side))
+				if(!canBeKilled(move.getEnd(), side))
+					status = side ? BoardStatus.SIDE1 : BoardStatus.SIDE2;
 	}
 
 	public void validateMove(Move move, boolean side){
@@ -103,6 +88,37 @@ public class Board {
 			Piece endPiece = gameBoard.get(endField);
 			if (pieces.contains(endPiece)) throw new RuntimeException("Nie można zbić własnego pionka.");
 		}
+	}
+
+	private boolean isEndField(Field field, boolean side) {
+		int endY = side ? MIN_Y : MAX_Y;
+		if (field instanceof BoardField boardField) {
+			if (boardField.getY() == endY)
+				return true;
+			else
+				return false;
+		} else {
+			throw new RuntimeException("Błąd w mechanice rozgrywki.");
+		}
+	}
+
+	private Boolean canBeKilled(Field field, boolean side) {
+        if(field instanceof BoardField boardField){
+			List<Field> threateningFields = boardField.getAdjacentFields();
+
+			for(Field tField : threateningFields) {
+				if(gameBoard.containsKey(tField)) {
+					Piece tPiece = gameBoard.get(tField);
+					List<Piece> enemyPieces = side ? piecesOfSide2 : piecesOfSide1;
+                    if( enemyPieces.contains(tPiece) && tPiece.canMove(new Move(field, tField), side))
+						return true;
+				}
+			}
+		}
+		else
+			throw new RuntimeException("Błąd w logice rozgrywki");
+
+		return false;
 	}
 
 	@Override

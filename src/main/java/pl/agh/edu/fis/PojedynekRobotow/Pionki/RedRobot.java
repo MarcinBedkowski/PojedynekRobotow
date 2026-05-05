@@ -43,7 +43,7 @@ public class RedRobot implements Piece {
     public boolean canMove(Move move, boolean side) {
         if(move.getStart() instanceof BoardField start) {
             if(move.getEnd() instanceof BoardField end){
-                return (abs(start.getX() - end.getX()) == 1 || abs(start.getY() - end.getY()) == 1);
+                return (abs(start.getX() - end.getX()) == 1 ^ abs(start.getY() - end.getY()) == 1);
             } else return false;
         } else return true;
     }

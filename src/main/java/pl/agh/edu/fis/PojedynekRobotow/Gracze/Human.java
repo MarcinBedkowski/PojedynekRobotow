@@ -19,13 +19,13 @@ public class Human implements Player{
             starty=input.nextInt();
             endx=input.nextInt();
             endy= input.nextInt();
-            return new Move(new BoardField(startx,starty), new BoardField(endx,endy));
+            return new Move(BoardField.of(startx,starty), BoardField.of(endx,endy));
         } else{
             sign=input.next().charAt(0);
             id=input.nextInt();
             endx=input.nextInt();
             endy=input.nextInt();
-            return new Move(new KilledField(sign,id),new BoardField(endx,endy));
+            return new Move(KilledField.of(sign,id),BoardField.of(endx,endy));
         }
     }
 }
