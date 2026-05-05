@@ -73,6 +73,7 @@ public class Board {
 
 		gameBoard.put(move.getEnd(), startPiece);
 		if(endPiece != null) gameBoard.put(new KilledField(endPiece.getSign(), endPiece.getId()), endPiece);
+		//tutaj chyba if(endPiece instanceof EvolvedBlueRobot robot)endPiece=BlueRobot(robot); w srodku
 	}
 
 	public void validateMove(Move move, boolean side){

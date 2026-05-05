@@ -11,7 +11,7 @@ public class Human implements Player{
     public Move getMove(Board board) {
         Scanner input = new Scanner(System.in);
         System.out.println(board);
-        System.out.println("Wykonaj następny ruch: (x1,y1) -> (x2,y2) lub (znak) -> (x2,y2)");
+        System.out.println("Wykonaj następny ruch: (x1,y1) -> (x2,y2) lub (znak,id) -> (x2,y2)");
         int startx,starty,endx,endy,id;
         char sign;
         if(input.hasNextInt()){

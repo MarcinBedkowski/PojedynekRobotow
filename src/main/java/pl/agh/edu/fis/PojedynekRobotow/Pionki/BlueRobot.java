@@ -9,13 +9,16 @@ public class BlueRobot implements Piece {
     private static final BlueRobot[] instances=new BlueRobot[2];
     private static int count=0;
     private final int id;
-    private char sign;
-    private boolean evolved;
+    private final char sign;
 
     private BlueRobot(int id){
         this.id=id;
         this.sign='B';
-        this.evolved=false;
+    }
+
+    public BlueRobot(EvolvedBlueRobot robot){
+        this.id=robot.getId();
+        this.sign='B';
     }
 
     public static BlueRobot get(int id){
@@ -39,21 +42,13 @@ public class BlueRobot implements Piece {
     public int getId(){
         return this.id;
     }
-
-    public void evolve(){
-        this.evolved=true;
-        this.sign='E';
-    }
+    public static int getCount(){return count;}
 
     @Override
     public boolean canMove(Move move, boolean side) {
         if(move.getStart() instanceof BoardField start) {
             if(move.getEnd() instanceof BoardField end){
-                if(!evolved) {
-                    return ((side && start.getY() == end.getY() + 1) || (!side && start.getY() == end.getY() - 1));
-                } else{
-                    return (abs(start.getX()-end.getX())==1||abs(start.getY()-end.getY())==1)||(side&&start.getY()==end.getY()+1&&abs(start.getX()-end.getX())==1)||(!side&&start.getY()==end.getY()-1&&abs(start.getX()-end.getX())==1);
-                }
+                return ((side && start.getY() == end.getY() + 1) || (!side && start.getY() == end.getY() - 1));
             } else return false;
         } else return true;
     }
