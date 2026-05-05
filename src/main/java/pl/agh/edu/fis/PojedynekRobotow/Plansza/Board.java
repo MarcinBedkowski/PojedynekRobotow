@@ -52,28 +52,25 @@ public class Board {
 		List<Piece> pieces = side ? piecesOfSide1 : piecesOfSide2;
 		List<Piece> opponentPieces = side ? piecesOfSide2 : piecesOfSide1;
 
-		if(startPiece instanceof BlueRobot){
-			if(move.getStart() instanceof BoardField){
-				if(isEndField(move.getEnd(), side)){
-					//gameBoard.put(move.getEnd(), EvolvedBlueRobot.get(startPiece.getId()));
-//					pieces.remove(startPiece);
-//					pieces.add(EvolvedBlueRobot.get(startPiece.getId()));
-					System.out.println("Ewolucja.");
-					gameBoard.put(move.getEnd(), startPiece);
-				} else {
-					gameBoard.put(move.getEnd(), startPiece);
-				}
-			}else {
-				gameBoard.put(move.getEnd(), startPiece);
-			}
+		if( (startPiece instanceof BlueRobot) && (move.getStart() instanceof BoardField) && (isEndField(move.getEnd(), side) ) ) {
+			gameBoard.put(move.getEnd(), EvolvedBlueRobot.get(startPiece.getId()));
+			pieces.remove(startPiece);
+			pieces.add(EvolvedBlueRobot.get(startPiece.getId()));
 		}else{
 			gameBoard.put(move.getEnd(), startPiece);
 		}
 
 		if(endPiece != null) {
-			gameBoard.put(KilledField.of(endPiece.getSign(), endPiece.getId()), endPiece);
-			opponentPieces.remove(endPiece);
-			pieces.add(endPiece);
+			if(endPiece instanceof EvolvedBlueRobot) {
+				Piece otherEndPiece = BlueRobot.get(endPiece.getId());
+				gameBoard.put(KilledField.of(otherEndPiece.getSign(), otherEndPiece.getId()), otherEndPiece);
+				opponentPieces.remove(endPiece);
+				pieces.add(otherEndPiece);
+			} else {
+				gameBoard.put(KilledField.of(endPiece.getSign(), endPiece.getId()), endPiece);
+				opponentPieces.remove(endPiece);
+				pieces.add(endPiece);
+			}
 		}
 
 		if(endPiece instanceof YellowRobot)
