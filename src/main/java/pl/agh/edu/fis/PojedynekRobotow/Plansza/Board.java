@@ -2,6 +2,7 @@ package pl.agh.edu.fis.PojedynekRobotow.Plansza;
 
 import pl.agh.edu.fis.PojedynekRobotow.Pionki.*;
 
+import java.lang.classfile.attribute.SourceFileAttribute;
 import java.util.*;
 
 public class Board {
@@ -78,17 +79,12 @@ public class Board {
 		if(endPiece instanceof YellowRobot)
 			status = side ? BoardStatus.SIDE1 : BoardStatus.SIDE2;
 
-		if(startPiece instanceof BlueRobot)
-			if(move.getStart() instanceof BoardField)
-				if(isEndField(move.getEnd(), side)) {
-					//gameBoard.put(move.getEnd(), EvolvedBlueRobot.get(startPiece.getId()));
-
-				}
-
 		if(startPiece instanceof YellowRobot)
-			if(isEndField(move.getEnd(), side))
-				if(!canBeKilled(move.getEnd(), side))
+			if (isEndField(move.getEnd(), side))
+				if (!canBeKilled(move.getEnd(), side))
 					status = side ? BoardStatus.SIDE1 : BoardStatus.SIDE2;
+				else
+					status = side ? BoardStatus.SIDE2 : BoardStatus.SIDE1;
 	}
 
 	public void validateMove(Move move, boolean side){
