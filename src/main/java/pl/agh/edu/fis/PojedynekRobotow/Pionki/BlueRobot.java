@@ -5,7 +5,9 @@ import pl.agh.edu.fis.PojedynekRobotow.Plansza.Move;
 
 import static java.lang.Math.abs;
 
-public class BlueRobot extends BlueInstances {
+public class BlueRobot implements Piece {
+    private static final BlueRobot[] instances=new BlueRobot[2];
+    private static int count=0;
     private final int id;
     private final char sign;
 
@@ -14,21 +16,16 @@ public class BlueRobot extends BlueInstances {
         this.sign='B';
     }
 
-    public BlueRobot(EvolvedBlueRobot robot){
-        this.id=robot.getId();
-        this.sign='B';
-    }
-
     public static BlueRobot get(int id){
-        for(int i=0;i<BlueInstances.count;i++){
-            if(BlueInstances.instances[i].getId()==id&&BlueInstances.instances[i] instanceof BlueRobot) return (BlueRobot)BlueInstances.instances[i];
+        for(int i=0;i<count;i++){
+            if(instances[i].id==id)return instances[i];
         }
-        if(BlueInstances.count>=2){
+        if(count>=2){
             throw new RuntimeException("Można utworzyć maksymalnie 2 instancje");
         }
-        BlueRobot newRobot = new BlueRobot(BlueInstances.count);
-        BlueInstances.instances[BlueInstances.count]=newRobot;
-        BlueInstances.count++;
+        BlueRobot newRobot = new BlueRobot(count);
+        instances[count]=newRobot;
+        count++;
         return newRobot;
 
     }
@@ -42,7 +39,7 @@ public class BlueRobot extends BlueInstances {
     }
 
     @Override
-    public boolean canMove(Move move, boolean side) {
+    public boolean canMove(Move move,boolean side) {
         if(move.getStart() instanceof BoardField start) {
             if(move.getEnd() instanceof BoardField end){
                 return ((side && start.getY() == end.getY() + 1) || (!side && start.getY() == end.getY() - 1));
