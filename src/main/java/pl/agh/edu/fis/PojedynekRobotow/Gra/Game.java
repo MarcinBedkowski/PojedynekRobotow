@@ -3,6 +3,7 @@ package pl.agh.edu.fis.PojedynekRobotow.Gra;
 import pl.agh.edu.fis.PojedynekRobotow.Gracze.Human;
 import pl.agh.edu.fis.PojedynekRobotow.Gracze.Player;
 import pl.agh.edu.fis.PojedynekRobotow.Plansza.Board;
+import pl.agh.edu.fis.PojedynekRobotow.Plansza.BoardStatus;
 import pl.agh.edu.fis.PojedynekRobotow.Plansza.Move;
 
 public class Game {
@@ -23,16 +24,23 @@ public class Game {
 
     public void playOut(boolean firstTurn){
         boolean turn=firstTurn;
-        while(true){
-            if(turn){
-                Move move=Game.get().player1.getMove(this.board);
-                this.board.performMove(move,turn);
-            } else{
-                Move move=Game.get().player2.getMove(this.board);
-                this.board.performMove(move,turn);
+		Move move;
+        while(board.getStatus() == BoardStatus.IN_PROGRESS){
+			System.out.println("Strona " + (turn ? "pierwsza." : "druga."));
+            try {
+                if (turn) {
+					move = Game.get().player1.getMove(this.board);
+                } else {
+                    move = Game.get().player2.getMove(this.board);
+                }
+				this.board.performMove(move, turn);
+                turn = !turn;
+            } catch(RuntimeException e) {
+                System.out.println(e.getMessage());
             }
-            turn=!turn;
         }
+
+		System.out.println("Wygrywa strona " + (board.getStatus() == BoardStatus.SIDE1 ? "pierwsza." : "druga."));
     }
 
     public static void main(String[] args){

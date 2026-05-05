@@ -30,8 +30,8 @@ public class Board {
 		gameBoard.put(BoardField.of(2,3), RedRobot.get(1));
 
 		piecesOfSide2.add(gameBoard.get(BoardField.of(0,0)));
-		piecesOfSide2.add(gameBoard.get(BoardField.of(0,1)));
-		piecesOfSide2.add(gameBoard.get(BoardField.of(0,2)));
+		piecesOfSide2.add(gameBoard.get(BoardField.of(1,0)));
+		piecesOfSide2.add(gameBoard.get(BoardField.of(2,0)));
 		piecesOfSide2.add(gameBoard.get(BoardField.of(1,1)));
 
 		piecesOfSide1.add(gameBoard.get(BoardField.of(1,2)));
@@ -40,20 +40,50 @@ public class Board {
 		piecesOfSide1.add(gameBoard.get(BoardField.of(2,3)));
 	}
 
+	public BoardStatus getStatus() {
+		return status;
+	}
+
 	public void performMove(Move move, boolean side){
 		validateMove(move, side);
 		Piece startPiece = gameBoard.remove(move.getStart());
 		Piece endPiece = gameBoard.remove(move.getEnd());
+		List<Piece> pieces = side ? piecesOfSide1 : piecesOfSide2;
+		List<Piece> opponentPieces = side ? piecesOfSide2 : piecesOfSide1;
 
-		gameBoard.put(move.getEnd(), startPiece);
-		if(endPiece != null) gameBoard.put(KilledField.of(endPiece.getSign(), endPiece.getId()), endPiece);
+		if(startPiece instanceof BlueRobot){
+			if(move.getStart() instanceof BoardField){
+				if(isEndField(move.getEnd(), side)){
+					//gameBoard.put(move.getEnd(), EvolvedBlueRobot.get(startPiece.getId()));
+//					pieces.remove(startPiece);
+//					pieces.add(EvolvedBlueRobot.get(startPiece.getId()));
+					System.out.println("Ewolucja.");
+					gameBoard.put(move.getEnd(), startPiece);
+				} else {
+					gameBoard.put(move.getEnd(), startPiece);
+				}
+			}else {
+				gameBoard.put(move.getEnd(), startPiece);
+			}
+		}else{
+			gameBoard.put(move.getEnd(), startPiece);
+		}
+
+		if(endPiece != null) {
+			gameBoard.put(KilledField.of(endPiece.getSign(), endPiece.getId()), endPiece);
+			opponentPieces.remove(endPiece);
+			pieces.add(endPiece);
+		}
 
 		if(endPiece instanceof YellowRobot)
 			status = side ? BoardStatus.SIDE1 : BoardStatus.SIDE2;
 
 		if(startPiece instanceof BlueRobot)
-			if(isEndField(move.getEnd(), side))
-				gameBoard.put(move.getEnd(), EvolvedBlueRobot.get(startPiece.getId()));
+			if(move.getStart() instanceof BoardField)
+				if(isEndField(move.getEnd(), side)) {
+					//gameBoard.put(move.getEnd(), EvolvedBlueRobot.get(startPiece.getId()));
+
+				}
 
 		if(startPiece instanceof YellowRobot)
 			if(isEndField(move.getEnd(), side))
@@ -78,6 +108,10 @@ public class Board {
 
 		if(!startPiece.canMove(move, side)) throw new RuntimeException("Ten pionek nie może wykonać takiego ruchu.");
 
+		if(startField instanceof KilledField)
+			if(gameBoard.containsKey(endField))
+				throw new RuntimeException("Pole zajęte.");
+
 		if (endField instanceof KilledField) throw new RuntimeException("Ruch ze złego zakresu.");
 		if (endField instanceof BoardField boardField) {
 			if (boardField.getX() < MIN_X || boardField.getX() > MAX_X) throw new RuntimeException("Ruch ze złego zakresu.");
@@ -91,7 +125,7 @@ public class Board {
 	}
 
 	private boolean isEndField(Field field, boolean side) {
-		int endY = side ? MIN_Y : MAX_Y;
+		int endY = side ? MIN_Y : (MAX_Y-1);
 		if (field instanceof BoardField boardField) {
 			if (boardField.getY() == endY)
 				return true;
@@ -143,10 +177,10 @@ public class Board {
 			testedPiece = gameBoard.get(field);
 			if (field instanceof KilledField) {
 				if (piecesOfSide1.contains(testedPiece)) {
-					tail.append(testedPiece.getSign());
+					tail.append(field);
 					tail.append(" ");
 				} else {
-					head.append(testedPiece.getSign());
+					head.append(field);
 					head.append(" ");
 				}
 			} else if (field instanceof BoardField boardField) {
