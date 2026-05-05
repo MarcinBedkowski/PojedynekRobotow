@@ -39,7 +39,7 @@ public class YellowRobot implements Piece {
     }
 
     @Override
-    public boolean canMove(Move move) {
+    public boolean canMove(Move move, boolean side) {
         if(move.getStart() instanceof BoardField start) {
             if(move.getEnd() instanceof BoardField end){
                 return abs(start.getX() - end.getX()) < 2 && abs(start.getY() - end.getY()) < 2 && (start != end);

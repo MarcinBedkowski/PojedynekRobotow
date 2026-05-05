@@ -90,7 +90,7 @@ public class Board {
 		Collection<Piece> pieces = side ? piecesOfSide1 : piecesOfSide2;
 		if(!pieces.contains(startPiece)) throw new RuntimeException("Nie twój pionek.");
 
-		if(!startPiece.canMove(move)) throw new RuntimeException("Ten pionek nie może wykonać takiego ruchu.");
+		if(!startPiece.canMove(move, side)) throw new RuntimeException("Ten pionek nie może wykonać takiego ruchu.");
 
 		if (endField instanceof KilledField) throw new RuntimeException("Ruch ze złego zakresu.");
 		if (endField instanceof BoardField boardField) {

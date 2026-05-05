@@ -46,17 +46,14 @@ public class BlueRobot implements Piece {
     }
 
     @Override
-    public boolean canMove(Move move) {
+    public boolean canMove(Move move, boolean side) {
         if(move.getStart() instanceof BoardField start) {
             if(move.getEnd() instanceof BoardField end){
-                /*
                 if(!evolved) {
-                    //return ((this.isPlayer1() && start.getY() == end.getY() + 1) || (!this.isPlayer1() && start.getY() == end.getY() - 1));
+                    return ((side && start.getY() == end.getY() + 1) || (!side && start.getY() == end.getY() - 1));
                 } else{
-                    return (abs(start.getX()-end.getX())==1||abs(start.getY()-end.getY())==1)||(this.isPlayer1()&&start.getY()==end.getY()+1&&abs(start.getX()-end.getX())==1)||(!this.isPlayer1()&&start.getY()==end.getY()-1&&abs(start.getX()-end.getX())==1);
+                    return (abs(start.getX()-end.getX())==1||abs(start.getY()-end.getY())==1)||(side&&start.getY()==end.getY()+1&&abs(start.getX()-end.getX())==1)||(!side&&start.getY()==end.getY()-1&&abs(start.getX()-end.getX())==1);
                 }
-                */
-                return true;
             } else return false;
         } else return true;
     }
