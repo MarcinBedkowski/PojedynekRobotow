@@ -13,20 +13,33 @@ class FieldTest {
 
     @Test
     void compareTo() {
-        fields[0] = new BoardField(2,1);
-        fields[1] = new BoardField(1, 2);
-        fields[2] = new KilledField('B', 1);
-        fields[3] = new KilledField('Y', 1);
-        fields[4] = new BoardField(1,1);
-        fields[5] = new KilledField('B', 0);
+        fields[0] = BoardField.of(2,1);
+        fields[1] = BoardField.of(1, 2);
+        fields[2] = KilledField.of('B', 1);
+        fields[3] = KilledField.of('Y', 1);
+        fields[4] = BoardField.of(1,1);
+        fields[5] = KilledField.of('B', 0);
 
-        modelFields[0] = new KilledField('B', 0);
-        modelFields[1] = new KilledField('B', 1);
-        modelFields[2] = new KilledField('Y', 1);
-        modelFields[3] = new BoardField(1,1);
-        modelFields[4] = new BoardField(1,2);
-        modelFields[5] = new BoardField(2,1);
+        modelFields[0] = KilledField.of('B', 0);
+        modelFields[1] = KilledField.of('B', 1);
+        modelFields[2] = KilledField.of('Y', 1);
+        modelFields[3] = BoardField.of(1,1);
+        modelFields[4] = BoardField.of(1,2);
+        modelFields[5] = BoardField.of(2,1);
         Arrays.sort(fields);
         assertArrayEquals(modelFields, fields);
+    }
+
+    @Test
+    void testOf() {
+        Field field1 = BoardField.of(0,0);
+        Field field2 = BoardField.of(0,0);
+
+        assertSame(field2, field1);
+
+        Field field3 = KilledField.of('T',0);
+        Field field4 = KilledField.of('T',0);
+
+        assertSame(field4, field3);
     }
 }

@@ -13,9 +13,9 @@ public class Board {
 	public static final int MAX_X = 3;
 	public static final int MIN_Y = 0;
 	public static final int MAX_Y = 4;
-	private TreeMap<Field, Piece> gameBoard;
-	private ArrayList<Piece> piecesOfSide1;
-	private ArrayList<Piece> piecesOfSide2;
+	private final TreeMap<Field, Piece> gameBoard;
+	private final ArrayList<Piece> piecesOfSide1;
+	private final ArrayList<Piece> piecesOfSide2;
 	private BoardStatus status = BoardStatus.IN_PROGRESS;
 
 	public Board(){
@@ -23,47 +23,24 @@ public class Board {
 		piecesOfSide1 = new ArrayList<>();
 		piecesOfSide2 = new ArrayList<>();
 
+		gameBoard.put(BoardField.of(0,0), RedRobot.get(0));
+        gameBoard.put(BoardField.of(1,0), YellowRobot.get(0));
+        gameBoard.put(BoardField.of(2,0), GreenRobot.get(0));
+        gameBoard.put(BoardField.of(1,1), BlueRobot.get(0));
+        gameBoard.put(BoardField.of(1,2), BlueRobot.get(1));
+        gameBoard.put(BoardField.of(0,3), GreenRobot.get(1));
+        gameBoard.put(BoardField.of(1,3), YellowRobot.get(1));
+		gameBoard.put(BoardField.of(2,3), RedRobot.get(1));
 
-//		//--Tego ma docelowo nie być.--
-//		Piece testPiece = new Piece() {
-//			@Override
-//			public boolean canMove(Move move) {
-//				return true;
-//			}
-//
-//			@Override
-//			public char getSign() {
-//				return 'T';
-//			}
-//
-//			@Override
-//			public int getId(){
-//				return 0;
-//			}
-//
-//			@Override
-//			public boolean equals(Object obj) {return false; }
-//		};
-//		//-----------------------------
+		piecesOfSide2.add(gameBoard.get(BoardField.of(0,0)));
+		piecesOfSide2.add(gameBoard.get(BoardField.of(0,1)));
+		piecesOfSide2.add(gameBoard.get(BoardField.of(0,2)));
+		piecesOfSide2.add(gameBoard.get(BoardField.of(1,1)));
 
-		gameBoard.put(new BoardField(0,0), RedRobot.get(0)); // Chcemy mieć na przykład RedPiece.get() zamiast testPiece.
-        gameBoard.put(new BoardField(1,0), YellowRobot.get(0));
-        gameBoard.put(new BoardField(2,0), GreenRobot.get(0));
-        gameBoard.put(new BoardField(1,1), BlueRobot.get(0));
-        gameBoard.put(new BoardField(1,2), BlueRobot.get(1));
-        gameBoard.put(new BoardField(0,3), GreenRobot.get(1));
-        gameBoard.put(new BoardField(1,3), YellowRobot.get(1));
-		gameBoard.put(new BoardField(2,3), RedRobot.get(1));
-
-		piecesOfSide2.add(gameBoard.get(new BoardField(0,0)));
-		piecesOfSide2.add(gameBoard.get(new BoardField(0,1)));
-		piecesOfSide2.add(gameBoard.get(new BoardField(0,2)));
-		piecesOfSide2.add(gameBoard.get(new BoardField(1,1)));
-
-		piecesOfSide1.add(gameBoard.get(new BoardField(1,2)));
-		piecesOfSide1.add(gameBoard.get(new BoardField(0,3)));
-		piecesOfSide1.add(gameBoard.get(new BoardField(1,3)));
-		piecesOfSide1.add(gameBoard.get(new BoardField(2,3)));
+		piecesOfSide1.add(gameBoard.get(BoardField.of(1,2)));
+		piecesOfSide1.add(gameBoard.get(BoardField.of(0,3)));
+		piecesOfSide1.add(gameBoard.get(BoardField.of(1,3)));
+		piecesOfSide1.add(gameBoard.get(BoardField.of(2,3)));
 	}
 
 	public void performMove(Move move, boolean side){
@@ -72,7 +49,7 @@ public class Board {
 		Piece endPiece = gameBoard.remove(move.getEnd());
 
 		gameBoard.put(move.getEnd(), startPiece);
-		if(endPiece != null) gameBoard.put(new KilledField(endPiece.getSign(), endPiece.getId()), endPiece);
+		if(endPiece != null) gameBoard.put(KilledField.of(endPiece.getSign(), endPiece.getId()), endPiece);
 	}
 
 	public void validateMove(Move move, boolean side){

@@ -3,11 +3,23 @@ package pl.agh.edu.fis.PojedynekRobotow.Plansza;
 import java.util.TreeSet;
 
 public class KilledField implements Field {
-	//	private static TreeSet<Field> knownFields = new TreeSet<>(); // Będzie cache
+	private static TreeSet<KilledField> knownKilledFields = new TreeSet<>();
 	private final char pieceSign;
 	private final int pieceId;
 
-	public KilledField(char pieceSign, int pieceId){
+	public static KilledField of(char pieceSign, int pieceId) {
+		for(KilledField killedField : knownKilledFields) {
+			if(killedField.pieceSign == pieceSign && killedField.pieceId == pieceId) {
+				return killedField;
+			}
+		}
+
+		KilledField newKilledField = new KilledField(pieceSign, pieceId);
+		knownKilledFields.add(newKilledField);
+		return newKilledField;
+	}
+
+	private KilledField(char pieceSign, int pieceId){
 		this.pieceSign = pieceSign;
 		this.pieceId = pieceId;
 	}

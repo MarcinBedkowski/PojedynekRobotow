@@ -24,11 +24,11 @@ class BoardTest {
 	void testPerformMove1() {
 		Board board = new Board();
 
-		Move move1 = new Move(new BoardField(1, 3), new BoardField(1, 2));
-		Move move2 = new Move(new BoardField(1, 3), new KilledField('T', 0));
-		Move move3 = new Move(new BoardField(4, 4), new BoardField(1, 1));
-		Move move4 = new Move(new BoardField(1, 3), new BoardField(4, 4));
-		Move move5 = new Move(new BoardField(1, 1), new BoardField(1, 2));
+		Move move1 = new Move(BoardField.of(1, 3), BoardField.of(1, 2));
+		Move move2 = new Move(BoardField.of(1, 3), KilledField.of('T', 0));
+		Move move3 = new Move(BoardField.of(4, 4), BoardField.of(1, 1));
+		Move move4 = new Move(BoardField.of(1, 3), BoardField.of(4, 4));
+		Move move5 = new Move(BoardField.of(1, 1), BoardField.of(1, 2));
 
 		assertThrows(RuntimeException.class, () -> board.performMove(move1, true));
 		assertThrows(RuntimeException.class, () -> board.performMove(move2, true));
@@ -42,13 +42,11 @@ class BoardTest {
 	void testPerformMove2() {
 		Board board = new Board();
 
-		Move move1 = new Move(new BoardField(1,2), new BoardField(1,1));
-		Move move2 = new Move(new BoardField(1,3), new KilledField('T', 0));
-		Move move3 = new Move(new BoardField(4,4), new BoardField(1,1));
-		Move move4 = new Move(new BoardField(1,3), new BoardField(4,4));
-		Move move5 = new Move(new BoardField(1,1), new BoardField(1,2));
-
-
+		Move move1 = new Move(BoardField.of(1,2), BoardField.of(1,1));
+		Move move2 = new Move(BoardField.of(1,3), KilledField.of('T', 0));
+		Move move3 = new Move(BoardField.of(4,4), BoardField.of(1,1));
+		Move move4 = new Move(BoardField.of(1,3), BoardField.of(4,4));
+		Move move5 = new Move(BoardField.of(1,1), BoardField.of(1,2));
 
 		assertDoesNotThrow(()->board.performMove(move1, true));
 		assertThrows(RuntimeException.class, ()->board.performMove(move2, true));
