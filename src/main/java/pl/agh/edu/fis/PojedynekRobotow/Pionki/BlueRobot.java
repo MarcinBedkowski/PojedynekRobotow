@@ -5,9 +5,7 @@ import pl.agh.edu.fis.PojedynekRobotow.Plansza.Move;
 
 import static java.lang.Math.abs;
 
-public class BlueRobot implements Piece {
-    private static final BlueRobot[] instances=new BlueRobot[2];
-    private static int count=0;
+public class BlueRobot extends BlueInstances {
     private final int id;
     private final char sign;
 
@@ -22,15 +20,15 @@ public class BlueRobot implements Piece {
     }
 
     public static BlueRobot get(int id){
-        for(int i=0;i<count;i++){
-            if(instances[i].id==id)return instances[i];
+        for(int i=0;i<BlueInstances.count;i++){
+            if(BlueInstances.instances[i].getId()==id&&BlueInstances.instances[i] instanceof BlueRobot) return (BlueRobot)BlueInstances.instances[i];
         }
-        if(count>=2){
+        if(BlueInstances.count>=2){
             throw new RuntimeException("Można utworzyć maksymalnie 2 instancje");
         }
-        BlueRobot newRobot = new BlueRobot(count);
-        instances[count]=newRobot;
-        count++;
+        BlueRobot newRobot = new BlueRobot(BlueInstances.count);
+        BlueInstances.instances[BlueInstances.count]=newRobot;
+        BlueInstances.count++;
         return newRobot;
 
     }
@@ -42,7 +40,6 @@ public class BlueRobot implements Piece {
     public int getId(){
         return this.id;
     }
-    public static int getCount(){return count;}
 
     @Override
     public boolean canMove(Move move, boolean side) {
