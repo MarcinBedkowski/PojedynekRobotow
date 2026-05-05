@@ -11,4 +11,9 @@ public class Move {
 
 	public Field getStart() {return start;}
 	public Field getEnd() {return end;}
+
+	@Override
+	public String toString(){
+		return start + "->" + end;
+	}
 }
