@@ -14,8 +14,8 @@ public class Game {
 
     private Game() {
         this.board = new Board();
-        this.player1 = new Human();
-        this.player2 = new Human();
+        this.player1 = new Human(true);
+        this.player2 = new Human(false);
     }
     public static Game get(){
         if(instance==null)instance=new Game();
