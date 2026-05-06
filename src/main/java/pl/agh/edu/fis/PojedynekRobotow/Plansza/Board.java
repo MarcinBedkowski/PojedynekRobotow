@@ -217,7 +217,11 @@ public class Board {
 					head.append(" ");
 				}
 			} else if (field instanceof BoardField boardField) {
-				gameBoardImage[boardField.getX()][boardField.getY()] = testedPiece.getSign();
+				if(piecesOfSide1.contains(testedPiece)) {
+					gameBoardImage[boardField.getX()][boardField.getY()] = testedPiece.getSign();
+				} else {
+					gameBoardImage[boardField.getX()][boardField.getY()] = Character.toLowerCase( testedPiece.getSign() );
+				}
 			} else {
 				throw new RuntimeException("Nieznany rodzaj pola.");
 			}
