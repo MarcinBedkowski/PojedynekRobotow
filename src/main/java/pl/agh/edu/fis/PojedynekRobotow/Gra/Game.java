@@ -1,5 +1,6 @@
 package pl.agh.edu.fis.PojedynekRobotow.Gra;
 
+import pl.agh.edu.fis.PojedynekRobotow.Gracze.Bot;
 import pl.agh.edu.fis.PojedynekRobotow.Gracze.Human;
 import pl.agh.edu.fis.PojedynekRobotow.Gracze.Player;
 import pl.agh.edu.fis.PojedynekRobotow.Plansza.Board;
@@ -14,7 +15,7 @@ public class Game {
 
     private Game() {
         this.board = new Board();
-        this.player1 = new Human(true);
+        this.player1 = new Bot(true);
         this.player2 = new Human(false);
     }
     public static Game get(){
@@ -27,6 +28,9 @@ public class Game {
 		Move move;
         while(board.getStatus() == BoardStatus.IN_PROGRESS){
 			System.out.println("Strona " + (turn ? "pierwsza." : "druga."));
+
+//            System.out.println(board);
+
             try {
                 if (turn) {
 					move = Game.get().player1.getMove(this.board);
