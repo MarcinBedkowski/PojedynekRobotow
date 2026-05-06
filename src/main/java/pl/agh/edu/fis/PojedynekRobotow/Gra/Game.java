@@ -16,7 +16,7 @@ public class Game {
     private Game() {
         this.board = new Board();
         this.player1 = new Bot(true);
-        this.player2 = new Human(false);
+        this.player2 = new Bot(false);
     }
     public static Game get(){
         if(instance==null)instance=new Game();
@@ -29,7 +29,7 @@ public class Game {
         while(board.getStatus() == BoardStatus.IN_PROGRESS){
 			System.out.println("Strona " + (turn ? "pierwsza." : "druga."));
 
-//            System.out.println(board);
+            System.out.println(board);
 
             try {
                 if (turn) {
