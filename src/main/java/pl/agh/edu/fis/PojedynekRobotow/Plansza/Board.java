@@ -41,6 +41,13 @@ public class Board {
 		piecesOfSide1.add(gameBoard.get(BoardField.of(2,3)));
 	}
 
+	public Board(Board board) {
+		gameBoard = new TreeMap<>(board.gameBoard);
+		piecesOfSide2 = new ArrayList<>(board.piecesOfSide2);
+		piecesOfSide1 = new ArrayList<>(board.piecesOfSide1);
+		status = board.status;
+	}
+
 	public BoardStatus getStatus() {
 		return status;
 	}
@@ -90,8 +97,8 @@ public class Board {
 		Field endField = move.getEnd();
 
 		if(startField instanceof BoardField boardField){
-			if (boardField.getX() < MIN_X || boardField.getX() > MAX_X) throw new RuntimeException("Ruch ze złego zakresu.");
-			if (boardField.getY() < MIN_Y || boardField.getY() > MAX_Y) throw new RuntimeException("Ruch ze złego zakresu.");
+			if (boardField.getX() < MIN_X || boardField.getX() >= MAX_X) throw new RuntimeException("Ruch ze złego zakresu.");
+			if (boardField.getY() < MIN_Y || boardField.getY() >= MAX_Y) throw new RuntimeException("Ruch ze złego zakresu.");
 		}
 
 		if(!gameBoard.containsKey(startField)) throw new RuntimeException("Brak pionka na polu startowym.");
@@ -108,8 +115,8 @@ public class Board {
 
 		if (endField instanceof KilledField) throw new RuntimeException("Ruch ze złego zakresu.");
 		if (endField instanceof BoardField boardField) {
-			if (boardField.getX() < MIN_X || boardField.getX() > MAX_X) throw new RuntimeException("Ruch ze złego zakresu.");
-			if (boardField.getY() < MIN_Y || boardField.getY() > MAX_Y) throw new RuntimeException("Ruch ze złego zakresu.");
+			if (boardField.getX() < MIN_X || boardField.getX() >= MAX_X) throw new RuntimeException("Ruch ze złego zakresu.");
+			if (boardField.getY() < MIN_Y || boardField.getY() >= MAX_Y) throw new RuntimeException("Ruch ze złego zakresu.");
 		}
 
 		if(gameBoard.containsKey(endField)){
@@ -121,10 +128,7 @@ public class Board {
 	private boolean isEndField(Field field, boolean side) {
 		int endY = side ? MIN_Y : (MAX_Y-1);
 		if (field instanceof BoardField boardField) {
-			if (boardField.getY() == endY)
-				return true;
-			else
-				return false;
+			return boardField.getY() == endY;
 		} else {
 			throw new RuntimeException("Błąd w mechanice rozgrywki.");
 		}
@@ -147,6 +151,41 @@ public class Board {
 			throw new RuntimeException("Błąd w logice rozgrywki");
 
 		return false;
+	}
+
+	public List<Move> getAllPossibleMoves(boolean side1){
+		ArrayList<Move> allPossibleMoves = new ArrayList<>();
+		List<Field> adjacentFields;
+		Move testMove;
+
+		for(Field field : gameBoard.keySet()){
+			if(field instanceof BoardField boardField){
+				adjacentFields = boardField.getAdjacentFields();
+
+				for(Field adjacentField : adjacentFields) {
+					testMove = new Move(boardField, adjacentField);
+
+					try{
+						validateMove(testMove, side1);
+						allPossibleMoves.add(testMove);
+					} catch (RuntimeException e) {}
+				}
+			} else if (field instanceof KilledField) {
+				for (int i = MIN_X; i < MAX_X; i++) {
+					for (int j = MIN_Y; j < MAX_Y; j++) {
+						testMove = new Move(field, BoardField.of(i,j));
+
+						try{
+							validateMove(testMove, side1);
+							allPossibleMoves.add(testMove);
+						} catch (RuntimeException e) {}
+					}
+				}
+
+			}
+		}
+
+		return allPossibleMoves;
 	}
 
 	@Override

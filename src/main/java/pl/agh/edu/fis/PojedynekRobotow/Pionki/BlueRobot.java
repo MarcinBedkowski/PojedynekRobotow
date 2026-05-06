@@ -42,7 +42,7 @@ public class BlueRobot implements Piece {
     public boolean canMove(Move move,boolean side) {
         if(move.getStart() instanceof BoardField start) {
             if(move.getEnd() instanceof BoardField end){
-                return ((side && start.getY() == end.getY() + 1) || (!side && start.getY() == end.getY() - 1));
+                return ((side && start.getY() == end.getY() + 1) || (!side && start.getY() == end.getY() - 1)) && start.getX() == end.getX();
             } else return false;
         } else return true;
     }

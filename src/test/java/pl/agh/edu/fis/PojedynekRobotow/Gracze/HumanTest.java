@@ -12,7 +12,7 @@ class HumanTest {
 	@Test
 	void testGetMove1(){
 		Board board = new Board();
-		Player player = new Human();
+		Player player = new Human(true);
 
 		String input="1 1 1 2\n";
 		System.setIn(new ByteArrayInputStream(input.getBytes()));
@@ -31,7 +31,7 @@ class HumanTest {
 	@Test
 	void testGetMove2(){
 		Board board = new Board();
-		Player player = new Human();
+		Player player = new Human(true);
 
 		String input="Y 0 2 2\n";
 		System.setIn(new ByteArrayInputStream(input.getBytes()));

@@ -6,7 +6,10 @@ import pl.agh.edu.fis.PojedynekRobotow.Plansza.KilledField;
 import pl.agh.edu.fis.PojedynekRobotow.Plansza.Move;
 import java.util.Scanner;
 
-public class Human implements Player{
+public class Human extends Player{
+    public Human(boolean side1){
+        super(side1);
+    }
     @Override
     public Move getMove(Board board) {
         Scanner input = new Scanner(System.in);
