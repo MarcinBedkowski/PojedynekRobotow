@@ -15,7 +15,7 @@ public class Game {
 
     private Game() {
         this.board = new Board();
-        this.player1 = new Bot(true);
+        this.player1 = new Human(true);
         this.player2 = new Bot(false);
     }
     public static Game get(){
@@ -28,9 +28,6 @@ public class Game {
 		Move move;
         while(board.getStatus() == BoardStatus.IN_PROGRESS){
 			System.out.println("Strona " + (turn ? "pierwsza." : "druga."));
-
-            System.out.println(board);
-
             try {
                 if (turn) {
 					move = Game.get().player1.getMove(this.board);
@@ -42,8 +39,10 @@ public class Game {
             } catch(RuntimeException e) {
                 System.out.println(e.getMessage());
             }
+
         }
 
+        System.out.println(board);
 		System.out.println("Wygrywa strona " + (board.getStatus() == BoardStatus.SIDE1 ? "pierwsza." : "druga."));
     }
 

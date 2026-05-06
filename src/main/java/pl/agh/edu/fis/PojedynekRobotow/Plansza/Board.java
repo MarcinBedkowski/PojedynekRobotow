@@ -125,6 +125,41 @@ public class Board {
 		}
 	}
 
+	public boolean checkMove(Move move, boolean side){
+		Field startField = move.getStart();
+		Field endField = move.getEnd();
+
+		if(startField instanceof BoardField boardField){
+			if (boardField.getX() < MIN_X || boardField.getX() >= MAX_X) return false;
+			if (boardField.getY() < MIN_Y || boardField.getY() >= MAX_Y) return false;
+		}
+
+		if(!gameBoard.containsKey(startField)) return false;
+
+		Piece startPiece = gameBoard.get(startField);
+		Collection<Piece> pieces = side ? piecesOfSide1 : piecesOfSide2;
+		if(!pieces.contains(startPiece)) return false;
+
+		if(!startPiece.canMove(move, side)) return false;
+
+		if(startField instanceof KilledField)
+			if(gameBoard.containsKey(endField))
+				return false;
+
+		if (endField instanceof KilledField) return false;
+		if (endField instanceof BoardField boardField) {
+			if (boardField.getX() < MIN_X || boardField.getX() >= MAX_X) return false;
+			if (boardField.getY() < MIN_Y || boardField.getY() >= MAX_Y) return false;
+		}
+
+		if(gameBoard.containsKey(endField)){
+			Piece endPiece = gameBoard.get(endField);
+			if (pieces.contains(endPiece)) return false;
+		}
+
+		return true;
+	}
+
 	private boolean isEndField(Field field, boolean side) {
 		int endY = side ? MIN_Y : (MAX_Y-1);
 		if (field instanceof BoardField boardField) {
@@ -165,10 +200,8 @@ public class Board {
 				for(Field adjacentField : adjacentFields) {
 					testMove = new Move(boardField, adjacentField);
 
-					try{
-						validateMove(testMove, side1);
+					if(checkMove(testMove, side1))
 						allPossibleMoves.add(testMove);
-					} catch (RuntimeException e) {}
 				}
 			} else if (field instanceof KilledField) {
 				for (int i = MIN_X; i < MAX_X; i++) {

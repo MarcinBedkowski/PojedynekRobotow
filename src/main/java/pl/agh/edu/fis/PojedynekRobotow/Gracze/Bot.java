@@ -17,8 +17,10 @@ public class Bot extends Player {
 	}
 	@Override
 	public Move getMove(Board board){
-		long end = System.currentTimeMillis() + 3_000;
+		long end = System.currentTimeMillis() + 10_000;
 		int iter = 0;
+
+		System.out.println(board);
 
 		Tree monteTree = new Tree(board, isSide1());
 		Node rootNode = monteTree.getRoot();
@@ -38,6 +40,9 @@ public class Bot extends Player {
 		}
 
 		Node winnerNode = getMostPopularChild(monteTree.getRoot());
+//		System.out.println(monteTree.getRoot());
+//		System.out.println("\n---\n");
+//		System.out.println(winnerNode);
 		return winnerNode.getLastMove();
 	}
 

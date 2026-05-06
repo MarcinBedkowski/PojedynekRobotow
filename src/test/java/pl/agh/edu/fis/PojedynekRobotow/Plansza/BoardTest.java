@@ -11,8 +11,8 @@ class BoardTest {
 		Board board = new Board();
 		String modelAnswer = "Zbite piony: \n" +
 				"\t0\t1\t2\n" +
-				"0\tR\tY\tG\t\n" +
-				"1\t_\tB\t_\t\n" +
+				"0\tr\ty\tg\t\n" +
+				"1\t_\tb\t_\t\n" +
 				"2\t_\tB\t_\t\n" +
 				"3\tG\tY\tR\t\n" +
 				"Zbite piony: \n";
