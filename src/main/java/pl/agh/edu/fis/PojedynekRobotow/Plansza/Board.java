@@ -58,7 +58,7 @@ public class Board {
 		List<Piece> pieces = side ? piecesOfSide1 : piecesOfSide2;
 		List<Piece> opponentPieces = side ? piecesOfSide2 : piecesOfSide1;
 
-		if( (startPiece instanceof BlueRobot) && (move.getStart() instanceof BoardField) && (isEndField(move.getEnd(), side) ) ) {
+		if( (startPiece.getSign() == 'B') && (move.getStart() instanceof BoardField) && (isEndField(move.getEnd(), side) ) ) {
 			Piece otherStartPiece = EvolvedBlueRobot.get(startPiece.getId());
 			gameBoard.put(move.getEnd(), otherStartPiece);
 			pieces.remove(startPiece);
@@ -68,7 +68,7 @@ public class Board {
 		}
 
 		if(endPiece != null) {
-			if(endPiece instanceof EvolvedBlueRobot) {
+			if(endPiece.getSign() == 'E') {
 				Piece otherEndPiece = BlueRobot.get(endPiece.getId());
 				gameBoard.put(KilledField.of(otherEndPiece.getSign(), otherEndPiece.getId()), otherEndPiece);
 				opponentPieces.remove(endPiece);
@@ -77,13 +77,12 @@ public class Board {
 				gameBoard.put(KilledField.of(endPiece.getSign(), endPiece.getId()), endPiece);
 				opponentPieces.remove(endPiece);
 				pieces.add(endPiece);
+				if(endPiece.getSign() == 'Y')
+					status = side ? BoardStatus.SIDE1 : BoardStatus.SIDE2;
 			}
 		}
 
-		if(endPiece instanceof YellowRobot)
-			status = side ? BoardStatus.SIDE1 : BoardStatus.SIDE2;
-
-		if(startPiece instanceof YellowRobot)
+		if(startPiece.getSign() == 'Y')
 			if (isEndField(move.getEnd(), side))
 				if (!canBeKilled(move.getEnd(), side))
 					status = side ? BoardStatus.SIDE1 : BoardStatus.SIDE2;
@@ -153,7 +152,7 @@ public class Board {
 
 		if(gameBoard.containsKey(endField)){
 			Piece endPiece = gameBoard.get(endField);
-			if (pieces.contains(endPiece)) return false;
+			return !pieces.contains(endPiece);
 		}
 
 		return true;
