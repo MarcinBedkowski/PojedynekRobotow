@@ -7,7 +7,6 @@ import pl.agh.edu.fis.PojedynekRobotow.Plansza.Board;
 import pl.agh.edu.fis.PojedynekRobotow.Plansza.BoardStatus;
 import pl.agh.edu.fis.PojedynekRobotow.Plansza.Move;
 
-import java.sql.SQLOutput;
 import java.util.List;
 import java.util.Random;
 

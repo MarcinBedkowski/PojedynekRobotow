@@ -3,8 +3,6 @@ package pl.agh.edu.fis.PojedynekRobotow.Pionki;
 import pl.agh.edu.fis.PojedynekRobotow.Plansza.BoardField;
 import pl.agh.edu.fis.PojedynekRobotow.Plansza.Move;
 
-import static java.lang.Math.abs;
-
 public class BlueRobot implements Piece {
     private static final BlueRobot[] instances=new BlueRobot[2];
     private static int count=0;

@@ -2,7 +2,6 @@ package pl.agh.edu.fis.PojedynekRobotow.Plansza;
 
 import pl.agh.edu.fis.PojedynekRobotow.Pionki.*;
 
-import java.lang.classfile.attribute.SourceFileAttribute;
 import java.util.*;
 
 public class Board {
