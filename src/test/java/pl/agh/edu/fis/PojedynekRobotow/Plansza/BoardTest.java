@@ -24,11 +24,11 @@ class BoardTest {
 	void testPerformMove1() {
 		Board board = new Board();
 
-		Move move1 = new Move(BoardField.of(1, 3), BoardField.of(1, 2));
-		Move move2 = new Move(BoardField.of(1, 3), KilledField.of('T', 0));
-		Move move3 = new Move(BoardField.of(4, 4), BoardField.of(1, 1));
-		Move move4 = new Move(BoardField.of(1, 3), BoardField.of(4, 4));
-		Move move5 = new Move(BoardField.of(1, 1), BoardField.of(1, 2));
+		Move move1 = new Move(Field.of(1, 3),Field.of(1, 2));
+		Move move2 = new Move(Field.of(1, 3), Field.of('T', 0));
+		Move move3 = new Move(Field.of(4, 4), Field.of(1, 1));
+		Move move4 = new Move(Field.of(1, 3), Field.of(4, 4));
+		Move move5 = new Move(Field.of(1, 1), Field.of(1, 2));
 
 		assertThrows(RuntimeException.class, () -> board.performMove(move1, true));
 		assertThrows(RuntimeException.class, () -> board.performMove(move2, true));
@@ -38,15 +38,15 @@ class BoardTest {
 	}
 
 	@Test
-	//Przetestować po napisaniu pionków.
+		//Przetestować po napisaniu pionków.
 	void testPerformMove2() {
 		Board board = new Board();
 
-		Move move1 = new Move(BoardField.of(1,2), BoardField.of(1,1));
-		Move move2 = new Move(BoardField.of(1,3), KilledField.of('T', 0));
-		Move move3 = new Move(BoardField.of(4,4), BoardField.of(1,1));
-		Move move4 = new Move(BoardField.of(1,3), BoardField.of(4,4));
-		Move move5 = new Move(BoardField.of(1,1), BoardField.of(1,2));
+		Move move1 = new Move(Field.of(1,2), Field.of(1,1));
+		Move move2 = new Move(Field.of(1,3), Field.of('T', 0));
+		Move move3 = new Move(Field.of(4,4), Field.of(1,1));
+		Move move4 = new Move(Field.of(1,3), Field.of(4,4));
+		Move move5 = new Move(Field.of(1,1), Field.of(1,2));
 
 		assertDoesNotThrow(()->board.performMove(move1, true));
 		assertThrows(RuntimeException.class, ()->board.performMove(move2, true));
@@ -60,8 +60,15 @@ class BoardTest {
 		Board board = new Board();
 
 		assertEquals("[<1, 2>-><1, 1>, <1, 3>-><0, 2>, <1, 3>-><2, 2>, <2, 3>-><2, 2>]", board.getAllPossibleMoves(true).toString());
-		board.performMove(new Move(BoardField.of(1,2), BoardField.of(1,1)), true);
-		assertEquals("[<B, 0>-><0, 1>, <B, 0>-><0, 2>, <B, 0>-><1, 2>, <B, 0>-><2, 1>, <B, 0>-><2, 2>, <0, 3>-><1, 2>, <1, 1>-><1, 0>, <1, 3>-><0, 2>, <1, 3>-><1, 2>, <1, 3>-><2, 2>, <2, 3>-><2, 2>]", board.getAllPossibleMoves(true).toString());
+		board.performMove(new Move(Field.of(1,2), Field.of(1,1)), true);
+		assertEquals("[<0, 3>-><1, 2>, <1, 1>-><1, 0>, <1, 3>-><0, 2>, <1, 3>-><1, 2>, <1, 3>-><2, 2>, <2, 3>-><2, 2>, <B, 0>-><0, 1>, <B, 0>-><0, 2>, <B, 0>-><1, 2>, <B, 0>-><2, 1>, <B, 0>-><2, 2>]", board.getAllPossibleMoves(true).toString());
+	}
+
+	@Test
+	void testCheckMove(){
+		Board board = new Board();
+		Move move = new Move(Field.of(0,3), Field.of(-1, 4));
+		assertEquals(false, board.checkMove(move, true));
 	}
 
 	@Test
@@ -72,7 +79,7 @@ class BoardTest {
 
 		assertEquals(copyBoard.toString(), board.toString());
 
-		board.performMove(new Move(BoardField.of(1,2), BoardField.of(1,1)), true);
+		board.performMove(new Move(Field.of(1,2), Field.of(1,1)), true);
 
 		assertNotEquals(copyBoard.toString(), board.toString());
 	}

@@ -11,11 +11,6 @@ public class UCT {
 	}
 
 	public static Node findBestNodeWithUCT(Node node){
-//		for(Node child : node.getChildren()){
-//			System.out.println(child.getLastMove());
-//			System.out.println(UCT.uctValue(child.getParent().getVisitCount(), child.getWinCount(), child.getVisitCount()));
-//		}
-
 		return Collections.max(node.getChildren());
 	}
 }

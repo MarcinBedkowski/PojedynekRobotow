@@ -1,6 +1,6 @@
 package pl.agh.edu.fis.PojedynekRobotow.Pionki;
 
-import pl.agh.edu.fis.PojedynekRobotow.Plansza.BoardField;
+import pl.agh.edu.fis.PojedynekRobotow.Plansza.Field;
 import pl.agh.edu.fis.PojedynekRobotow.Plansza.Move;
 
 public class BlueRobot implements Piece {
@@ -38,8 +38,12 @@ public class BlueRobot implements Piece {
 
     @Override
     public boolean canMove(Move move,boolean side) {
-        if(move.getStart() instanceof BoardField start) {
-            if(move.getEnd() instanceof BoardField end){
+        Field start = move.getStart();
+        Field end = move.getEnd();
+
+
+        if(start.isFormBoard()) {
+            if(end.isFormBoard()){
                 return ((side && start.getY() == end.getY() + 1) || (!side && start.getY() == end.getY() - 1)) && start.getX() == end.getX();
             } else return false;
         } else return true;

@@ -1,12 +1,93 @@
 package pl.agh.edu.fis.PojedynekRobotow.Plansza;
 
-public interface Field extends Comparable<Field> {
-	@Override
-	public int compareTo(Field other);
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Set;
+import java.util.TreeSet;
+
+public class Field implements Comparable<Field> {
+	private static final Set<Field> knownFields = new TreeSet<>();
+	private final int x;
+	private final int y;
+	private final boolean formBoard;
+
+	private Field(int x,  int y, boolean formBoard) {
+		this.x = x;
+		this.y = y;
+		this.formBoard = formBoard;
+	}
+
+	public static Field of(int x, int y){
+		for(Field field : knownFields)
+			if(field.x == x && field.y == y)
+				return field;
+
+		Field unknownField = new Field(x, y, true);
+		knownFields.add(unknownField);
+		return unknownField;
+	}
+
+	public static Field of(char sign, int index){
+
+		for(Field field : knownFields)
+			if(field.x == (int)sign && field.y == index)
+				return field;
+
+		Field unknownField = new Field((int)sign, index, false);
+		knownFields.add(unknownField);
+		return unknownField;
+	}
+
+	public int getX() {
+		return x;
+	}
+
+	public int getY() {
+		return y;
+	}
+
+	public boolean isFormBoard() {
+		return formBoard;
+	}
+
+	public List<Field> getAdjacentFields() {
+		ArrayList<Field> adjacentFields = new ArrayList<>();
+
+		for(int i = this.x-1; i <= this.x+1; i++) {
+			for (int j = this.y-1; j <= this.y+1 ; j++) {
+				if(this.x != i || this.y != j) {
+					adjacentFields.add(Field.of(i,j));
+				}
+			}
+		}
+
+		return adjacentFields;
+	}
 
 	@Override
-	public String toString();
+	public int compareTo(Field other){
+		if(x == other.x)
+			return Integer.compare(y, other.y);
+		else
+			return Integer.compare(x, other.x);
+	}
 
 	@Override
-	public boolean equals(Object other);
+	public String toString(){
+		if(formBoard)
+			return "<" + x + ", " + y + ">";
+		else
+			return "<" + (char)x + ", " + y + ">";
+	}
+
+	@Override
+	public boolean equals(Object other){
+		if(other == null)
+			return false;
+
+		if(other instanceof Field field)
+			return x == field.x && y == field.y;
+		else
+			return false;
+	}
 }
