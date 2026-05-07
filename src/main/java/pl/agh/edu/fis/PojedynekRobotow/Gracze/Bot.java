@@ -7,7 +7,6 @@ import pl.agh.edu.fis.PojedynekRobotow.Plansza.Board;
 import pl.agh.edu.fis.PojedynekRobotow.Plansza.BoardStatus;
 import pl.agh.edu.fis.PojedynekRobotow.Plansza.Move;
 
-import java.sql.SQLOutput;
 import java.util.List;
 import java.util.Random;
 
@@ -17,17 +16,15 @@ public class Bot extends Player {
 	}
 	@Override
 	public Move getMove(Board board){
-		long end = System.currentTimeMillis() + 3_000;
+		long end = System.currentTimeMillis() + 10_000;
 		int iter = 0;
+
+		System.out.println(board);
 
 		Tree monteTree = new Tree(board, isSide1());
 		Node rootNode = monteTree.getRoot();
-//		System.out.println("Root node----");
-//		System.out.println(rootNode);
 
 		while (System.currentTimeMillis() < end){
-//			iter++;
-//			System.out.println("Iter=" + iter + "---");
 			Node promisingNode = selectPromisingNode(rootNode);
 			if(promisingNode.getBoardImage().getStatus() == BoardStatus.IN_PROGRESS){
 				expandNode(promisingNode);
@@ -42,30 +39,27 @@ public class Bot extends Player {
 		}
 
 		Node winnerNode = getMostPopularChild(monteTree.getRoot());
-//		System.out.println(rootNode);
+//		System.out.println(monteTree.getRoot());
+//		System.out.println("\n---\n");
+//		System.out.println(winnerNode);
 		return winnerNode.getLastMove();
 	}
 
 	private Node selectPromisingNode(Node parentNode){
-//		System.out.println("Select---");
 		Node node = parentNode;
 		while(!node.getChildren().isEmpty()){
 			node = UCT.findBestNodeWithUCT(node);
 		}
-//		System.out.println(node);
 		return node;
 	}
 
 	private void expandNode(Node node){
-//		System.out.println("Expand---Start---");
 		List<Move> possibleMoves = node.getBoardImage().getAllPossibleMoves(node.isSide1());
 		for(Move move : possibleMoves){
 			Node childNode = new Node(node.getBoardImage(), move, node.isSide1());
-//			System.out.println(childNode);
 			childNode.setParent(node);
 			node.getChildren().add(childNode);
 		}
-//		System.out.println("Expand---End---");
 	}
 
 	private BoardStatus simulateRandomPlayout(Node node){
@@ -84,18 +78,14 @@ public class Bot extends Player {
 			tempBoard.performMove(nextMove, currentTurn);
 			currentTurn = !currentTurn;
 		}
-//		System.out.println("Playout=" + tempBoard.getStatus());
 		return tempBoard.getStatus();
 	}
 
 	private void backPropagation(Node node, BoardStatus result){
-//		System.out.println("Backpropagation---Start---");
 
 		Node tempNode = node;
 		BoardStatus winningResult = isSide1() ? BoardStatus.SIDE1 : BoardStatus.SIDE2;
-		Random gen = new Random();
-
-//		System.out.println("Winning="+winningResult);
+		BoardStatus losingResult = isSide1() ? BoardStatus.SIDE2 : BoardStatus.SIDE1;
 
 		while (tempNode != null){
 			if (tempNode.isSide1() != isSide1()) {
@@ -104,13 +94,13 @@ public class Bot extends Player {
 
 				tempNode.incrementVisitCount();
 			}else{
+				if (result == losingResult){
+					tempNode.incrementWinCount();
+				}
 				tempNode.incrementVisitCount();
-				tempNode.incrementWinCount();
 			}
-//			System.out.println(tempNode);
 			tempNode = tempNode.getParent();
 		}
-//		System.out.println("Backpropagation---end---");
 	}
 
 	private Node getMostPopularChild(Node node){
