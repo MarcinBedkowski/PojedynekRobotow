@@ -1,9 +1,7 @@
 package pl.agh.edu.fis.PojedynekRobotow.Gracze;
 
-import pl.agh.edu.fis.PojedynekRobotow.Plansza.Board;
-import pl.agh.edu.fis.PojedynekRobotow.Plansza.BoardField;
-import pl.agh.edu.fis.PojedynekRobotow.Plansza.KilledField;
-import pl.agh.edu.fis.PojedynekRobotow.Plansza.Move;
+import pl.agh.edu.fis.PojedynekRobotow.Plansza.*;
+
 import java.util.Scanner;
 
 public class Human extends Player{
@@ -22,13 +20,13 @@ public class Human extends Player{
             starty=input.nextInt();
             endx=input.nextInt();
             endy= input.nextInt();
-            return new Move(BoardField.of(startx,starty), BoardField.of(endx,endy));
+            return new Move(Field.of(startx,starty), Field.of(endx,endy));
         } else{
             sign=input.next().charAt(0);
             id=input.nextInt();
             endx=input.nextInt();
             endy=input.nextInt();
-            return new Move(KilledField.of(sign,id),BoardField.of(endx,endy));
+            return new Move(Field.of(sign,id),Field.of(endx,endy));
         }
     }
 }

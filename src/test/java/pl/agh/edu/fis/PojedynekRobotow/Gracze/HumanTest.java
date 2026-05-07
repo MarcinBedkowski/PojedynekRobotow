@@ -21,8 +21,8 @@ class HumanTest {
 		Field field1=move.getStart();
 		Field field2=move.getEnd();
 
-		Field modelField1=BoardField.of(1,1);
-		Field modelField2=BoardField.of(1,2);
+		Field modelField1=Field.of(1,1);
+		Field modelField2=Field.of(1,2);
 
 		assertEquals(field1,modelField1);
 		assertEquals(field2,modelField2);
@@ -40,8 +40,8 @@ class HumanTest {
 		Field field1=move.getStart();
 		Field field2=move.getEnd();
 
-		Field modelField1=KilledField.of('Y',0);
-		Field modelField2=BoardField.of(2,2);
+		Field modelField1=Field.of('Y',0);
+		Field modelField2=Field.of(2,2);
 
 		assertEquals(field1,modelField1);
 		assertEquals(field2,modelField2);
