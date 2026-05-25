@@ -261,4 +261,12 @@ public class Board {
 		return head.toString() + middle.toString() + tail.toString();
 	}
 
+	public Piece pieceOnField(Field field) {
+		return gameBoard.get(field);
+	}
+
+	public boolean isSide1(Piece piece) {
+		return piecesOfSide1.contains(piece);
+	}
+
 }
