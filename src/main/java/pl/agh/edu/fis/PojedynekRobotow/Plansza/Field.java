@@ -64,6 +64,16 @@ public class Field implements Comparable<Field> {
 		return adjacentFields;
 	}
 
+	public List<Move> getPossibleMoves() {
+		List<Move> out = new ArrayList<>();
+
+		for(Field field : getAdjacentFields()) {
+			out.add(new Move(this, field));
+		}
+
+		return out;
+	}
+
 	@Override
 	public int compareTo(Field other){
 		if(x == other.x)
