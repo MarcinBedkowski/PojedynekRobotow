@@ -32,27 +32,21 @@ public class Game extends Application {
 //        return instance;
 //    }
 
-    public void playOut(boolean firstTurn){
-        turn = firstTurn;
-		Move move;
-        while(board.getStatus() == BoardStatus.IN_PROGRESS){
-			System.out.println("Strona " + (turn ? "pierwsza." : "druga."));
-            try {
-                if (turn) {
-					move = player1.getMove(this.board);
-                } else {
-                    move = player2.getMove(this.board);
-                }
-				this.board.performMove(move, turn);
-                turn = !turn;
-            } catch(RuntimeException e) {
-                System.out.println(e.getMessage());
-            }
+    public void playOut(Move move){
 
+        try {
+            board.performMove(move, turn);
+            turn = !turn;
+        } catch (RuntimeException e) {
+            System.out.println(e.getMessage());
         }
 
-        System.out.println(board);
-		System.out.println("Wygrywa strona " + (board.getStatus() == BoardStatus.SIDE1 ? "pierwsza." : "druga."));
+
+        if(board.getStatus() != BoardStatus.IN_PROGRESS){
+            
+            System.exit(0);
+        }
+
     }
 
     @Override
@@ -85,34 +79,27 @@ public class Game extends Application {
         Piece piece = board.pieceOnField(field);
         Piece selectedPiece;
 
-        try {
-
-            if (gameView.getSelectedButton() == null) {
-                if (piece != null && board.isSide1(piece) == turn) {
-                    gameView.setSelectedButton(button);
-                    button.setStyle("-fx-background-color: lightblue");
-                    for (Move move : field.getPossibleMoves()) {
-                        if (board.checkMove(move, turn)) {
-                            nextButton = gameView.getButton(move.getEnd());
-                            nextButton.setStyle("-fx-background-color: lightyellow");
-                        }
+        if (gameView.getSelectedButton() == null) {
+            if (piece != null && board.isSide1(piece) == turn) {
+                gameView.setSelectedButton(button);
+                button.setStyle("-fx-background-color: lightblue");
+                for (Move move : field.getPossibleMoves()) {
+                    if (board.checkMove(move, turn)) {
+                        nextButton = gameView.getButton(move.getEnd());
+                        nextButton.setStyle("-fx-background-color: lightyellow");
                     }
                 }
-            } else {
-                selectedPiece = board.pieceOnField(gameView.getSelectedButton().getField());
-
-                if (selectedPiece.equals(piece)) {
-                    gameView.drawBoard(board);
-                } else {
-                    Move move = new Move(gameView.getSelectedButton().getField(), field);
-                    board.performMove(move, turn);
-                    turn = !turn;
-                    gameView.drawBoard(board);
-                }
             }
+        } else {
+            selectedPiece = board.pieceOnField(gameView.getSelectedButton().getField());
 
-        }catch(RuntimeException e) {
-            System.out.println(e.getMessage());
+            if (selectedPiece.equals(piece)) {
+                gameView.drawBoard(board);
+            } else {
+                Move move = new Move(gameView.getSelectedButton().getField(), field);
+                playOut(move);
+                gameView.drawBoard(board);
+            }
         }
 
     }
