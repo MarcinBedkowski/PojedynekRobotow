@@ -47,7 +47,7 @@ public class RedRobot implements Piece {
 
         if(start.isFormBoard()) {
             if(end.isFormBoard()) {
-                return (abs(start.getX() - end.getX()) == 1 ^ abs(start.getY() - end.getY()) == 1);
+                return (abs(start.getX() - end.getX()) == 1 && abs(start.getY() - end.getY()) != 1) || (abs(start.getX() - end.getX()) != 1 && abs(start.getY() - end.getY()) != 1);
             } else return false;
         } else return true;
     }
