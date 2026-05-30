@@ -2,6 +2,7 @@ package pl.agh.edu.fis.PojedynekRobotow.Gra.Widok;
 
 import javafx.scene.Node;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Toggle;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.control.ToggleGroup;
@@ -48,7 +49,15 @@ public class GameView {
 		Scene scene = new Scene(root);
 		stage.setScene(scene);
 		stage.setTitle("Początek");
-		stage.show();
+//		stage.show();
+	}
+
+	public void showWinDialog(boolean turn){
+		Alert winAlert = new Alert(Alert.AlertType.INFORMATION);
+		winAlert.setTitle("Koniec gry");
+		winAlert.setHeaderText(null);
+		winAlert.setContentText(turn ? "Wygrywa gracz dolny." : "Wygeywa gracz górny.");
+		winAlert.showAndWait();
 	}
 
 	public void drawBoard(Board board) {

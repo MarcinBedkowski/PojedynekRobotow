@@ -6,6 +6,7 @@ import javafx.scene.Node;
 import javafx.stage.Stage;
 import pl.agh.edu.fis.PojedynekRobotow.Gra.Widok.FieldButton;
 import pl.agh.edu.fis.PojedynekRobotow.Gra.Widok.GameView;
+import pl.agh.edu.fis.PojedynekRobotow.Gra.Widok.MenuView;
 import pl.agh.edu.fis.PojedynekRobotow.Gracze.Bot;
 import pl.agh.edu.fis.PojedynekRobotow.Gracze.Human;
 import pl.agh.edu.fis.PojedynekRobotow.Gracze.Player;
@@ -18,58 +19,61 @@ import pl.agh.edu.fis.PojedynekRobotow.Plansza.Move;
 public class Game extends Application {
 //    private static Game instance;
     private Board board;
-    private Player player1;
-    private Player player2;
+    private Bot bot;
     private GameView gameView;
+    private MenuView menu;
     private boolean turn;
-
-//    private Game() {
-//        this.board = new Board();
-//        this.player1 = new Human(true);
-//        this.player2 = new Bot(false);
-//    }
-//    public static Game get(){
-//        return instance;
-//    }
+    Stage globalStage; //serce mnie boli, kiedy na to patrzę.
+    boolean botPresent;
 
     public void playOut(Move move){
 
         try {
-            board.performMove(move, turn);
-            turn = !turn;
+            if(botPresent){
+                board.performMove(move, turn);
+                board.performMove(bot.getMove(board), !turn);
+            } else {
+                board.performMove(move, turn);
+                turn = !turn;
+            }
         } catch (RuntimeException e) {
             System.out.println(e.getMessage());
         }
 
 
         if(board.getStatus() != BoardStatus.IN_PROGRESS){
-            
-            System.exit(0);
+            gameView.showWinDialog(!turn);
+            menu = new MenuView(globalStage);
+            attachEventsManu();
         }
 
     }
 
     @Override
     public void start(Stage stage) {
-        this.turn=true;
-        this.board = new Board();
-        this.player1 = new Human(true);
-        this.player2 = new Bot(false);
-        this.gameView = new GameView(stage, board);
-        attachEvents();
+        globalStage = stage;
+        this.menu = new MenuView(stage);
+        attachEventsManu();
+        stage.show();
     }
 
     public static void main(String[] args){
         launch(args);
     }
 
-    public void attachEvents() {
+    public void attachEventsGame() {
         FieldButton button;
 
         for (Node node : gameView.getBoardView().getChildren()) {
             button = (FieldButton) node;
             button.setOnAction(e-> handleBoardClick(e));
         }
+    }
+
+    public void attachEventsManu() {
+        menu.getPvp().setOnAction(e->initializePvp());
+        menu.getPve().setOnAction(e->initializePve());
+//        menu.getEve().setOnAction(e->initializeEve());
     }
 
     public void handleBoardClick(ActionEvent event) {
@@ -102,5 +106,23 @@ public class Game extends Application {
             }
         }
 
+    }
+
+    public void initializePvp() {
+        turn = true;
+        board = new Board();
+        bot = null;
+        gameView = new GameView(globalStage, board);
+        botPresent = false;
+        attachEventsGame();
+    }
+
+    public void initializePve() {
+        turn = true;
+        board = new Board();
+        bot = new Bot(false);
+        gameView = new GameView(globalStage, board);
+        botPresent = true;
+        attachEventsGame();
     }
 }

@@ -19,8 +19,6 @@ public class Bot extends Player {
 		long end = System.currentTimeMillis() + 10_000;
 		int iter = 0;
 
-		System.out.println(board);
-
 		Tree monteTree = new Tree(board, isSide1());
 		Node rootNode = monteTree.getRoot();
 
