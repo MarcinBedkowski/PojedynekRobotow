@@ -16,7 +16,7 @@ public class Bot extends Player {
 	}
 	@Override
 	public Move getMove(Board board){
-		long end = System.currentTimeMillis() + 10_000;
+		long end = System.currentTimeMillis() + 5_000;
 		int iter = 0;
 
 		Tree monteTree = new Tree(board, isSide1());

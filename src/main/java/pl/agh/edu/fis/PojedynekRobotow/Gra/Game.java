@@ -8,13 +8,15 @@ import pl.agh.edu.fis.PojedynekRobotow.Gra.Widok.FieldButton;
 import pl.agh.edu.fis.PojedynekRobotow.Gra.Widok.GameView;
 import pl.agh.edu.fis.PojedynekRobotow.Gra.Widok.MenuView;
 import pl.agh.edu.fis.PojedynekRobotow.Gracze.Bot;
-import pl.agh.edu.fis.PojedynekRobotow.Gracze.Human;
-import pl.agh.edu.fis.PojedynekRobotow.Gracze.Player;
 import pl.agh.edu.fis.PojedynekRobotow.Pionki.Piece;
 import pl.agh.edu.fis.PojedynekRobotow.Plansza.Board;
 import pl.agh.edu.fis.PojedynekRobotow.Plansza.BoardStatus;
 import pl.agh.edu.fis.PojedynekRobotow.Plansza.Field;
 import pl.agh.edu.fis.PojedynekRobotow.Plansza.Move;
+
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 
 public class Game extends Application {
 //    private static Game instance;
@@ -27,11 +29,21 @@ public class Game extends Application {
     boolean botPresent;
 
     public void playOut(Move move){
-
+        Future<Move> botMove;
         try {
             if(botPresent){
                 board.performMove(move, turn);
-                board.performMove(bot.getMove(board), !turn);
+                gameView.drawBoard(board);
+                globalStage.show();
+
+                try(ExecutorService threads = Executors.newFixedThreadPool(1)) {
+                    botMove = threads.submit(()->bot.getMove(board));
+
+                    board.performMove(botMove.get(), !turn);
+                } catch (Exception e) {
+                    throw new RuntimeException(e);
+                }
+
             } else {
                 board.performMove(move, turn);
                 turn = !turn;
