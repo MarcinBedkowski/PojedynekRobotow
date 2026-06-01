@@ -269,4 +269,7 @@ public class Board {
 		return piecesOfSide1.contains(piece);
 	}
 
+	public Set<Field> getFields() {
+		return gameBoard.keySet();
+	}
 }

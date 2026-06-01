@@ -3,15 +3,25 @@ package pl.agh.edu.fis.PojedynekRobotow.Pionki;
 import pl.agh.edu.fis.PojedynekRobotow.Plansza.Field;
 import pl.agh.edu.fis.PojedynekRobotow.Plansza.Move;
 
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
 public class BlueRobot implements Piece {
     private static final BlueRobot[] instances=new BlueRobot[2];
     private static int count=0;
     private final int id;
     private final char sign;
+    private final String imageStyle;
+    private final String imageStyleRev;
 
     private BlueRobot(int id){
         this.id=id;
         this.sign='B';
+        this.imageStyle = "./src/main/java/pl/agh/edu/fis/PojedynekRobotow/Gra/Widok/BlueRobot.png";
+        this.imageStyleRev = "./src/main/java/pl/agh/edu/fis/PojedynekRobotow/Gra/Widok/BlueRobotRev.png";
     }
 
     public static BlueRobot get(int id){
@@ -47,5 +57,12 @@ public class BlueRobot implements Piece {
                 return ((side && start.getY() == end.getY() + 1) || (!side && start.getY() == end.getY() - 1)) && start.getX() == end.getX();
             } else return false;
         } else return true;
+    }
+
+    public String getImageStyle() {
+        return imageStyle;
+    }
+    public String getImageStyleRev() {
+        return imageStyleRev;
     }
 }

@@ -3,6 +3,7 @@ package pl.agh.edu.fis.PojedynekRobotow.Gra;
 import javafx.application.Application;
 import javafx.event.ActionEvent;
 import javafx.scene.Node;
+import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 import pl.agh.edu.fis.PojedynekRobotow.Gra.Widok.FieldButton;
 import pl.agh.edu.fis.PojedynekRobotow.Gra.Widok.GameView;
@@ -33,8 +34,8 @@ public class Game extends Application {
         try {
             if(botPresent){
                 board.performMove(move, turn);
-                gameView.drawBoard(board);
-                globalStage.show();
+                prepareBoard(board);
+//                globalStage.show();
 
                 try(ExecutorService threads = Executors.newFixedThreadPool(1)) {
                     botMove = threads.submit(()->bot.getMove(board));
@@ -98,11 +99,11 @@ public class Game extends Application {
         if (gameView.getSelectedButton() == null) {
             if (piece != null && board.isSide1(piece) == turn) {
                 gameView.setSelectedButton(button);
-                button.setStyle("-fx-background-color: lightblue");
+                GameView.paintButton(board, button, Color.LIGHTBLUE, 100);
                 for (Move move : field.getPossibleMoves()) {
                     if (board.checkMove(move, turn)) {
                         nextButton = gameView.getButton(move.getEnd());
-                        nextButton.setStyle("-fx-background-color: lightyellow");
+                        GameView.paintButton(board, nextButton, Color.LIGHTYELLOW, 100);
                     }
                 }
             }
@@ -110,14 +111,55 @@ public class Game extends Application {
             selectedPiece = board.pieceOnField(gameView.getSelectedButton().getField());
 
             if (selectedPiece.equals(piece)) {
-                gameView.drawBoard(board);
+                prepareBoard(board);
             } else {
                 Move move = new Move(gameView.getSelectedButton().getField(), field);
                 playOut(move);
-                gameView.drawBoard(board);
+                prepareBoard(board);
             }
         }
 
+    }
+
+    public void attachEventsPieces() {
+        FieldButton button;
+
+        for(Node node : gameView.getTopPieces().getChildren()) {
+            button = (FieldButton) node;
+            button.setOnAction(e->handlePlace(e));
+        }
+
+        for(Node node : gameView.getBottomPieces().getChildren()) {
+            button = (FieldButton) node;
+            button.setOnAction(e->handlePlace(e));
+        }
+    }
+
+    public void handlePlace(ActionEvent event) {
+        FieldButton button = (FieldButton) event.getTarget();
+        FieldButton nextButton;
+        Field field = button.getField();
+        Piece piece = board.pieceOnField(field);
+        Piece selectedPiece;
+
+        if (gameView.getSelectedButton() == null) {
+            if (board.isSide1(piece) == turn) {
+                gameView.setSelectedButton(button);
+                GameView.paintButton(board, button, Color.LIGHTBLUE, 50);
+                for (Node node : gameView.getBoardView().getChildren()) {
+                    nextButton = (FieldButton) node;
+                    if (board.pieceOnField(nextButton.getField()) == null){
+                        GameView.paintButton(board, nextButton, Color.LIGHTYELLOW, 100);
+                    }
+                }
+            }
+        } else {
+            selectedPiece = board.pieceOnField(gameView.getSelectedButton().getField());
+            if (selectedPiece.equals(piece)) {
+                prepareBoard(board);
+            }
+
+        }
     }
 
     public void initializePvp() {
@@ -136,5 +178,10 @@ public class Game extends Application {
         gameView = new GameView(globalStage, board);
         botPresent = true;
         attachEventsGame();
+    }
+
+    public void prepareBoard(Board board) {
+        gameView.drawBoard(board);
+        attachEventsPieces();
     }
 }

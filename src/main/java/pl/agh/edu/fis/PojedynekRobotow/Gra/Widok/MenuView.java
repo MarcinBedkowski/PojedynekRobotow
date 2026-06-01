@@ -20,7 +20,7 @@ public class MenuView {
 		pve = new Button("Gracz vs. Bot");
 		eve = new Button("Bot vs. Bot");
 
-		root = new VBox(10, message, pvp, pve, eve);
+		root = new VBox(10, message, pvp, pve/*, eve*/);
 
 		Scene scene = new Scene(root);
 		stage.setScene(scene);
