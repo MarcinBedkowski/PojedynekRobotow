@@ -26,7 +26,7 @@ public class RedRobot implements Piece {
         this.imageStyleRev = "./src/main/java/pl/agh/edu/fis/PojedynekRobotow/Gra/Widok/RedRobotRev.png";
     }
 
-	//Tu chodzi o to, że można zrobić konstruktor prywatny i ograniczyć ilość instancji do 2, ale o rożnym id.
+	//Tu chodzi o to, że można zrobić konstruktor prywatny i ograniczyć ilość instancji do 2, ale o różnym id.
 	public static RedRobot get(int id){
 		for(int i=0;i<count;i++){
             if(instances[i].id==id)return instances[i];
