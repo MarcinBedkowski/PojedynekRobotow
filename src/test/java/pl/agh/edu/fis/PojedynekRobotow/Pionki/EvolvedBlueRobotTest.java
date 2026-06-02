@@ -1,5 +1,6 @@
 package pl.agh.edu.fis.PojedynekRobotow.Pionki;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import pl.agh.edu.fis.PojedynekRobotow.Plansza.Field;
 import pl.agh.edu.fis.PojedynekRobotow.Plansza.Move;
@@ -11,54 +12,97 @@ import java.util.TreeMap;
 import static org.junit.jupiter.api.Assertions.*;
 
 class EvolvedBlueRobotTest {
-	@Test
-	void testEquals() {
-		Piece piece1 = EvolvedBlueRobot.get(0);
-		Piece piece2 = EvolvedBlueRobot.get(0);
+	EvolvedBlueRobot evolvedBlueRobot1;
+	EvolvedBlueRobot evolvedBlueRobot2;
 
-		TreeMap<Integer, Piece> testMap = new TreeMap<>();
-
-		testMap.put(Integer.valueOf(1), piece1);
-
-		assertEquals(piece1, testMap.get(Integer.valueOf(1)));
-		assertEquals(piece2, piece1);
-		assertSame(piece2, piece1);
+	@BeforeEach
+	void setUp() {
+		evolvedBlueRobot1 = EvolvedBlueRobot.get(1);
+		evolvedBlueRobot2 = EvolvedBlueRobot.get(2);
 	}
 
 	@Test
-	void testCanMove1 (){
-		Piece piece = EvolvedBlueRobot.get(0);
-		Field field = Field.of(1, 1);
+	void testGetWithBadId() {
+		assertThrows(RuntimeException.class, ()->{EvolvedBlueRobot evolvedBlueRobot = EvolvedBlueRobot.get(0);});
+		assertThrows(RuntimeException.class, ()->{EvolvedBlueRobot evolvedBlueRobot = EvolvedBlueRobot.get(3);});
+	}
 
-		List<Move> legalMoves = new ArrayList<>();
-		Move testMove;
+	@Test
+	void testGetReturnsSameInstance() {
+		EvolvedBlueRobot evolvedBlueRobot3 = EvolvedBlueRobot.get(1);
+		EvolvedBlueRobot evolvedBlueRobot4 = EvolvedBlueRobot.get(2);
 
+		assertSame(evolvedBlueRobot1, evolvedBlueRobot3);
+		assertSame(evolvedBlueRobot2, evolvedBlueRobot4);
+	}
 
-		for(Field adjField : field.getAdjacentFields()){
-			testMove = new Move(field, adjField);
+	@Test
+	void testGetSign() {
+		assertEquals('E', evolvedBlueRobot1.getSign());
+		assertEquals('E', evolvedBlueRobot2.getSign());
+	}
 
-			if(piece.canMove(testMove, true))
-				legalMoves.add(testMove);
+	@Test
+	void testGetId() {
+		EvolvedBlueRobot evolvedBlueRobot3 = EvolvedBlueRobot.get(1);
+
+		assertEquals(1, evolvedBlueRobot3.getId());
+		assertEquals(1, evolvedBlueRobot1.getId());
+		assertEquals(2, evolvedBlueRobot2.getId());
+	}
+
+	@Test
+	void testCanMoveCorrect() {
+		Move move1 = new Move(Field.of(3,3), Field.of(3,2));
+		Move move2 = new Move(Field.of(3,3), Field.of(4,2));
+		Move move3 = new Move(Field.of(3,3), Field.of(4,3));
+		Move move4 = new Move(Field.of(3,3), Field.of(4,4));
+		Move move5 = new Move(Field.of(3,3), Field.of(3,4));
+		Move move6 = new Move(Field.of(3,3), Field.of(2,4));
+		Move move7 = new Move(Field.of(3,3), Field.of(2,3));
+		Move move8 = new Move(Field.of(3,3), Field.of(2,2));
+
+		assertTrue(evolvedBlueRobot1.canMove(move1, true));
+		assertTrue(evolvedBlueRobot1.canMove(move2, true));
+		assertTrue(evolvedBlueRobot1.canMove(move3, true));
+		assertTrue(evolvedBlueRobot1.canMove(move5, true));
+		assertTrue(evolvedBlueRobot1.canMove(move7, true));
+		assertTrue(evolvedBlueRobot1.canMove(move8, true));
+
+		assertTrue(evolvedBlueRobot1.canMove(move1, false));
+		assertTrue(evolvedBlueRobot1.canMove(move3, false));
+		assertTrue(evolvedBlueRobot1.canMove(move4, false));
+		assertTrue(evolvedBlueRobot1.canMove(move5, false));
+		assertTrue(evolvedBlueRobot1.canMove(move6, false));
+		assertTrue(evolvedBlueRobot1.canMove(move7, false));
+	}
+
+	@Test
+	void testCanMoveToDistantFields() {
+		Field startField = Field.of(3,3);
+		Field endField;
+		int totalSide1 = 0;
+		int totalSide2 = 0;
+
+		for(int i = 0; i < 7; i++) {
+			for (int j = 0; j < 7; j++) {
+				endField = Field.of(i,j);
+				if (evolvedBlueRobot1.canMove(new Move(startField, endField), true)) {
+					totalSide1++;
+				}
+			}
 		}
 
-		assertEquals(6, legalMoves.size());
-	}
+		for(int i = 0; i < 7; i++) {
+			for (int j = 0; j < 7; j++) {
+				endField = Field.of(i,j);
+				if (evolvedBlueRobot1.canMove(new Move(startField, endField), false)) {
+					totalSide2++;
+				}
+			}
+		}
 
-	void testCanMove2 (){
-		Piece piece = EvolvedBlueRobot.get(0);
-		Field field = Field.of(1, 1);
-		Field testField1 = Field.of(0, 2);
-		Field testField2 = Field.of(2, 2);
-		Field testField3 = Field.of(0, 0);
-		Field testField4 = Field.of(2, 0);
-
-		Move testMove1 = new Move(field, testField1);
-		Move testMove2 = new Move(field, testField2);
-		Move testMove3 = new Move(field, testField3);
-		Move testMove4 = new Move(field, testField4);
-
-		assertEquals(false, piece.canMove(testMove3, true) || piece.canMove(testMove4, true));
-		assertEquals(false, piece.canMove(testMove1, false) || piece.canMove(testMove2, false));
-
+		assertEquals(6, totalSide1);
+		assertEquals(6, totalSide2);
 	}
 }
