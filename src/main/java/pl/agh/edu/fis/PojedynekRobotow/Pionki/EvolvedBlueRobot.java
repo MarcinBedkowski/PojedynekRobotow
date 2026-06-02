@@ -55,7 +55,7 @@ public class EvolvedBlueRobot implements Piece {
 
         if(start.isFormBoard()) {
             if(end.isFormBoard()){
-                boolean otherField = end.getX() != start.getX() || end.getY() != start.getY();
+                boolean otherField = !end.equals(start);
                 boolean inDistanceOfOneField = end.getX() - start.getX() >= -1 && end.getX() - start.getX() <= 1 && end.getY() - start.getY() >= -1 && end.getY() - start.getY() <= 1;
                 boolean toBackCorners = end.getX()!=start.getX() && end.getY()!=start.getY() && ( end.getY()>start.getY()==side );
                 return otherField && inDistanceOfOneField && !toBackCorners;
