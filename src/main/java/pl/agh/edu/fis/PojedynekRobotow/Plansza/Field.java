@@ -1,12 +1,10 @@
 package pl.agh.edu.fis.PojedynekRobotow.Plansza;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Set;
-import java.util.TreeSet;
+import java.util.*;
 
+//Obawiam się, że implementacja Comparable nie jest już potrzebna.
 public class Field implements Comparable<Field> {
-	private static final Set<Field> knownFields = new TreeSet<>();
+	private static final Set<Field> knownFields = new HashSet<>();
 	private final int x;
 	private final int y;
 	private final boolean formBoard;
@@ -53,6 +51,9 @@ public class Field implements Comparable<Field> {
 	public List<Field> getAdjacentFields() {
 		ArrayList<Field> adjacentFields = new ArrayList<>();
 
+		if(!isFormBoard())
+			throw new RuntimeException("This field is not from board");
+
 		for(int i = this.x-1; i <= this.x+1; i++) {
 			for (int j = this.y-1; j <= this.y+1 ; j++) {
 				if(this.x != i || this.y != j) {
@@ -74,6 +75,16 @@ public class Field implements Comparable<Field> {
 		return out;
 	}
 
+	public static int countKnownFields() {
+		return knownFields.size();
+	}
+
+	//Używać tylko do testów.
+	public static Set<Field> getKnownFields() {
+		return Collections.unmodifiableSet(knownFields);
+	}
+
+	//Jeżeli użyjemy HashMap zamiast TreeMap to compareTo nie jest potrzebne.
 	@Override
 	public int compareTo(Field other){
 		if(x == other.x)
@@ -90,6 +101,7 @@ public class Field implements Comparable<Field> {
 			return "<" + (char)x + ", " + y + ">";
 	}
 
+	//Ponieważ Field ma cache i nie powinny występować dwa takie same obiekty, to equals nie jest potrzebne.
 	@Override
 	public boolean equals(Object other){
 		if(other == null)
