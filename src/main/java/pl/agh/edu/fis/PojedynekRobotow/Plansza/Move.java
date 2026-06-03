@@ -16,4 +16,16 @@ public class Move {
 	public String toString(){
 		return start + "->" + end;
 	}
+
+	@Override
+	public boolean equals (Object obj) {
+		if(obj == null)
+			return false;
+
+		if(obj instanceof Move move) {
+			return move.getStart() == start && move.getEnd() == end;			//Nie ma konieczności, żeby użyć 'start.equals(move.getStart())' bo jest cache na Field.
+		} else {
+			return false;
+		}
+	}
 }
