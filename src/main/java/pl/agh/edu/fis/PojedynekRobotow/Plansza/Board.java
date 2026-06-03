@@ -10,13 +10,13 @@ public class Board {
 	public static final int MAX_X = 3;
 	public static final int MIN_Y = 0;
 	public static final int MAX_Y = 4;
-	private final TreeMap<Field, Piece> gameBoard;
+	private final Map<Field, Piece> gameBoard;
 	private final ArrayList<Piece> piecesOfSide1;
 	private final ArrayList<Piece> piecesOfSide2;
 	private BoardStatus status = BoardStatus.IN_PROGRESS;
 
 	public Board(){
-		gameBoard = new TreeMap<>();
+		gameBoard = new HashMap<>(11);
 		piecesOfSide1 = new ArrayList<>();
 		piecesOfSide2 = new ArrayList<>();
 
