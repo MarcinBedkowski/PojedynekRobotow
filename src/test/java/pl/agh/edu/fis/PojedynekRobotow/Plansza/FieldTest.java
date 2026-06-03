@@ -105,12 +105,12 @@ class FieldTest {
         fields[4] = Field.of(1,1);
         fields[5] = Field.of('B', 0);
 
-        modelFields[3] = Field.of('B', 0);
-        modelFields[4] = Field.of('B', 1);
-        modelFields[5] = Field.of('Y', 1);
         modelFields[0] = Field.of(1,1);
         modelFields[1] = Field.of(1,2);
         modelFields[2] = Field.of(2,1);
+        modelFields[3] = Field.of('B', 0);
+        modelFields[4] = Field.of('B', 1);
+        modelFields[5] = Field.of('Y', 1);
         Arrays.sort(fields);
         assertArrayEquals(modelFields, fields);
     }

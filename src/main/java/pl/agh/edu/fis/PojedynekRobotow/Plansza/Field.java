@@ -4,7 +4,7 @@ import java.util.*;
 
 //Obawiam się, że implementacja Comparable nie jest już potrzebna.
 public class Field implements Comparable<Field> {
-	private static final Set<Field> knownFields = new HashSet<>();
+	private static final Map<XYPair, Field> knownFields = new HashMap<>(51);
 	private final int x;
 	private final int y;
 	private final boolean formBoard;
@@ -16,24 +16,35 @@ public class Field implements Comparable<Field> {
 	}
 
 	public static Field of(int x, int y){
-		for(Field field : knownFields)
-			if(field.x == x && field.y == y)
-				return field;
+//		for(Field field : knownFields)
+//			if(field.x == x && field.y == y)
+//				return field;
+//
+//		Field unknownField = new Field(x, y, true);
+//		knownFields.add(unknownField);
+//		return unknownField;
+		XYPair fieldRequest = new XYPair(x,y);
+		if(!knownFields.containsKey(fieldRequest)) {
+			knownFields.put(fieldRequest, new Field(x,y,true));
+		}
 
-		Field unknownField = new Field(x, y, true);
-		knownFields.add(unknownField);
-		return unknownField;
+		return knownFields.get(fieldRequest);
 	}
 
 	public static Field of(char sign, int index){
+//		for(Field field : knownFields)
+//			if(field.x == (int)sign && field.y == index)
+//				return field;
+//
+//		Field unknownField = new Field((int)sign, index, false);
+//		knownFields.add(unknownField);
+//		return unknownField;
 
-		for(Field field : knownFields)
-			if(field.x == (int)sign && field.y == index)
-				return field;
+		XYPair fieldRequest = new XYPair((int)sign,index);
+		if(!knownFields.containsKey(fieldRequest))
+			knownFields.put(fieldRequest, new Field((int)sign,index,false));
 
-		Field unknownField = new Field((int)sign, index, false);
-		knownFields.add(unknownField);
-		return unknownField;
+		return knownFields.get(fieldRequest);
 	}
 
 	public int getX() {
@@ -80,8 +91,8 @@ public class Field implements Comparable<Field> {
 	}
 
 	//Używać tylko do testów.
-	public static Set<Field> getKnownFields() {
-		return Collections.unmodifiableSet(knownFields);
+	public static Collection<Field> getKnownFields() {
+		return Collections.unmodifiableCollection(knownFields.values());
 	}
 
 	//Jeżeli użyjemy HashMap zamiast TreeMap to compareTo nie jest potrzebne.
@@ -113,3 +124,5 @@ public class Field implements Comparable<Field> {
 			return false;
 	}
 }
+
+record XYPair (int x, int y) {}
