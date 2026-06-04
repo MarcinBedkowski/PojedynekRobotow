@@ -4,7 +4,7 @@ import java.util.*;
 
 //Obawiam się, że implementacja Comparable nie jest już potrzebna.
 public class Field implements Comparable<Field> {
-	private static final Map<XYPair, Field> knownFields = new HashMap<>(51);
+	private static final Map<XYPair, Field> knownFields = HashMap.newHashMap(38);
 	private final int x;
 	private final int y;
 	private final boolean formBoard;
