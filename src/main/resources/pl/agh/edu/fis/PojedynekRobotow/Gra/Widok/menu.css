@@ -1,0 +1,22 @@
+.root {
+    -fx-padding: 20;
+    -fx-alignment: center;
+    -fx-spacing: 10;
+    -fx-font-family: "Verdana";
+    -fx-font-size: 30px;
+}
+
+.label {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.button {
+    -fx-pref-width: 200px;
+    -fx-font-size: 14px;
+}
+
+.button:hover {
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
+}

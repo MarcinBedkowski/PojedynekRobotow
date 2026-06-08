@@ -23,7 +23,10 @@ public class MenuView {
 		root = new VBox(10, message, pvp, pve/*, eve*/);
 
 		Scene scene = new Scene(root);
+		System.out.println(getClass().getResource("menu.css"));
+		scene.getStylesheets().add(getClass().getResource("menu.css").toExternalForm());
 		stage.setScene(scene);
+		root.requestFocus();
 		stage.setTitle("Menu");
 	}
 

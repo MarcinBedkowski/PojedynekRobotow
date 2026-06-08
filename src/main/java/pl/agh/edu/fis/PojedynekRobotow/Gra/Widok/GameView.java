@@ -50,9 +50,13 @@ public class GameView {
 
 
 		Scene scene = new Scene(root);
+		scene.getStylesheets().add(getClass().getResource("game.css").toExternalForm());
+		root.getStyleClass().add("game-root");
+		boardView.getStyleClass().add("board");
 		stage.setScene(scene);
-		stage.setTitle("Początek");
-//		stage.show();
+		stage.setTitle("Gra");
+		stage.show();
+		root.requestFocus();
 	}
 
 	public void showWinDialog(boolean turn){

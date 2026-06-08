@@ -12,6 +12,7 @@ public class FieldButton extends Button {
 		super();
 		this.x=x;
 		this.y=y;
+		getStyleClass().add("field");
 	}
 
 	public FieldButton(String text, int x, int y) {
