@@ -5,7 +5,13 @@ import java.util.List;
 import java.util.Set;
 import java.util.TreeSet;
 
+/**
+ * Represents a field with its coordinates.
+ */
 public class Field implements Comparable<Field> {
+	/**
+	 * Contains all known fields at certain point in time.
+	 */
 	private static final Set<Field> knownFields = new TreeSet<>();
 	private final int x;
 	private final int y;
@@ -17,6 +23,12 @@ public class Field implements Comparable<Field> {
 		this.formBoard = formBoard;
 	}
 
+	/**
+	 * Returns a field with given cooridnates. If it is not yet in knownFields, it will be created and added.
+	 * @param x the X coordinate of the field
+	 * @param y the Y coordinate of the field
+	 * @return a field with given coordinates
+	 */
 	public static Field of(int x, int y){
 		for(Field field : knownFields)
 			if(field.x == x && field.y == y)
@@ -27,6 +39,12 @@ public class Field implements Comparable<Field> {
 		return unknownField;
 	}
 
+	/**
+	 * Returns a field with given sign and index. If it is not yet in knownFields, it will be created and added.
+	 * @param sign the sign of the field
+	 * @param index the index of the field
+	 * @return a field with given attributes
+	 */
 	public static Field of(char sign, int index){
 
 		for(Field field : knownFields)
@@ -38,18 +56,34 @@ public class Field implements Comparable<Field> {
 		return unknownField;
 	}
 
+	/**
+	 * Returns the X coordinate of the field.
+	 * @return the X coordinatae of the field
+	 */
 	public int getX() {
 		return x;
 	}
 
+	/**
+	 * Returns the Y coordinate of the field.
+	 * @return the Y coordinatae of the field
+	 */
 	public int getY() {
 		return y;
 	}
 
+	/**
+	 * Checks if the field is formboard
+	 * @return true if the field is formboard, false otherwise
+	 */
 	public boolean isFormBoard() {
 		return formBoard;
 	}
 
+	/**
+	 * Returns a list of all the adjacent fields.
+	 * @return a list containing all the adjacent fields
+	 */
 	public List<Field> getAdjacentFields() {
 		ArrayList<Field> adjacentFields = new ArrayList<>();
 
@@ -64,6 +98,10 @@ public class Field implements Comparable<Field> {
 		return adjacentFields;
 	}
 
+	/**
+	 * Returns a list of all the moves that can be carried out from a field.
+	 * @return a list of all the possible moves
+	 */
 	public List<Move> getPossibleMoves() {
 		List<Move> out = new ArrayList<>();
 

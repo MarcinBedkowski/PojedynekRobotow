@@ -4,6 +4,9 @@ import pl.agh.edu.fis.PojedynekRobotow.Pionki.*;
 
 import java.util.*;
 
+/**
+ * Represents the board with its pieces and fields containing them.
+ */
 public class Board {
 	//private boolean oddTurn = true;
 	public static final int MIN_X = 0;
@@ -15,6 +18,9 @@ public class Board {
 	private final ArrayList<Piece> piecesOfSide2;
 	private BoardStatus status = BoardStatus.IN_PROGRESS;
 
+	/**
+	 * Puts all the pieces on the board in a default setting. Adds pieces to lists of certain players.
+	 */
 	public Board(){
 		gameBoard = new TreeMap<>();
 		piecesOfSide1 = new ArrayList<>();
@@ -40,6 +46,10 @@ public class Board {
 		piecesOfSide1.add(gameBoard.get(Field.of(2,3)));
 	}
 
+	/**
+	 * Creates a board by copying an already existing one.
+	 * @param board a board which is to be copied
+	 */
 	public Board(Board board) {
 		gameBoard = new TreeMap<>(board.gameBoard);
 		piecesOfSide2 = new ArrayList<>(board.piecesOfSide2);
@@ -47,10 +57,19 @@ public class Board {
 		status = board.status;
 	}
 
+	/**
+	 * Returns the current board status.
+	 * @return the board's status
+	 */
 	public BoardStatus getStatus() {
 		return status;
 	}
 
+	/**
+	 * Validates a move and then performs it on the board. Is responsible for evolving a blue robot or ending the game if the move results in so.
+	 * @param move a move to be performed
+	 * @param side the side of the player who performs the move
+	 */
 	public void performMove(Move move, boolean side){
 		validateMove(move, side);
 		Piece startPiece = gameBoard.remove(move.getStart());
@@ -90,6 +109,12 @@ public class Board {
 //					status = side ? BoardStatus.SIDE2 : BoardStatus.SIDE1;
 	}
 
+	/**
+	 * Checks if the move is valid. Throws RuntimeException explaining what's wrong otherwise.
+	 * @param move a move to be performed
+	 * @param side the side which performs the move
+	 * @throws RuntimeException if a move is not valid
+	 */
 	public void validateMove(Move move, boolean side){
 		Field startField = move.getStart();
 		Field endField = move.getEnd();
@@ -123,6 +148,12 @@ public class Board {
 		}
 	}
 
+	/**
+	 * Checks if a move can be performed.
+	 * @param move a move to be performed
+	 * @param side the side which performs the move
+	 * @return true if a move is mechanically valid, false otherwise
+	 */
 	public boolean checkMove(Move move, boolean side){
 		Field startField = move.getStart();
 		Field endField = move.getEnd();
@@ -158,11 +189,23 @@ public class Board {
 		return true;
 	}
 
+	/**
+	 * Checks if a field is the end field for a certain player.
+	 * @param field the field to be checked
+	 * @param side the side of a player
+	 * @return true if it is the end field, false otherwise
+	 */
 	private boolean isEndField(Field field, boolean side) {
 		int endY = side ? MIN_Y : (MAX_Y-1);
 			return field.getY() == endY;
 	}
 
+	/**
+	 * Checks if a move from an opponent can be made to a certain field.
+	 * @param field a field which safety is to be checked
+	 * @param side the field-owning player's side
+	 * @return true if any move can be made to the field, false otherwise
+	 */
 	private Boolean canBeKilled(Field field, boolean side) {
 		List<Field> threateningFields = field.getAdjacentFields();
 
@@ -178,6 +221,11 @@ public class Board {
 		return false;
 	}
 
+	/**
+	 * Returns a list of all moves that a player can make in a certain moment.
+	 * @param side1 the side of the player
+	 * @return the list of possible moves
+	 */
 	public List<Move> getAllPossibleMoves(boolean side1){
 		List<Move> allPossibleMoves = new ArrayList<>();
 		List<Field> adjacentFields;
@@ -261,14 +309,28 @@ public class Board {
 		return head.toString() + middle.toString() + tail.toString();
 	}
 
+	/**
+	 * Returns the piece on a certain field.
+	 * @param field the field which is checked for a piece
+	 * @return the piece from the field
+	 */
 	public Piece pieceOnField(Field field) {
 		return gameBoard.get(field);
 	}
 
+	/**
+	 * Checks the ownership of a certain piece.
+	 * @param piece a piece whose owner is checked
+	 * @return true if the piece belongs to player 1, false otherwise
+	 */
 	public boolean isSide1(Piece piece) {
 		return piecesOfSide1.contains(piece);
 	}
 
+	/**
+	 * Returns the set of fields that have pieces on them.
+	 * @return set of occupied fields
+	 */
 	public Set<Field> getFields() {
 		return gameBoard.keySet();
 	}
