@@ -2,6 +2,7 @@ package pl.agh.edu.fis.PojedynekRobotow.Gracze.MonteCarlo;
 
 import pl.agh.edu.fis.PojedynekRobotow.Plansza.Board;
 
+
 public class Tree {
 	private final Node root;
 

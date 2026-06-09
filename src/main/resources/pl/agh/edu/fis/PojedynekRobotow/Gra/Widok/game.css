@@ -29,12 +29,13 @@
     -fx-padding: 10;
     -fx-pref-width: 330;
     -fx-pref-height: 430;
+    -fx-alignment: center;
 
     -fx-min-width: 330;
     -fx-min-height: 430;
 
     -fx-max-width: 330;
-    -fx-max-height: 4300;
+    -fx-max-height: 430;
 
     -fx-background-color: rgba(50, 50, 50, 0.8);
 

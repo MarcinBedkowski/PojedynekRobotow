@@ -107,7 +107,9 @@ public class Game extends Application {
                     }
                 }
             }
-        } else {
+        } else if(false){
+            //ewentualne przeklikiwanie
+        }else {
             selectedPiece = board.pieceOnField(gameView.getSelectedButton().getField());
 
             if (selectedPiece.equals(piece)) {

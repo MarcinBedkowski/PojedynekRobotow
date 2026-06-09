@@ -1,6 +1,7 @@
 package pl.agh.edu.fis.PojedynekRobotow.Gra.Widok;
 
 import javafx.geometry.Insets;
+import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
@@ -44,9 +45,13 @@ public class GameView {
 		drawBoard(board);
 
 		boardView.setMinSize(300, 400);
+		boardView.setMaxSize(300, 400);
 
 		StackPane boardContainer = new StackPane(boardView);
 		boardContainer.getStyleClass().add("board-container");
+
+		boardContainer.setPrefSize(100, 100);
+		boardContainer.setMaxSize(100, 100);
 
 		root.setCenter(boardContainer);
 		root.setMinHeight(500);
@@ -54,6 +59,7 @@ public class GameView {
 		topPieces.setPrefHeight(80);
 		topPieces.setMinHeight(80);
 		topPieces.setMaxHeight(80);
+
 
 		bottomPieces.setPrefHeight(80);
 		bottomPieces.setMinHeight(80);
@@ -93,7 +99,7 @@ public class GameView {
 		topPieces = new HBox();
 		topPieces.setMinHeight(50);
 		bottomPieces = new HBox();
-		topPieces.setMinHeight(50);
+		bottomPieces.setMinHeight(50);
 
 		root.setTop(topPieces);
 		root.setBottom(bottomPieces);
