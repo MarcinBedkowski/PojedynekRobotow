@@ -61,17 +61,18 @@ class NodeTest {
 	@Test
 	void testGetLastMove() {
 
-		Set<Move> expectedMovesSet = new TreeSet<>(Arrays.asList(
+		Set<Move> expectedMovesSet=  new TreeSet<>(Move.getComparator());
+		expectedMovesSet.addAll(Arrays.asList(
 				new Move(Field.of(1,2), Field.of(1,1)),
 				new Move(Field.of(1,3), Field.of(0,2)),
 				new Move(Field.of(1,3), Field.of(2,2)),
 				new Move(Field.of(2,3), Field.of(2,2))
 		));
-		Set<Move> resultMovesSet = new TreeSet<>();
-		for(Node child : root.getChildren(Move.getComparator())){
+		Set<Move> resultMovesSet = new TreeSet<>(Move.getComparator());
+		for(Node child : root.getChildren()){
 			resultMovesSet.add(child.getLastMove());
 		}
 
-		assertSame(expectedMovesSet, resultMovesSet);
+		assertEquals(expectedMovesSet, resultMovesSet);
 	}
 }
