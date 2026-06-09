@@ -1,5 +1,7 @@
 package pl.agh.edu.fis.PojedynekRobotow.Plansza;
 
+import java.util.Comparator;
+
 public class Move {
 	private final Field start;
 	private final Field end;
@@ -27,5 +29,17 @@ public class Move {
 		} else {
 			return false;
 		}
+	}
+
+	public static Comparator<Move> getComparator() {
+		return (a, b)->{
+			if(a.getStart() == b.getStart() && a.getEnd() == b.getEnd()) {
+				return 0;
+			} else if (a.getStart() == b.getStart()){
+				return a.getEnd().compareTo(b.getEnd());
+			} else {
+				return a.getStart().compareTo(b.getStart());
+			}
+		};
 	}
 }

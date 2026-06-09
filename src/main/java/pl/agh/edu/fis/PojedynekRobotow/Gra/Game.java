@@ -1,6 +1,7 @@
 package pl.agh.edu.fis.PojedynekRobotow.Gra;
 
 import javafx.application.Application;
+import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.scene.Node;
 import javafx.scene.paint.Color;
@@ -28,22 +29,22 @@ public class Game extends Application {
     private boolean turn;
     Stage globalStage; //serce mnie boli, kiedy na to patrzę.
     boolean botPresent;
+    private final ExecutorService threadExecutor = Executors.newSingleThreadExecutor();
 
     public void playOut(Move move){
-        Future<Move> botMove;
         try {
             if(botPresent){
                 board.performMove(move, turn);
                 prepareBoard(board);
-//                globalStage.show();
 
-                try(ExecutorService threads = Executors.newFixedThreadPool(1)) {
-                    botMove = threads.submit(()->bot.getMove(board));
+                threadExecutor.submit(() -> {
+                    Move botMove = bot.getMove(board);
 
-                    board.performMove(botMove.get(), !turn);
-                } catch (Exception e) {
-                    throw new RuntimeException(e);
-                }
+                    Platform.runLater(() -> {
+                        board.performMove(botMove, !turn);
+                        prepareBoard(board);
+                    });
+                });
 
             } else {
                 board.performMove(move, turn);

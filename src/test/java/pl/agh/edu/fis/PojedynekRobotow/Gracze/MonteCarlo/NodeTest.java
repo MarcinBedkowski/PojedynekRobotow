@@ -3,7 +3,13 @@ package pl.agh.edu.fis.PojedynekRobotow.Gracze.MonteCarlo;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import pl.agh.edu.fis.PojedynekRobotow.Plansza.Board;
+import pl.agh.edu.fis.PojedynekRobotow.Plansza.Field;
 import pl.agh.edu.fis.PojedynekRobotow.Plansza.Move;
+
+import java.util.Arrays;
+import java.util.List;
+import java.util.Set;
+import java.util.TreeSet;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -15,7 +21,7 @@ class NodeTest {
 		root = new Node(new Board(), true);
 		Node child;
 
-		for(Move move : root.getBoardImage().getAllPossibleMoves(root.isSide1())){
+		for (Move move : root.getBoardImage().getAllPossibleMoves(root.isSide1())) {
 			child = new Node(root.getBoardImage(), move, root.isSide1());
 			root.getChildren().add(child);
 			child.setParent(root);
@@ -23,7 +29,49 @@ class NodeTest {
 	}
 
 	@Test
-	void test() {
+	void testGetChildrenRightSize() {
+		assertEquals(4, root.getChildren().size());
+	}
 
+	@Test
+	void testGetBoardImage() {
+		Board board4 = new Board();
+
+		assertEquals(board4.toString(), root.getBoardImage().toString());
+	}
+
+	@Test
+	void testIncrementVisitCount() {
+		root.incrementVisitCount();
+		assertEquals(1, root.getVisitCount());
+	}
+
+	@Test
+	void testIncrementWinCount() {
+		root.incrementWinCount();
+		assertEquals(1, root.getWinCount());
+	}
+
+	@Test
+	void testGetRoot() {
+		for(Node child : root.getChildren())
+			assertSame(root, child.getParent());
+	}
+
+	@Test
+	void testGetLastMove() {
+
+		Set<Move> expectedMovesSet = new TreeSet<>(Arrays.asList(
+				new Move(Field.of(1,2), Field.of(1,1)),
+				new Move(Field.of(1,3), Field.of(0,2)),
+				new Move(Field.of(1,3), Field.of(2,2)),
+				new Move(Field.of(2,3), Field.of(2,2))
+		));
+		Set<Move> resultMovesSet = new TreeSet<>();
+		for(Node child : root.getChildren(Move.getComparator())){
+			resultMovesSet.add(child.getLastMove());
+		}
+
+		assertSame(expectedMovesSet, resultMovesSet);
 	}
 }
