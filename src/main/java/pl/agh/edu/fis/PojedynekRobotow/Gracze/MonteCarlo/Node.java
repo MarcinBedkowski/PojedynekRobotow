@@ -14,7 +14,7 @@ public class Node implements Comparable<Node> {
 	private Move lastMove;
 	private int winCount;
 	private int visitCount;
-	private final boolean side1; //A zatem side1 oznacza gracza który BĘDZIE wykonywał ruch
+	private final boolean side1; //A zatem side1 oznacza gracza, który BĘDZIE wykonywał ruch
 
 	public Node(Board board, boolean side1){
 		this.boardImage = new Board(board);
