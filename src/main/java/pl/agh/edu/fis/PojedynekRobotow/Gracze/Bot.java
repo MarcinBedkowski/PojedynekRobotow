@@ -10,7 +10,14 @@ import pl.agh.edu.fis.PojedynekRobotow.Plansza.Move;
 import java.util.List;
 import java.util.Random;
 
+/**
+ * Represents a computer player.
+ */
 public class Bot extends Player {
+	/**
+	 * Selects the computer's side of the board.
+	 * @param side1 the side the bot is to play on
+	 */
 	public Bot(boolean side1) {
 		super(side1);
 	}

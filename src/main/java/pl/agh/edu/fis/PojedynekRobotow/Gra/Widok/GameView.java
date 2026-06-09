@@ -45,8 +45,19 @@ public class GameView {
 
 		boardView.setMinSize(300, 400);
 
-		root.setCenter(boardView);
+		StackPane boardContainer = new StackPane(boardView);
+		boardContainer.getStyleClass().add("board-container");
+
+		root.setCenter(boardContainer);
 		root.setMinHeight(500);
+
+		topPieces.setPrefHeight(80);
+		topPieces.setMinHeight(80);
+		topPieces.setMaxHeight(80);
+
+		bottomPieces.setPrefHeight(80);
+		bottomPieces.setMinHeight(80);
+		bottomPieces.setMaxHeight(80);
 
 
 		Scene scene = new Scene(root);
@@ -55,6 +66,7 @@ public class GameView {
 		boardView.getStyleClass().add("board");
 		stage.setScene(scene);
 		stage.setTitle("Gra");
+		stage.centerOnScreen();
 		stage.show();
 		root.requestFocus();
 	}
@@ -64,6 +76,10 @@ public class GameView {
 		winAlert.setTitle("Koniec gry");
 		winAlert.setHeaderText(null);
 		winAlert.setContentText(turn ? "Wygrywa gracz dolny." : "Wygrywa gracz górny.");
+
+		winAlert.getDialogPane().getStylesheets().add(getClass().getResource("game.css").toExternalForm());
+		winAlert.getDialogPane().getStyleClass().add("win-dialog");
+
 		winAlert.showAndWait();
 	}
 

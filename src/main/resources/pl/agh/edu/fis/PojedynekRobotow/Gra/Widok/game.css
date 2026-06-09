@@ -1,18 +1,47 @@
 .game-root {
     -fx-background-color: linear-gradient(to bottom, #1a1a1a, #2f2f2f);
     -fx-padding: 20;
+    -fx-pref-width: 350;
+    -fx-pref-height: 600;
 }
 
 .board {
-    -fx-hgap: 2;
-    -fx-vgap: 2;
+    -fx-hgap: 4;
+    -fx-vgap: 4;
     -fx-alignment: center;
     -fx-padding: 10;
 
-    -fx-background-color: #444444;
-    -fx-border-color: #888888;
+    -fx-pref-width: 300;
+    -fx-pref-height: 400;
+
+    -fx-min-width: 300;
+    -fx-min-height: 400;
+
+    -fx-max-width: 300;
+    -fx-max-height: 400;
+
+
     -fx-border-width: 3;
     -fx-border-radius: 5;
+}
+
+.board-container {
+    -fx-padding: 10;
+    -fx-pref-width: 330;
+    -fx-pref-height: 430;
+
+    -fx-min-width: 330;
+    -fx-min-height: 430;
+
+    -fx-max-width: 330;
+    -fx-max-height: 4300;
+
+    -fx-background-color: rgba(50, 50, 50, 0.8);
+
+    -fx-background-image: url("tloplanszy.png");
+
+    -fx-border-color: white;
+    -fx-border-width: 1;
 }
 
 .field {
@@ -33,3 +62,23 @@
     -fx-effect: dropshadow(gaussian, yellow, 10, 0.5, 0, 0);
 }
 
+.win-dialog {
+    -fx-background-color: #202020;
+}
+
+.win-dialog .content.label {
+    -fx-text-fill: gold;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.win-dialog .button {
+    -fx-background-color: #404040;
+    -fx-text-fill: white;
+    -fx-alignment: center;
+    -fx-text-alignment: center;
+}
+
+.win-dialog .button:hover {
+    -fx-background-color: #606060;
+}

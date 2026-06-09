@@ -25,7 +25,9 @@ public class MenuView {
 		Scene scene = new Scene(root);
 		System.out.println(getClass().getResource("menu.css"));
 		scene.getStylesheets().add(getClass().getResource("menu.css").toExternalForm());
+		message.getStyleClass().add("title");
 		stage.setScene(scene);
+		stage.centerOnScreen();
 		root.requestFocus();
 		stage.setTitle("Menu");
 	}

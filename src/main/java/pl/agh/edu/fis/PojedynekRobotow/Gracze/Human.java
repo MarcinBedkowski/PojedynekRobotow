@@ -4,10 +4,23 @@ import pl.agh.edu.fis.PojedynekRobotow.Plansza.*;
 
 import java.util.Scanner;
 
+/**
+ * Represents a human player.
+ */
 public class Human extends Player{
+    /**
+     * Selects the side of the board on which the player plays.
+     * @param side1 the side of a player
+     */
     public Human(boolean side1){
         super(side1);
     }
+
+    /**
+     * Takes a player's move from console input. Tries to make it.
+     * @param board the current board
+     * @return a move which a player wants to make
+     */
     @Override
     public Move getMove(Board board) {
         Scanner input = new Scanner(System.in);
