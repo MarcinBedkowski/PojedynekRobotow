@@ -4,6 +4,7 @@ import pl.agh.edu.fis.PojedynekRobotow.Plansza.Board;
 import pl.agh.edu.fis.PojedynekRobotow.Plansza.Move;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 
@@ -37,6 +38,10 @@ public class Node implements Comparable<Node> {
 		visitCount = 0;
 		winCount = 0;
 		parent = null;
+	}
+
+	public Node findBestNodeWithUCT(){
+		return Collections.max(getChildren());
 	}
 
 	public List<Node> getChildren() {

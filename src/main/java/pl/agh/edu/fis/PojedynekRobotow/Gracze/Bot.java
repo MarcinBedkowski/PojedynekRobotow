@@ -2,7 +2,6 @@ package pl.agh.edu.fis.PojedynekRobotow.Gracze;
 
 import pl.agh.edu.fis.PojedynekRobotow.Gracze.MonteCarlo.Node;
 import pl.agh.edu.fis.PojedynekRobotow.Gracze.MonteCarlo.Tree;
-import pl.agh.edu.fis.PojedynekRobotow.Gracze.MonteCarlo.UCT;
 import pl.agh.edu.fis.PojedynekRobotow.Plansza.Board;
 import pl.agh.edu.fis.PojedynekRobotow.Plansza.BoardStatus;
 import pl.agh.edu.fis.PojedynekRobotow.Plansza.Move;
@@ -46,7 +45,7 @@ public class Bot extends Player {
 	private Node selectPromisingNode(Node parentNode){
 		Node node = parentNode;
 		while(!node.getChildren().isEmpty()){
-			node = UCT.findBestNodeWithUCT(node);
+			node = node.findBestNodeWithUCT();
 		}
 		return node;
 	}
