@@ -75,4 +75,19 @@ class NodeTest {
 
 		assertEquals(expectedMovesSet, resultMovesSet);
 	}
+
+	@Test
+	void testIsSide1(){
+		for(Node child : root.getChildren()){
+			assertFalse(child.isSide1());
+		}
+	}
+
+	@Test
+	void testGetRandomChild(){
+//		Node node;
+		for(int i = 0; i < 100; i++){
+			assertTrue(root.getChildren().contains(root.getRandomChild()));
+		}
+	}
 }
