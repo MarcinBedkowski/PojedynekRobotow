@@ -2,7 +2,9 @@ package pl.agh.edu.fis.PojedynekRobotow.Gracze.MonteCarlo;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import pl.agh.edu.fis.PojedynekRobotow.Gracze.Bot;
 import pl.agh.edu.fis.PojedynekRobotow.Plansza.Board;
+import pl.agh.edu.fis.PojedynekRobotow.Plansza.BoardStatus;
 import pl.agh.edu.fis.PojedynekRobotow.Plansza.Field;
 import pl.agh.edu.fis.PojedynekRobotow.Plansza.Move;
 
@@ -88,6 +90,46 @@ class NodeTest {
 //		Node node;
 		for(int i = 0; i < 100; i++){
 			assertTrue(root.getChildren().contains(root.getRandomChild()));
+		}
+	}
+
+	@Test
+	void testFindBestNodeWithUCTChoosesDifferentChildrenWin(){
+
+
+		Node prevNode = root.findBestNodeWithUCT();
+		Node nextNode;
+		prevNode.incrementVisitCount();
+		root.incrementVisitCount();
+		root.incrementWinCount();
+
+		for(Node child : root.getChildren()){
+			nextNode=root.findBestNodeWithUCT();
+			assertNotSame(prevNode,nextNode);
+			nextNode.incrementVisitCount();
+			root.incrementVisitCount();
+			root.incrementWinCount();
+			prevNode=nextNode;
+		}
+	}
+
+	@Test
+	void testFindBestNodeWithUCTChoosesDifferentChildrenLose() {
+
+
+		Node prevNode = root.findBestNodeWithUCT();
+		Node nextNode;
+		prevNode.incrementVisitCount();
+		prevNode.incrementWinCount();
+		root.incrementVisitCount();
+
+		for (Node child : root.getChildren()) {
+			nextNode = root.findBestNodeWithUCT();
+			assertNotSame(prevNode, nextNode);
+			nextNode.incrementVisitCount();
+			nextNode.incrementWinCount();
+			root.incrementVisitCount();
+			prevNode = nextNode;
 		}
 	}
 }

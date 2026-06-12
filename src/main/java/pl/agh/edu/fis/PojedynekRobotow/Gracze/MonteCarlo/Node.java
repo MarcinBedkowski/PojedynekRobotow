@@ -103,6 +103,8 @@ public class Node implements Comparable<Node> {
 		out.append(visitCount);
 		out.append("\nWC=");
 		out.append(winCount);
+		out.append("\nUCT=");
+		out.append(UCT.uctValue(visitCount, winCount, visitCount));
 		out.append('\n');
 		out.append(boardImage.toString());
 		out.append('\n');
