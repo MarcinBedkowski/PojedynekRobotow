@@ -138,7 +138,7 @@ class BoardTest {
 
 	@Test
 	void testPerformWinningMoveSide1() {
-		Board board = Board.createBoardFromArray(new char[][]{
+		Board board = new Board(new char[][]{
 				{'_', '_', '_'},
 				{'_', 'Y', '_'},
 				{'_', '_', '_'},
@@ -151,7 +151,7 @@ class BoardTest {
 
 	@Test
 	void testPerformWinningMoveSide2() {
-		Board board = Board.createBoardFromArray(new char[][]{
+		Board board = new Board(new char[][]{
 				{'_', '_', '_'},
 				{'_', '_', '_'},
 				{'_', 'y', '_'},
@@ -164,7 +164,7 @@ class BoardTest {
 
 	@Test
 	void testKillingYellowSide1() {
-		Board board = Board.createBoardFromArray(new char[][]{
+		Board board = new Board(new char[][]{
 				{'_', 'y', '_'},
 				{'_', 'B', '_'},
 				{'_', '_', '_'},
@@ -177,7 +177,7 @@ class BoardTest {
 
 	@Test
 	void testKillingYellowSide2() {
-		Board board = Board.createBoardFromArray(new char[][]{
+		Board board = new Board(new char[][]{
 				{'_', 'b', '_'},
 				{'_', 'Y', '_'},
 				{'_', '_', '_'},
@@ -188,15 +188,17 @@ class BoardTest {
 		assertEquals(BoardStatus.SIDE2, board.getStatus());
 	}
 
+//	impossible to pass(right now)
+
 //	@Test
 //	void testCreateFromArray() {
 //		Board board = Board.createBoardFromArray(new char[][]{
+//				{'r', 'y', 'g'},
 //				{'_', 'b', '_'},
-//				{'_', '_', '_'},
-//				{'_', '_', '_'},
-//				{'_', 'B', '_'}
+//				{'_', 'B', '_'},
+//				{'G', 'Y', 'R'}
 //		});
-//
-//		System.out.println(board);
+//		Board expectedBoard=new Board();
+//		assertEquals(expectedBoard.toString(),board.toString());
 //	}
 }
