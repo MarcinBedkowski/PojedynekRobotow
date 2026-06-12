@@ -10,12 +10,20 @@ import java.util.List;
 import java.util.Random;
 
 public class Bot extends Player {
+	private long moveTime;
 	public Bot(boolean side1) {
 		super(side1);
+		moveTime=3_000;
 	}
+
+	public Bot(boolean side1,long time) {
+		super(side1);
+		moveTime=time;
+	}
+
 	@Override
 	public Move getMove(Board board){
-		long end = System.currentTimeMillis() + 3_000;
+		long end = System.currentTimeMillis() + moveTime;
 		int iter = 0;
 
 		Tree monteTree = new Tree(board, isSide1());
@@ -110,5 +118,13 @@ public class Bot extends Player {
 		}
 
 		return mostPopular;
+	}
+
+	public void setMoveTime(long moveTime) {
+		this.moveTime = moveTime;
+	}
+
+	public long getMoveTime() {
+		return moveTime;
 	}
 }
