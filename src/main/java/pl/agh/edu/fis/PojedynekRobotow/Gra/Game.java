@@ -82,6 +82,8 @@ public class Game extends Application {
             button = (FieldButton) node;
             button.setOnAction(e-> handleBoardClick(e));
         }
+
+        globalStage.setOnCloseRequest((e)->threadExecutor.shutdown());
     }
 
     public void attachEventsManu() {
