@@ -29,8 +29,8 @@ public class GreenRobot implements Piece {
     private GreenRobot(int id){
         this.id=id;
         this.sign='G';
-        this.imageStyleRev = "./src/main/java/pl/agh/edu/fis/PojedynekRobotow/Gra/Widok/GreenRobotRev.png";
-        this.imageStyle = "./src/main/java/pl/agh/edu/fis/PojedynekRobotow/Gra/Widok/GreenRobot.png";
+        this.imageStyleRev = "./src/main/resources/pl/agh/edu/fis/PojedynekRobotow/Gra/Widok/greenrev.png";
+        this.imageStyle = "./src/main/resources/pl/agh/edu/fis/PojedynekRobotow/Gra/Widok/green.png";
     }
 
     /**

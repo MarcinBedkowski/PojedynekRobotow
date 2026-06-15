@@ -29,8 +29,8 @@ public class RedRobot implements Piece {
     private RedRobot(int id){
         this.id=id;
         this.sign='R';
-        this.imageStyle = "./src/main/java/pl/agh/edu/fis/PojedynekRobotow/Gra/Widok/RedRobot.png";
-        this.imageStyleRev = "./src/main/java/pl/agh/edu/fis/PojedynekRobotow/Gra/Widok/RedRobotRev.png";
+        this.imageStyle = "./src/main/resources/pl/agh/edu/fis/PojedynekRobotow/Gra/Widok/red.png";
+        this.imageStyleRev = "./src/main/resources/pl/agh/edu/fis/PojedynekRobotow/Gra/Widok/redrev.png";
     }
 
     /**

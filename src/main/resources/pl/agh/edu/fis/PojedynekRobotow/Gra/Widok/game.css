@@ -1,5 +1,5 @@
 .game-root {
-    -fx-background-color: linear-gradient(to bottom, #1a1a1a, #2f2f2f);
+    -fx-background-color: linear-gradient(to bottom, #1a1a1a, #2c2c2c);
     -fx-padding: 20;
     -fx-pref-width: 350;
     -fx-pref-height: 600;
@@ -43,7 +43,7 @@
 
     -fx-background-image: url("tloplanszy.png");
 
-    -fx-border-color: #838301;
+    -fx-border-color: #ba9503;
     -fx-border-width: 5;
 }
 

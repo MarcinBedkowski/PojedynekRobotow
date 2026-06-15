@@ -29,8 +29,8 @@ public class YellowRobot implements Piece {
     private YellowRobot(int id){
         this.id=id;
         this.sign='Y';
-        this.imageStyle = "./src/main/java/pl/agh/edu/fis/PojedynekRobotow/Gra/Widok/YellowRobot.png";
-        this.imageStyleRev = "./src/main/java/pl/agh/edu/fis/PojedynekRobotow/Gra/Widok/YellowRobotRev.png";
+        this.imageStyle = "./src/main/resources/pl/agh/edu/fis/PojedynekRobotow/Gra/Widok/yellow.png";
+        this.imageStyleRev = "./src/main/resources/pl/agh/edu/fis/PojedynekRobotow/Gra/Widok/yellowrev.png";
     }
 
     /**

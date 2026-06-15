@@ -211,7 +211,7 @@ public class GameView {
 			} catch (IOException e) {
 				throw new RuntimeException(e);
 			}
-			BackgroundImage image = new BackgroundImage(new Image(inputImage, size, size, false, true), BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT, BackgroundPosition.DEFAULT, BackgroundSize.DEFAULT);
+			BackgroundImage image = new BackgroundImage(new Image(inputImage, size, size, false, true), BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT, BackgroundPosition.CENTER, BackgroundSize.DEFAULT);
 			button.setBackground(new Background(Collections.singletonList(color), Collections.singletonList(image)));
 		} else {
 			button.setBackground(new Background(color));

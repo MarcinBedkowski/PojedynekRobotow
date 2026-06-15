@@ -27,8 +27,8 @@ public class BlueRobot implements Piece {
     private BlueRobot(int id){
         this.id=id;
         this.sign='B';
-        this.imageStyle = "./src/main/java/pl/agh/edu/fis/PojedynekRobotow/Gra/Widok/BlueRobot.png";
-        this.imageStyleRev = "./src/main/java/pl/agh/edu/fis/PojedynekRobotow/Gra/Widok/BlueRobotRev.png";
+        this.imageStyle = "./src/main/resources/pl/agh/edu/fis/PojedynekRobotow/Gra/Widok/blue.png";
+        this.imageStyleRev = "./src/main/resources/pl/agh/edu/fis/PojedynekRobotow/Gra/Widok/bluerev.png";
     }
 
     /**
