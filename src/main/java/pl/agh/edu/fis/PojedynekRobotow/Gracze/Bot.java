@@ -11,16 +11,22 @@ import java.util.List;
 import java.util.Random;
 
 /**
- * Represents a computer player.
+ * Represents a computer-controlled player. The bot uses the Monte Carlo Tree Search algorithm.
  */
 public class Bot extends Player {
 	/**
-	 * Selects the computer's side of the board.
-	 * @param side1 the side the bot is to play on
+	 * Creates a bot playing on the selected side of the board.
+	 * @param side1 true if the bot plays on side 1, false otherwise
 	 */
 	public Bot(boolean side1) {
 		super(side1);
 	}
+
+	/**
+	 * Calculates and returns the best move for the current board state.
+	 * @param board current board state
+	 * @return the move chosen by the bot
+	 */
 	@Override
 	public Move getMove(Board board){
 		long end = System.currentTimeMillis() + 3_000;
@@ -50,6 +56,11 @@ public class Bot extends Player {
 		return winnerNode.getLastMove();
 	}
 
+	/**
+	 * Selects the most promising node in the search tree using the UCT formula.
+	 * @param parentNode starting node
+	 * @return the most promising node
+	 */
 	private Node selectPromisingNode(Node parentNode){
 		Node node = parentNode;
 		while(!node.getChildren().isEmpty()){
@@ -58,6 +69,10 @@ public class Bot extends Player {
 		return node;
 	}
 
+	/**
+	 * Expands the given node by generating all possible child nodes.
+	 * @param node node to expand
+	 */
 	private void expandNode(Node node){
 		List<Move> possibleMoves = node.getBoardImage().getAllPossibleMoves(node.isSide1());
 		for(Move move : possibleMoves){
@@ -67,6 +82,11 @@ public class Bot extends Player {
 		}
 	}
 
+	/**
+	 * Simulates a random playout from the given node until the game ends.
+	 * @param node starting node for the simulation
+	 * @return the final BoardStatus of the simulated game
+	 */
 	private BoardStatus simulateRandomPlayout(Node node){
 		Board tempBoard = new Board(node.getBoardImage());
 		Random gen = new Random();
@@ -86,6 +106,11 @@ public class Bot extends Player {
 		return tempBoard.getStatus();
 	}
 
+	/**
+	 * Propagates the simulation result back through the tree by updating visit and win counts.
+	 * @param node node from which the propagation starts
+	 * @param result result of the simulated game
+	 */
 	private void backPropagation(Node node, BoardStatus result){
 
 		Node tempNode = node;
@@ -108,6 +133,11 @@ public class Bot extends Player {
 		}
 	}
 
+	/**
+	 * Returns the child node that has been visited the most times.
+	 * @param node parent node
+	 * @return the most popular child node
+	 */
 	private Node getMostPopularChild(Node node){
 		if(node.getChildren().isEmpty()) return null;
 

@@ -10,6 +10,8 @@
     -fx-vgap: 4;
     -fx-alignment: center;
     -fx-padding: 10;
+    -fx-hgap: 15px;
+    -fx-vgap: 15px;
 
     -fx-pref-width: 300;
     -fx-pref-height: 400;
@@ -27,22 +29,22 @@
 
 .board-container {
     -fx-padding: 10;
-    -fx-pref-width: 330;
-    -fx-pref-height: 430;
+    -fx-pref-width: 320;
+    -fx-pref-height: 425;
     -fx-alignment: center;
 
-    -fx-min-width: 330;
-    -fx-min-height: 430;
+    -fx-min-width: 320;
+    -fx-min-height: 425;
 
-    -fx-max-width: 330;
-    -fx-max-height: 430;
+    -fx-max-width: 320;
+    -fx-max-height: 425;
 
     -fx-background-color: rgba(50, 50, 50, 0.8);
 
     -fx-background-image: url("tloplanszy.png");
 
-    -fx-border-color: white;
-    -fx-border-width: 1;
+    -fx-border-color: #838301;
+    -fx-border-width: 5;
 }
 
 .field {
@@ -61,6 +63,28 @@
 
 .field:hover {
     -fx-effect: dropshadow(gaussian, yellow, 10, 0.5, 0, 0);
+}
+
+.board-field {
+    -fx-pref-width: 90;
+    -fx-pref-height: 90;
+
+    -fx-min-width: 90;
+    -fx-min-height: 90;
+
+    -fx-max-width: 90;
+    -fx-max-height: 90;
+}
+
+.captured-field {
+    -fx-pref-width: 50;
+    -fx-pref-height: 50;
+
+    -fx-min-width: 50;
+    -fx-min-height: 50;
+
+    -fx-max-width: 50;
+    -fx-max-height: 50;
 }
 
 .win-dialog {

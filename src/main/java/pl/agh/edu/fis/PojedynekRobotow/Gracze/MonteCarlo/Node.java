@@ -7,6 +7,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
+/**
+ * Represents a node in the Monte Carlo Tree Search.
+ */
 public class Node implements Comparable<Node> {
 	private List<Node> children;
 	private Node parent;
@@ -16,6 +19,11 @@ public class Node implements Comparable<Node> {
 	private int visitCount;
 	private final boolean side1; //A zatem side1 oznacza gracza który BĘDZIE wykonywał ruch
 
+	/**
+	 * Creates a root node for the search tree.
+	 * @param board current board state
+	 * @param side1 side that is about to move
+	 */
 	public Node(Board board, boolean side1){
 		this.boardImage = new Board(board);
 		this.lastMove = null;
@@ -27,6 +35,12 @@ public class Node implements Comparable<Node> {
 		parent = null;
 	}
 
+	/**
+	 * Creates a child node by applying the given move to the board state.
+	 * @param board parent board state
+	 * @param move move leading to this node
+	 * @param prevSide1 side that performed the move
+	 */
 	public Node(Board board, Move move, boolean prevSide1) {
 		this.boardImage = new Board(board);
 		this.lastMove = move;
@@ -39,42 +53,85 @@ public class Node implements Comparable<Node> {
 		parent = null;
 	}
 
+	/**
+	 * Returns the list of child nodes.
+	 * @return list of children
+	 */
 	public List<Node> getChildren() {
 		return children;
 	}
 
+	/**
+	 * Returns the parent node.
+	 * @return parent node
+	 */
 	public Node getParent() {
 		return parent;
 	}
 
+	/**
+	 * Sets the parent node.
+	 * @param parent parent node to set
+	 */
 	public void setParent(Node parent) {
 		this.parent = parent;
 	}
 
+	/**
+	 * Returns the board state stored in this node.
+	 * @return board state
+	 */
 	public Board getBoardImage() {
 		return boardImage;
 	}
 
+
+	/**
+	 * Returns the side that is about to move.
+	 * @return true for side 1, false otherwise
+	 */
 	public boolean isSide1() {
 		return side1;
 	}
 
+	/**
+	 * Increments the win counter of this node.
+	 */
 	public void incrementWinCount() {winCount++;}
 
+	/**
+	 * Increments the visit counter of this node.
+	 */
 	public void incrementVisitCount() {visitCount++;}
 
+	/**
+	 * Returns the move that led to this node.
+	 * @return last move
+	 */
 	public Move getLastMove() {
 		return lastMove;
 	}
 
+	/**
+	 * Returns the number of visits of this node.
+	 * @return visit count
+	 */
 	public int getVisitCount() {
 		return visitCount;
 	}
 
+	/**
+	 * Returns the number of wins of this node.
+	 * @return win count
+	 */
 	public int getWinCount() {
 		return winCount;
 	}
 
+	/**
+	 * Returns a random child node.
+	 * @return randomly selected child node
+	 */
 	public Node getRandomChild(){
 		Random gen = new Random();
 		int index = gen.nextInt(children.size());
@@ -83,6 +140,11 @@ public class Node implements Comparable<Node> {
 		return child;
 	}
 
+	/**
+	 * Compares this node with another node using the UCT value.
+	 * @param node node to compare with
+	 * @return comparison result based on UCT values
+	 */
 	@Override
 	public int compareTo(Node node){
 		double myValue = UCT.uctValue(this.parent.visitCount, this.winCount, this.visitCount);

@@ -6,7 +6,10 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
-
+/**
+ * Represents the main menu view of the application.
+ * Allows the player to choose the game mode.
+ */
 public class MenuView {
 	private VBox root;
 	private Label message;
@@ -14,6 +17,10 @@ public class MenuView {
 	private Button pve;
 	private Button eve;
 
+	/**
+	 * Creates and displays the main menu.
+	 * @param stage application window
+	 */
 	public MenuView(Stage stage) {
 		message = new Label("Wybierz tryb");
 		pvp = new Button("Gracz vs. Gracz");
@@ -32,14 +39,26 @@ public class MenuView {
 		stage.setTitle("Menu");
 	}
 
+	/**
+	 * Returns the player vs player button.
+	 * @return PvP button
+	 */
 	public Button getPvp() {
 		return pvp;
 	}
 
+	/**
+	 * Returns the player vs computer button.
+	 * @return PvE button
+	 */
 	public Button getPve() {
 		return pve;
 	}
 
+	/**
+	 * Returns the computer vs computer button.
+	 * @return EvE button
+	 */
 	public Button getEve() {
 		return eve;
 	}

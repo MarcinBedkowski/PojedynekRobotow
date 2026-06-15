@@ -17,7 +17,7 @@ public class Human extends Player{
     }
 
     /**
-     * Takes a player's move from console input. Tries to make it.
+     * Takes a player's move from console input.
      * @param board the current board
      * @return a move which a player wants to make
      */

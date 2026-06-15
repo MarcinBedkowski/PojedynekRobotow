@@ -20,6 +20,9 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 
+/**
+ * Main class responsible for initializing the interface, controlling the game flow and interactions.
+ */
 public class Game extends Application {
 //    private static Game instance;
     private Board board;
@@ -31,6 +34,10 @@ public class Game extends Application {
     boolean botPresent;
     private final ExecutorService threadExecutor = Executors.newSingleThreadExecutor();
 
+    /**
+     * Executes the specified move and updates the game state.
+     * @param move move to be executed
+     */
     public void playOut(Move move){
         try {
             if(botPresent){
@@ -63,6 +70,10 @@ public class Game extends Application {
 
     }
 
+    /**
+     * Starts the JavaFX application and displays the main menu.
+     * @param stage primary application window
+     */
     @Override
     public void start(Stage stage) {
         globalStage = stage;
@@ -71,10 +82,17 @@ public class Game extends Application {
         stage.show();
     }
 
+    /**
+     * Launches the JavaFX application.
+     * @param args command-line arguments
+     */
     public static void main(String[] args){
         launch(args);
     }
 
+    /**
+     * Attaches click handlers to all board fields.
+     */
     public void attachEventsGame() {
         FieldButton button;
 
@@ -84,12 +102,21 @@ public class Game extends Application {
         }
     }
 
+    /**
+     * Attaches action handlers to menu buttons.
+     * Allows the player to select game mode.
+     */
     public void attachEventsManu() {
         menu.getPvp().setOnAction(e->initializePvp());
         menu.getPve().setOnAction(e->initializePve());
 //        menu.getEve().setOnAction(e->initializeEve());
     }
 
+    /**
+     * Handles clicks on board fields.
+     * Allows the player to select a piece and perform a move.
+     * @param event button click event
+     */
     public void handleBoardClick(ActionEvent event) {
         FieldButton button = (FieldButton) event.getTarget();
         FieldButton nextButton;
@@ -124,6 +151,9 @@ public class Game extends Application {
 
     }
 
+    /**
+     * Attaches click handlers to captured pieces so a player can select them.
+     */
     public void attachEventsPieces() {
         FieldButton button;
 
@@ -138,6 +168,10 @@ public class Game extends Application {
         }
     }
 
+    /**
+     * Handles clicks on captured pieces.
+     * @param event button click event
+     */
     public void handlePlace(ActionEvent event) {
         FieldButton button = (FieldButton) event.getTarget();
         FieldButton nextButton;
@@ -165,6 +199,9 @@ public class Game extends Application {
         }
     }
 
+    /**
+     * Initializes a new player vs player game, prepares the board.
+     */
     public void initializePvp() {
         turn = true;
         board = new Board();
@@ -174,6 +211,9 @@ public class Game extends Application {
         attachEventsGame();
     }
 
+    /**
+     * Initializes a new player vs computer game, prepares the board.
+     */
     public void initializePve() {
         turn = true;
         board = new Board();
@@ -183,6 +223,11 @@ public class Game extends Application {
         attachEventsGame();
     }
 
+    /**
+     * Refreshes the graphical representation of the board.
+     * Redraws all elements and reattaches event handlers.
+     * @param board board to be displayed
+     */
     public void prepareBoard(Board board) {
         gameView.drawBoard(board);
         attachEventsPieces();

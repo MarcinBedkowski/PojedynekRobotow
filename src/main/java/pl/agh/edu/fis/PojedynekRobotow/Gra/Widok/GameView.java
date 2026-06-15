@@ -21,6 +21,9 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Collections;
 
+/**
+ * Represents the graphical display of the board and interaction with the game.
+ */
 public class GameView {
 	private BorderPane root;
 	private GridPane boardView;
@@ -28,6 +31,11 @@ public class GameView {
 	private HBox topPieces;
 	private HBox bottomPieces;
 
+	/**
+	 * Creates the graphical game view for the given board.
+	 * @param stage application window
+	 * @param board board to be displayed
+	 */
 	public GameView(Stage stage, Board board) {
 		root = new BorderPane();
 		boardView = new GridPane();
@@ -37,6 +45,7 @@ public class GameView {
 		for (int i = 0; i < Board.MAX_X; i++) {
 			for (int j = 0; j < Board.MAX_Y; j++) {
 				button = new FieldButton(i,j);
+				button.getStyleClass().add("board-field");
 				button.setMinSize(100,100);
 				boardView.add(button, i, j);
 			}
@@ -77,6 +86,10 @@ public class GameView {
 		root.requestFocus();
 	}
 
+	/**
+	 * Displays a dialog informing the players about the winner.
+	 * @param turn indicates which player won the game
+	 */
 	public void showWinDialog(boolean turn){
 		Alert winAlert = new Alert(Alert.AlertType.INFORMATION);
 		winAlert.setTitle("Koniec gry");
@@ -89,6 +102,11 @@ public class GameView {
 		winAlert.showAndWait();
 	}
 
+	/**
+	 * Updates the graphical representation of the board.
+	 * Refreshes all board fields and captured pieces.
+	 * @param board board to be displayed
+	 */
 	public void drawBoard(Board board) {
 		selectedButton = null;
 		String text;
@@ -107,6 +125,7 @@ public class GameView {
 		for(Field field : board.getFields()){
 			if(!field.isFormBoard()) {
 				button = new FieldButton(field.getX(), field.getY());
+				button.getStyleClass().add("captured-field");
 				button.setMinSize(50,50);
 				paintButton(board, button, Color.LIGHTGRAY, 50);
 				if(board.isSide1(board.pieceOnField(field))) {
@@ -123,22 +142,43 @@ public class GameView {
 		}
 	}
 
+	/**
+	 * Returns the root of the game view.
+	 * @return root BorderPane
+	 */
 	public BorderPane getRoot() {
 		return root;
 	}
 
+	/**
+	 * Returns the grid containing board fields.
+	 * @return board grid
+	 */
 	public GridPane getBoardView() {
 		return boardView;
 	}
 
+	/**
+	 * Returns the currently selected field button.
+	 * @return selected button or null if none is selected
+	 */
 	public FieldButton getSelectedButton() {
 		return selectedButton;
 	}
 
+	/**
+	 * Sets the currently selected field button.
+	 * @param selectedButton selected button
+	 */
 	public void setSelectedButton(FieldButton selectedButton) {
 		this.selectedButton = selectedButton;
 	}
 
+	/**
+	 * Returns the button corresponding to the specified field.
+	 * @param field searched field
+	 * @return matching button or null if not found
+	 */
 	public FieldButton getButton(Field field) {
 		FieldButton button;
 
@@ -151,6 +191,13 @@ public class GameView {
 		return null;
 	}
 
+	/**
+	 * Updates the appearance of a field button.
+	 * @param board current board state
+	 * @param button button to be painted
+	 * @param fill background color
+	 * @param size size of the displayed image
+	 */
 	public static void paintButton(Board board, FieldButton button, Paint fill, int size) {
 		Piece piece = board.pieceOnField(button.getField());
 		InputStream inputImage;
@@ -171,10 +218,18 @@ public class GameView {
 		}
 	}
 
+	/**
+	 * Returns the container displaying captured pieces belonging to the upper player.
+	 * @return upper captured pieces container
+	 */
 	public HBox getTopPieces() {
 		return topPieces;
 	}
 
+	/**
+	 * Returns the container displaying captured pieces belonging to the lower player.
+	 * @return lower captured pieces container
+	 */
 	public HBox getBottomPieces() {
 		return bottomPieces;
 	}
