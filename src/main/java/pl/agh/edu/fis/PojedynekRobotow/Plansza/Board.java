@@ -345,8 +345,8 @@ public class Board {
 	 * 			        {'_', 'B', '_'},
 	 * 				    {'G', 'Y', 'R'}
 	 * 			        }
-	 * 			        b,g,r,y - robots of upper side
-	 * 			        B,G,R,Y - robots of bottom size
+	 * 			        b,g,r,y,e - robots of upper side
+	 * 			        B,G,R,Y,E - robots of bottom size
 	 * 			        any unknown sign is interpreted as empty field
 	 * 			        there is no way of indicating that there are any captured pieces.
 	 */
@@ -355,7 +355,6 @@ public class Board {
 			throw new RuntimeException("Impossible to create Board from that array.");
 		}
 
-		int pieceCounter = 0;
 		gameBoard = HashMap.newHashMap(8);
 		piecesOfSide1 = HashSet.newHashSet(8);
 		piecesOfSide2 = HashSet.newHashSet(8);
@@ -365,44 +364,44 @@ public class Board {
 			for (int j = MIN_X; j < MAX_X; j++) {
 				switch (inputArray[i][j]){
 					case 'b':
-						gameBoard.put(Field.of(j,i), BlueRobot.get(pieceCounter));
-						piecesOfSide2.add(BlueRobot.get(pieceCounter++));
+						gameBoard.put(Field.of(j,i), BlueRobot.getFirst());
+						piecesOfSide2.add(BlueRobot.getFirst());
 						break;
 					case 'e':
-						gameBoard.put(Field.of(j,i), EvolvedBlueRobot.get(pieceCounter));
-						piecesOfSide2.add(EvolvedBlueRobot.get(pieceCounter++));
+						gameBoard.put(Field.of(j,i), EvolvedBlueRobot.getFirst());
+						piecesOfSide2.add(EvolvedBlueRobot.getFirst());
 						break;
 					case 'g':
-						gameBoard.put(Field.of(j,i), GreenRobot.get(pieceCounter));
-						piecesOfSide2.add(GreenRobot.get(pieceCounter++));
+						gameBoard.put(Field.of(j,i), GreenRobot.getFirst());
+						piecesOfSide2.add(GreenRobot.getFirst());
 						break;
 					case 'r':
-						gameBoard.put(Field.of(j,i), RedRobot.get(pieceCounter));
-						piecesOfSide2.add(RedRobot.get(pieceCounter++));
+						gameBoard.put(Field.of(j,i), RedRobot.getFirst());
+						piecesOfSide2.add(RedRobot.getFirst());
 						break;
 					case 'y':
-						gameBoard.put(Field.of(j,i), YellowRobot.get(pieceCounter));
-						piecesOfSide2.add(YellowRobot.get(pieceCounter++));
+						gameBoard.put(Field.of(j,i), YellowRobot.getFirst());
+						piecesOfSide2.add(YellowRobot.getFirst());
 						break;
 					case 'B':
-						gameBoard.put(Field.of(j,i), BlueRobot.get(pieceCounter));
-						piecesOfSide1.add(BlueRobot.get(pieceCounter++));
+						gameBoard.put(Field.of(j,i), BlueRobot.getSecond());
+						piecesOfSide1.add(BlueRobot.getSecond());
 						break;
 					case 'E':
-						gameBoard.put(Field.of(j,i), EvolvedBlueRobot.get(pieceCounter));
-						piecesOfSide1.add(EvolvedBlueRobot.get(pieceCounter++));
+						gameBoard.put(Field.of(j,i), EvolvedBlueRobot.getSecond());
+						piecesOfSide1.add(EvolvedBlueRobot.getSecond());
 						break;
 					case 'G':
-						gameBoard.put(Field.of(j,i), GreenRobot.get(pieceCounter));
-						piecesOfSide1.add(GreenRobot.get(pieceCounter++));
+						gameBoard.put(Field.of(j,i), GreenRobot.getSecond());
+						piecesOfSide1.add(GreenRobot.getSecond());
 						break;
 					case 'R':
-						gameBoard.put(Field.of(j,i), RedRobot.get(pieceCounter));
-						piecesOfSide1.add(RedRobot.get(pieceCounter++));
+						gameBoard.put(Field.of(j,i), RedRobot.getSecond());
+						piecesOfSide1.add(RedRobot.getSecond());
 						break;
 					case 'Y':
-						gameBoard.put(Field.of(j,i), YellowRobot.get(pieceCounter));
-						piecesOfSide1.add(YellowRobot.get(pieceCounter++));
+						gameBoard.put(Field.of(j,i), YellowRobot.getSecond());
+						piecesOfSide1.add(YellowRobot.getSecond());
 						break;
 				}
 			}
