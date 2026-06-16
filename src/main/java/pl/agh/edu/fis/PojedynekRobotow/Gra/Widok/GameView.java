@@ -233,4 +233,24 @@ public class GameView {
 	public HBox getBottomPieces() {
 		return bottomPieces;
 	}
+
+	public FieldButton refreshButton(FieldButton oldButton){
+		FieldButton freshButton;
+
+		for(Node node:topPieces.getChildren()){
+			freshButton=(FieldButton) node;
+			if(freshButton.getField()==oldButton.getField()){
+				return freshButton;
+			}
+		}
+
+		for(Node node:bottomPieces.getChildren()){
+			freshButton=(FieldButton) node;
+			if(freshButton.getField()==oldButton.getField()){
+				return freshButton;
+			}
+		}
+
+		return null;
+	}
 }
