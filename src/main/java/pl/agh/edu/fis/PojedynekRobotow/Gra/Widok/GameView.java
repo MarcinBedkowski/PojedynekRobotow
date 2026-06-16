@@ -42,8 +42,6 @@ public class GameView {
 		root = new BorderPane();
 		boardView = new GridPane();
 		FieldButton button;
-		Font font=Font.loadFont(getClass().getResourceAsStream("American Captain.ttf"), 14);
-
 		for (int i = 0; i < Board.MAX_X; i++) {
 			for (int j = 0; j < Board.MAX_Y; j++) {
 				button = new FieldButton(i,j);

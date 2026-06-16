@@ -4,6 +4,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
+import javafx.scene.text.Font;
 import javafx.stage.Stage;
 
 /**
@@ -26,6 +27,8 @@ public class MenuView {
 		pvp = new Button("Gracz vs. Gracz");
 		pve = new Button("Gracz vs. Bot");
 		eve = new Button("Bot vs. Bot");
+		Font.loadFont(getClass().getResourceAsStream("American Captain.ttf"), 14);
+
 
 		root = new VBox(10, message, pvp, pve/*, eve*/);
 
