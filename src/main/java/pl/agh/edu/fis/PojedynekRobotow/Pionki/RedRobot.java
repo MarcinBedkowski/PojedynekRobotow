@@ -53,6 +53,10 @@ public class RedRobot implements Piece {
 
 	}
 
+    /**
+     * Returns first instance of a robot. If it doesn't already exist, it creates a new one with correct id.
+     * @return first instance of robot
+     */
     public static RedRobot getFirst(){
         if(instances[0]==null){
             if(instances[1]!=null)
@@ -63,6 +67,10 @@ public class RedRobot implements Piece {
         return instances[0];
     }
 
+    /**
+     * Returns second instance of a robot. If it doesn't already exist, it creates a new one with correct id.
+     * @return second instance of robot
+     */
     public static RedRobot getSecond(){
         if(instances[1]==null){
             if(instances[0]!=null)

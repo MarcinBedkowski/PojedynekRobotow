@@ -335,9 +335,7 @@ public class Board {
 
 	/**
 	 * Creates board from two-dimensional array of chars. This creator should be used only in tests as its usage can lead to many problems.
-	 * It's impossible to create board via default constructor after using this one (generally speaking, it would be hard to use any constructor except copy constructor
-	 * after using this one).
-	 * It's possible to create invalid board via this constructor.
+	 * It's possible to create invalid board using this constructor.
 	 * @param inputArray two-dimensional array of chars representing board, in example:
 	 *                  {
 	 * 				    {'r', 'y', 'g'},
