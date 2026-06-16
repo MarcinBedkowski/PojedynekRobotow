@@ -145,7 +145,7 @@ public class Game extends Application {
 
             if (selectedPiece.equals(piece)) {
                 prepareBoard(board);
-            }else if(board.isSide1(selectedPiece)==board.isSide1(piece)){
+            }else if(piece != null && board.isSide1(selectedPiece)==board.isSide1(piece)){
                 prepareBoard(board);
                 selectButton(button);
             } else {
@@ -195,7 +195,7 @@ public class Game extends Application {
             selectedPiece = board.pieceOnField(gameView.getSelectedButton().getField());
             if (selectedPiece.equals(piece)) {
                 prepareBoard(board);
-            } else if (board.isSide1(selectedPiece)==board.isSide1(piece)) {
+            } else if (piece!=null&&board.isSide1(selectedPiece)==board.isSide1(piece)) {
                 prepareBoard(board);
                 selectButton(button);
             }
