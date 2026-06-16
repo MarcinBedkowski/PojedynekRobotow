@@ -5,6 +5,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import pl.agh.edu.fis.PojedynekRobotow.Gracze.Bot;
 
+import java.sql.SQLOutput;
 import java.util.Arrays;
 import java.util.List;
 
@@ -84,13 +85,15 @@ class FieldTest {
         testBot.getMove(testBoard);
 
 //        System.out.println(Field.getKnownFields());
-        //Może to kiepski test, ale liczba utworzonych pól jest losowa, a 50 pól to lepiej niż kilka tysięcy.
+        //Może to kiepski test, ale liczba utworzonych pól jest losowa, a 100 pól to lepiej niż kilka tysięcy.
         //W rzeczywistości maksymalna liczba to 38, ale w testach są 3 pola, które nie mogą powstać w wyniku działania
         //algorytmu (<4, 2>, <4, 3> i <4, 4>) zatem test powinien zwracać zawsze liczbę 41. Liczba 38 wynika ze wzoru:
         //8+(Board.MAX_X-Board.MIN_X+2)*(Board.MAX_Y-Board.MIN_Y+2), czyli wszystkie roboty (EvolvedBlueRobot nie
         // może stać na własnym polu) * 2 + wszystkie pola dozwolone na planszy oraz te niedozwolone, które sąsiadują
         // bezpośrednio z jakimś dozwolonym polem. Ostatecznie: 4*2 + 5*6 + 3 = 41.
-        assertTrue(Field.countKnownFields() < 50);
+        //Nie uwzględnia to jednak tego, że maven dokonuje testów jednocześnie, a więc są też wszystkie Fieldy z testów
+        //dla pionków, których jest 49 z samej planszy. A zatem liczba pól to około 70.
+        assertTrue(Field.countKnownFields() < 100);
     }
 
     @Test
