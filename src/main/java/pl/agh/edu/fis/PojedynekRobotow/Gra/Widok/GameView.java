@@ -234,4 +234,29 @@ public class GameView {
 	public HBox getBottomPieces() {
 		return bottomPieces;
 	}
+
+	/**
+	 * After redrawing board all external handles to captured pieces are not actual. Method takes outdated button and returns the same button but actual.
+	 * @param oldButton outdated button
+	 * @return actual button
+	 */
+	public FieldButton refreshButton(FieldButton oldButton){
+		FieldButton freshButton;
+
+		for(Node node:topPieces.getChildren()){
+			freshButton=(FieldButton) node;
+			if(freshButton.getField()==oldButton.getField()){
+				return freshButton;
+			}
+		}
+
+		for(Node node:bottomPieces.getChildren()){
+			freshButton=(FieldButton) node;
+			if(freshButton.getField()==oldButton.getField()){
+				return freshButton;
+			}
+		}
+
+		return null;
+	}
 }

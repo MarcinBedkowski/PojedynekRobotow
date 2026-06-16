@@ -138,20 +138,16 @@ public class Game extends Application {
 
         if (gameView.getSelectedButton() == null) {
             if (piece != null && board.isSide1(piece) == turn) {
-                gameView.setSelectedButton(button);
-                GameView.paintButton(board, button, Color.rgb(244,244,200), 100);
-                for (Move move : field.getPossibleMoves()) {
-                    if (board.checkMove(move, turn)) {
-                        nextButton = gameView.getButton(move.getEnd());
-                        GameView.paintButton(board, nextButton, Color.rgb(236,236,236), 100);
-                    }
-                }
+                selectButton(button);
             }
         } else {
             selectedPiece = board.pieceOnField(gameView.getSelectedButton().getField());
 
             if (selectedPiece.equals(piece)) {
                 prepareBoard(board);
+            }else if(piece != null && board.isSide1(selectedPiece)==board.isSide1(piece)){
+                prepareBoard(board);
+                selectButton(button);
             } else {
                 Move move = new Move(gameView.getSelectedButton().getField(), field);
                 playOut(move);
@@ -193,19 +189,15 @@ public class Game extends Application {
 
         if (gameView.getSelectedButton() == null) {
             if (board.isSide1(piece) == turn) {
-                gameView.setSelectedButton(button);
-                GameView.paintButton(board, button, Color.rgb(244,244,200), 50);
-                for (Node node : gameView.getBoardView().getChildren()) {
-                    nextButton = (FieldButton) node;
-                    if (board.pieceOnField(nextButton.getField()) == null){
-                        GameView.paintButton(board, nextButton, Color.rgb(236,236,236), 100);
-                    }
-                }
+                selectButton(button);
             }
         } else {
             selectedPiece = board.pieceOnField(gameView.getSelectedButton().getField());
             if (selectedPiece.equals(piece)) {
                 prepareBoard(board);
+            } else if (piece!=null&&board.isSide1(selectedPiece)==board.isSide1(piece)) {
+                prepareBoard(board);
+                selectButton(button);
             }
 
         }
@@ -232,7 +224,7 @@ public class Game extends Application {
         bot = new Bot(false);
         gameView = new GameView(globalStage, board);
         botPresent = true;
-        botThinks=false;
+        botThinks = false;
         attachEventsGame();
     }
 
@@ -244,5 +236,36 @@ public class Game extends Application {
     public void prepareBoard(Board board) {
         gameView.drawBoard(board);
         attachEventsPieces();
+    }
+
+    /**
+     * Highlights chosen button and buttons with possible moves.
+     * @param button button to be highlighted
+     */
+    void selectButton(FieldButton button){
+        prepareBoard(board);
+        Field field=button.getField();
+        FieldButton nextButton;
+
+        if(field.isFormBoard()){
+            gameView.setSelectedButton(button);
+            GameView.paintButton(board, button, Color.rgb(244,244,200), 100);
+            for (Move move : field.getPossibleMoves()) {
+                if (board.checkMove(move, turn)) {
+                    nextButton = gameView.getButton(move.getEnd());
+                    GameView.paintButton(board, nextButton, Color.rgb(236,236,236), 100);
+                }
+            }
+        } else {
+            button=gameView.refreshButton(button);
+            gameView.setSelectedButton(button);
+            GameView.paintButton(board, button, Color.rgb(244,244,200), 50);
+            for (Node node : gameView.getBoardView().getChildren()) {
+                nextButton = (FieldButton) node;
+                if (board.pieceOnField(nextButton.getField()) == null){
+                    GameView.paintButton(board, nextButton, Color.rgb(236,236,236), 100);
+                }
+            }
+        }
     }
 }
