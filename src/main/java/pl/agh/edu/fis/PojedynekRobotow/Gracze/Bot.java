@@ -15,7 +15,7 @@ import java.util.Random;
 public class Bot extends Player {
 	private long moveTime;
 	/**
-	 * Creates a bot playing on the selected side of the board.
+	 * Creates a bot playing on the selected side of the board with default time for move (3 seconds).
 	 * @param side1 true if the bot plays on side 1, false otherwise
 	 */
 	public Bot(boolean side1) {
@@ -23,6 +23,11 @@ public class Bot extends Player {
 		moveTime=3_000;
 	}
 
+	/**
+	 * Creates a bot playing on the selected side of the board with given time for move.
+	 * @param side1 true if the bot plays on side 1, false otherwise
+	 * @param time amount of time in milliseconds bot can use to calculate next move
+	 */
 	public Bot(boolean side1,long time) {
 		super(side1);
 		moveTime=time;
@@ -57,9 +62,6 @@ public class Bot extends Player {
 		}
 
 		Node winnerNode = getMostPopularChild(monteTree.getRoot());
-//		System.out.println(monteTree.getRoot());
-//		System.out.println("\n---\n");
-//		System.out.println(winnerNode);
 		return winnerNode.getLastMove();
 	}
 
@@ -157,10 +159,18 @@ public class Bot extends Player {
 		return mostPopular;
 	}
 
+	/**
+	 * Sets an amount of time bot can take to calculate next move.
+	 * @param moveTime amount of time in milliseconds bot can take to calculate next move
+	 */
 	public void setMoveTime(long moveTime) {
 		this.moveTime = moveTime;
 	}
 
+	/**
+	 * Gets amount of time it takes to calculate next move.
+	 * @return amount of time bot can take to calculate next move in milliseconds.
+	 */
 	public long getMoveTime() {
 		return moveTime;
 	}

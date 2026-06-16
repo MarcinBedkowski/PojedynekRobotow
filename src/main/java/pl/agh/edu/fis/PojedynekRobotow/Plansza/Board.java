@@ -333,6 +333,23 @@ public class Board {
 		return gameBoard.keySet();
 	}
 
+	/**
+	 * Creates board from two-dimensional array of chars. This creator should be used only in tests as its usage can lead to many problems.
+	 * It's impossible to create board via default constructor after using this one (generally speaking, it would be hard to use any constructor except copy constructor
+	 * after using this one).
+	 * It's possible to create invalid board via this constructor.
+	 * @param inputArray two-dimensional array of chars representing board, in example:
+	 *                  {
+	 * 				    {'r', 'y', 'g'},
+	 * 				    {'_', 'b', '_'},
+	 * 			        {'_', 'B', '_'},
+	 * 				    {'G', 'Y', 'R'}
+	 * 			        }
+	 * 			        b,g,r,y - robots of upper side
+	 * 			        B,G,R,Y - robots of bottom size
+	 * 			        any unknown sign is interpreted as empty field
+	 * 			        there is no way of indicating that there are any captured pieces.
+	 */
 	public Board(char[][] inputArray) {
 		if(inputArray.length != (MAX_Y-MIN_Y)) {
 			throw new RuntimeException("Impossible to create Board from that array.");

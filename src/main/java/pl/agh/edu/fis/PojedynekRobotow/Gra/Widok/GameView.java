@@ -1,7 +1,6 @@
 package pl.agh.edu.fis.PojedynekRobotow.Gra.Widok;
 
 import javafx.geometry.Insets;
-import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
@@ -109,9 +108,6 @@ public class GameView {
 	 */
 	public void drawBoard(Board board) {
 		selectedButton = null;
-		String text;
-		Piece piece;
-		char sign;
 		FieldButton button;
 
 		topPieces = new HBox();

@@ -42,12 +42,16 @@ public class Move {
 			return false;
 
 		if(obj instanceof Move move) {
-			return move.getStart() == start && move.getEnd() == end;			//Nie ma konieczności, żeby użyć 'start.equals(move.getStart())' bo jest cache na Field.
+			return move.getStart() == start && move.getEnd() == end;
 		} else {
 			return false;
 		}
 	}
 
+	/**
+	 * Moves are not comparable but this method returns comparator for them. Compares starting fields and if they are equal then compares ending fields.
+	 * @return comparator for moves.
+	 */
 	public static Comparator<Move> getComparator() {
 		return (a, b)->{
 			if(a.getStart() == b.getStart() && a.getEnd() == b.getEnd()) {

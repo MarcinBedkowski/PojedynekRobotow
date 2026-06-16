@@ -18,7 +18,6 @@ import pl.agh.edu.fis.PojedynekRobotow.Plansza.Move;
 
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
-import java.util.concurrent.Future;
 
 /**
  * Main class responsible for initializing the interface, controlling the game flow and interactions.
@@ -30,7 +29,7 @@ public class Game extends Application {
     private GameView gameView;
     private MenuView menu;
     private boolean turn;
-    Stage globalStage; //serce mnie boli, kiedy na to patrzę.
+    Stage globalStage;
     boolean botPresent;
     private ExecutorService threadExecutor;
 

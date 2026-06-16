@@ -22,7 +22,7 @@ public class Field implements Comparable<Field> {
 	}
 
 	/**
-	 * Returns a field with given cooridnates. If it is not yet in knownFields, it will be created and added.
+	 * Returns a field with given coordinates. If it is not yet in knownFields, it will be created and added.
 	 * @param x the X coordinate of the field
 	 * @param y the Y coordinate of the field
 	 * @return a field with given coordinates
@@ -83,7 +83,7 @@ public class Field implements Comparable<Field> {
 	}
 
 	/**
-	 * Returns a list of all the adjacent fields.
+	 * Returns a list of all the adjacent fields if the field is from board otherwise throws RunTimeException.
 	 * @return a list containing all the adjacent fields
 	 */
 	public List<Field> getAdjacentFields() {
@@ -104,7 +104,7 @@ public class Field implements Comparable<Field> {
 	}
 
 	/**
-	 * Returns a list of all the moves that can be carried out from a field.
+	 * Returns a list of all the moves that can be carried out from a field. Works properly only for fields from board.
 	 * @return a list of all the possible moves
 	 */
 	public List<Move> getPossibleMoves() {
@@ -117,16 +117,22 @@ public class Field implements Comparable<Field> {
 		return out;
 	}
 
+	/**
+	 * Returns size of knownFields, which is amount of unique fields created this game.
+	 * @return size of knownFields
+	 */
 	public static int countKnownFields() {
 		return knownFields.size();
 	}
 
-	//Używać tylko do testów.
+	/**
+	 * Returns unmodifiable collection of unique Fields crated this game.
+	 * @return collection of unique Fields created this game
+	 */
 	public static Collection<Field> getKnownFields() {
 		return Collections.unmodifiableCollection(knownFields.values());
 	}
 
-	//Jeżeli użyjemy HashMap zamiast TreeMap to compareTo nie jest potrzebne.
 	@Override
 	public int compareTo(Field other){
 		if(x == other.x)
@@ -155,4 +161,9 @@ public class Field implements Comparable<Field> {
 	}
 }
 
+/**
+ * Record that represents x, y coordinates of field, used as key in knownFields.
+ * @param x coordinate x (horizontally)
+ * @param y coordinate y (vertically)
+ */
 record XYPair (int x, int y) {}
