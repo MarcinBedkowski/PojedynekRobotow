@@ -10,6 +10,7 @@ import javafx.scene.image.Image;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.paint.Paint;
+import javafx.scene.text.Font;
 import javafx.stage.Stage;
 import pl.agh.edu.fis.PojedynekRobotow.Pionki.Piece;
 import pl.agh.edu.fis.PojedynekRobotow.Plansza.Board;
@@ -41,6 +42,7 @@ public class GameView {
 		root = new BorderPane();
 		boardView = new GridPane();
 		FieldButton button;
+		Font.loadFont(getClass().getResourceAsStream("/American Captain.ttf"), 14);
 
 
 		for (int i = 0; i < Board.MAX_X; i++) {
@@ -95,7 +97,7 @@ public class GameView {
 		Alert winAlert = new Alert(Alert.AlertType.INFORMATION);
 		winAlert.setTitle("Koniec gry");
 		winAlert.setHeaderText(null);
-		winAlert.setContentText("K o n i e c    g r y\n"+ (turn ? "W y g r y w a    g r a c z    d o l n y ." : "W y g r y w a    g r a c z    g ó r n y ."));
+		winAlert.setContentText("K o n i e c    g r y\n"+ (turn ? "W y g r y w a    g r a c z    d o l n y ." : "W y g r y w a    g r a c z    g o r n y ."));
 
 		winAlert.getDialogPane().getStylesheets().add(getClass().getResource("game.css").toExternalForm());
 		winAlert.getDialogPane().getStyleClass().add("win-dialog");

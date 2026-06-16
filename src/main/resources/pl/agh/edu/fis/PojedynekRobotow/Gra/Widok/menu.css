@@ -10,12 +10,6 @@
     -fx-background-image: url("tlomenu.png");
 }
 
-@font-face {
-    font-family: "American Captain";
-    src: url("American Captain.ttf");
-}
-
-
 .title {
     -fx-text-fill: #d8d8d8;
     -fx-font-size: 26px;
