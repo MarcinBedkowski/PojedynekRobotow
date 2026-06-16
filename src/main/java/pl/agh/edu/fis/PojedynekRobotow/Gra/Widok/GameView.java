@@ -234,6 +234,11 @@ public class GameView {
 		return bottomPieces;
 	}
 
+	/**
+	 * After redrawing board all external handles to captured pieces are not actual. Method takes outdated button and returns the same button but actual.
+	 * @param oldButton outdated button
+	 * @return actual button
+	 */
 	public FieldButton refreshButton(FieldButton oldButton){
 		FieldButton freshButton;
 

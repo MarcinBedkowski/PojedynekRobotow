@@ -238,6 +238,10 @@ public class Game extends Application {
         attachEventsPieces();
     }
 
+    /**
+     * Highlights chosen button and buttons with possible moves.
+     * @param button button to be highlighted
+     */
     void selectButton(FieldButton button){
         prepareBoard(board);
         Field field=button.getField();
