@@ -32,6 +32,7 @@ public class Game extends Application {
     Stage globalStage;
     boolean botPresent;
     private ExecutorService threadExecutor;
+    boolean botThinks;
 
     /**
      * Executes the specified move and updates the game state.
@@ -44,7 +45,9 @@ public class Game extends Application {
                 prepareBoard(board);
 
                 threadExecutor.submit(() -> {
+                    botThinks=true;
                     Move botMove = bot.getMove(board);
+                    botThinks=false;
 
                     Platform.runLater(() -> {
                         board.performMove(botMove, !turn);
@@ -125,6 +128,8 @@ public class Game extends Application {
      * @param event button click event
      */
     public void handleBoardClick(ActionEvent event) {
+        if(botThinks) return;
+
         FieldButton button = (FieldButton) event.getTarget();
         FieldButton nextButton;
         Field field = button.getField();
@@ -178,6 +183,8 @@ public class Game extends Application {
      * @param event button click event
      */
     public void handlePlace(ActionEvent event) {
+        if(botThinks) return;
+
         FieldButton button = (FieldButton) event.getTarget();
         FieldButton nextButton;
         Field field = button.getField();
@@ -225,6 +232,7 @@ public class Game extends Application {
         bot = new Bot(false);
         gameView = new GameView(globalStage, board);
         botPresent = true;
+        botThinks=false;
         attachEventsGame();
     }
 
