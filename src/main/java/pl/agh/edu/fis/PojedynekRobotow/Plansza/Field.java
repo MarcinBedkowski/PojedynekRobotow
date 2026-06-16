@@ -1,18 +1,16 @@
 package pl.agh.edu.fis.PojedynekRobotow.Plansza;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Set;
-import java.util.TreeSet;
+import java.util.*;
 
 /**
  * Represents a field with its coordinates.
  */
 public class Field implements Comparable<Field> {
+
 	/**
 	 * Contains all known fields at certain point in time.
 	 */
-	private static final Set<Field> knownFields = new TreeSet<>();
+	private static final Map<XYPair, Field> knownFields = HashMap.newHashMap(38);
 	private final int x;
 	private final int y;
 	private final boolean formBoard;
@@ -30,13 +28,19 @@ public class Field implements Comparable<Field> {
 	 * @return a field with given coordinates
 	 */
 	public static Field of(int x, int y){
-		for(Field field : knownFields)
-			if(field.x == x && field.y == y)
-				return field;
+//		for(Field field : knownFields)
+//			if(field.x == x && field.y == y)
+//				return field;
+//
+//		Field unknownField = new Field(x, y, true);
+//		knownFields.add(unknownField);
+//		return unknownField;
+		XYPair fieldRequest = new XYPair(x,y);
+		if(!knownFields.containsKey(fieldRequest)) {
+			knownFields.put(fieldRequest, new Field(x,y,true));
+		}
 
-		Field unknownField = new Field(x, y, true);
-		knownFields.add(unknownField);
-		return unknownField;
+		return knownFields.get(fieldRequest);
 	}
 
 	/**
@@ -47,13 +51,11 @@ public class Field implements Comparable<Field> {
 	 */
 	public static Field of(char sign, int index){
 
-		for(Field field : knownFields)
-			if(field.x == (int)sign && field.y == index)
-				return field;
+		XYPair fieldRequest = new XYPair((int)sign,index);
+		if(!knownFields.containsKey(fieldRequest))
+			knownFields.put(fieldRequest, new Field((int)sign,index,false));
 
-		Field unknownField = new Field((int)sign, index, false);
-		knownFields.add(unknownField);
-		return unknownField;
+		return knownFields.get(fieldRequest);
 	}
 
 	/**
@@ -87,6 +89,9 @@ public class Field implements Comparable<Field> {
 	public List<Field> getAdjacentFields() {
 		ArrayList<Field> adjacentFields = new ArrayList<>();
 
+		if(!isFormBoard())
+			throw new RuntimeException("This field is not from board");
+
 		for(int i = this.x-1; i <= this.x+1; i++) {
 			for (int j = this.y-1; j <= this.y+1 ; j++) {
 				if(this.x != i || this.y != j) {
@@ -112,6 +117,16 @@ public class Field implements Comparable<Field> {
 		return out;
 	}
 
+	public static int countKnownFields() {
+		return knownFields.size();
+	}
+
+	//Używać tylko do testów.
+	public static Collection<Field> getKnownFields() {
+		return Collections.unmodifiableCollection(knownFields.values());
+	}
+
+	//Jeżeli użyjemy HashMap zamiast TreeMap to compareTo nie jest potrzebne.
 	@Override
 	public int compareTo(Field other){
 		if(x == other.x)
@@ -139,3 +154,5 @@ public class Field implements Comparable<Field> {
 			return false;
 	}
 }
+
+record XYPair (int x, int y) {}

@@ -13,18 +13,18 @@ public class Board {
 	public static final int MAX_X = 3;
 	public static final int MIN_Y = 0;
 	public static final int MAX_Y = 4;
-	private final TreeMap<Field, Piece> gameBoard;
-	private final ArrayList<Piece> piecesOfSide1;
-	private final ArrayList<Piece> piecesOfSide2;
+	private final Map<Field, Piece> gameBoard;
+	private final Set<Piece> piecesOfSide1;
+	private final Set<Piece> piecesOfSide2;
 	private BoardStatus status = BoardStatus.IN_PROGRESS;
 
 	/**
 	 * Puts all the pieces on the board in a default setting. Adds pieces to lists of certain players.
 	 */
 	public Board(){
-		gameBoard = new TreeMap<>();
-		piecesOfSide1 = new ArrayList<>();
-		piecesOfSide2 = new ArrayList<>();
+		gameBoard = HashMap.newHashMap(8);
+		piecesOfSide1 = HashSet.newHashSet(8);
+		piecesOfSide2 = HashSet.newHashSet(8);
 
 		gameBoard.put(Field.of(0,0), RedRobot.get(0));
         gameBoard.put(Field.of(1,0), YellowRobot.get(0));
@@ -51,9 +51,9 @@ public class Board {
 	 * @param board a board which is to be copied
 	 */
 	public Board(Board board) {
-		gameBoard = new TreeMap<>(board.gameBoard);
-		piecesOfSide2 = new ArrayList<>(board.piecesOfSide2);
-		piecesOfSide1 = new ArrayList<>(board.piecesOfSide1);
+		gameBoard = new HashMap<>(board.gameBoard);
+		piecesOfSide2 = new HashSet<>(board.piecesOfSide2);
+		piecesOfSide1 = new HashSet<>(board.piecesOfSide1);
 		status = board.status;
 	}
 
@@ -74,8 +74,8 @@ public class Board {
 		validateMove(move, side);
 		Piece startPiece = gameBoard.remove(move.getStart());
 		Piece endPiece = gameBoard.remove(move.getEnd());
-		List<Piece> pieces = side ? piecesOfSide1 : piecesOfSide2;
-		List<Piece> opponentPieces = side ? piecesOfSide2 : piecesOfSide1;
+		Set<Piece> pieces = side ? piecesOfSide1 : piecesOfSide2;
+		Set<Piece> opponentPieces = side ? piecesOfSide2 : piecesOfSide1;
 
 		if( (startPiece.getSign() == 'B') && (move.getStart().isFormBoard()) && (isEndField(move.getEnd(), side) ) ) {
 			Piece otherStartPiece = EvolvedBlueRobot.get(startPiece.getId());
@@ -119,29 +119,28 @@ public class Board {
 		Field startField = move.getStart();
 		Field endField = move.getEnd();
 
+		//sprawdzenie pola startowego
 		if(startField.isFormBoard()){
 			if (startField.getX() < MIN_X || startField.getX() >= MAX_X) throw new RuntimeException("Ruch ze złego zakresu.");
 			if (startField.getY() < MIN_Y || startField.getY() >= MAX_Y) throw new RuntimeException("Ruch ze złego zakresu.");
 		} else
 			if(gameBoard.containsKey(endField))
 				throw new RuntimeException("Pole zajęte.");
-
 		if(!gameBoard.containsKey(startField)) throw new RuntimeException("Brak pionka na polu startowym.");
-		//--------------------------------------------------------------
-		Piece startPiece = gameBoard.get(startField);
-		Collection<Piece> pieces = side ? piecesOfSide1 : piecesOfSide2;
-		//--------------------------------------------------------------
-		if(!pieces.contains(startPiece)) throw new RuntimeException("Nie twój pionek.");
 
+		//sprawdzenie pionka i ruchu
+		Piece startPiece = gameBoard.get(startField);
+		Set<Piece> pieces = side ? piecesOfSide1 : piecesOfSide2;
+		if(!pieces.contains(startPiece)) throw new RuntimeException("Nie twój pionek.");
 		if(!startPiece.canMove(move, side)) throw new RuntimeException("Ten pionek nie może wykonać takiego ruchu.");
 
+		//sprawdzenie pola końcowego
 		if (!endField.isFormBoard())
 			throw new RuntimeException("Ruch ze złego zakresu.");
 		else {
 			if (endField.getX() < MIN_X || endField.getX() >= MAX_X) throw new RuntimeException("Ruch ze złego zakresu.");
 			if (endField.getY() < MIN_Y || endField.getY() >= MAX_Y) throw new RuntimeException("Ruch ze złego zakresu.");
 		}
-
 		if(gameBoard.containsKey(endField)){
 			Piece endPiece = gameBoard.get(endField);
 			if (pieces.contains(endPiece)) throw new RuntimeException("Nie można zbić własnego pionka.");
@@ -158,29 +157,28 @@ public class Board {
 		Field startField = move.getStart();
 		Field endField = move.getEnd();
 
+		//sprawdzenie pola startowego
 		if(startField.isFormBoard()){
 			if (startField.getX() < MIN_X || startField.getX() >= MAX_X) return false;
 			if (startField.getY() < MIN_Y || startField.getY() >= MAX_Y) return false;
 		} else
 		if(gameBoard.containsKey(endField))
 			return false;
-
 		if(!gameBoard.containsKey(startField)) return false;
-		//--------------------------------------------------------------
+
+		//sprawdzenie pionka i ruchu
 		Piece startPiece = gameBoard.get(startField);
 		Collection<Piece> pieces = side ? piecesOfSide1 : piecesOfSide2;
-		//--------------------------------------------------------------
 		if(!pieces.contains(startPiece)) return false;
-
 		if(!startPiece.canMove(move, side)) return false;
 
+		//sprawdzenie pola końcowego
 		if (!endField.isFormBoard())
 			return false;
 		else {
 			if (endField.getX() < MIN_X || endField.getX() >= MAX_X) return false;
 			if (endField.getY() < MIN_Y || endField.getY() >= MAX_Y) return false;
 		}
-
 		if(gameBoard.containsKey(endField)){
 			Piece endPiece = gameBoard.get(endField);
 			return !pieces.contains(endPiece);
@@ -212,7 +210,7 @@ public class Board {
 		for(Field tField : threateningFields) {
 			if(gameBoard.containsKey(tField)) {
 				Piece tPiece = gameBoard.get(tField);
-				List<Piece> enemyPieces = side ? piecesOfSide2 : piecesOfSide1;
+				Set<Piece> enemyPieces = side ? piecesOfSide2 : piecesOfSide1;
 				if( enemyPieces.contains(tPiece) && tPiece.canMove(new Move(tField, field), side))
 					return true;
 			}
@@ -333,5 +331,65 @@ public class Board {
 	 */
 	public Set<Field> getFields() {
 		return gameBoard.keySet();
+	}
+
+	public Board(char[][] inputArray) {
+		if(inputArray.length != (MAX_Y-MIN_Y)) {
+			throw new RuntimeException("Impossible to create Board from that array.");
+		}
+
+		int pieceCounter = 0;
+		gameBoard = HashMap.newHashMap(8);
+		piecesOfSide1 = HashSet.newHashSet(8);
+		piecesOfSide2 = HashSet.newHashSet(8);
+
+		for (int i = MIN_Y; i < MAX_Y; i++) {
+			if (inputArray[i].length != (MAX_X-MIN_X)) throw new RuntimeException("Impossible to create Board from that array.");
+			for (int j = MIN_X; j < MAX_X; j++) {
+				switch (inputArray[i][j]){
+					case 'b':
+						gameBoard.put(Field.of(j,i), BlueRobot.get(pieceCounter));
+						piecesOfSide2.add(BlueRobot.get(pieceCounter++));
+						break;
+					case 'e':
+						gameBoard.put(Field.of(j,i), EvolvedBlueRobot.get(pieceCounter));
+						piecesOfSide2.add(EvolvedBlueRobot.get(pieceCounter++));
+						break;
+					case 'g':
+						gameBoard.put(Field.of(j,i), GreenRobot.get(pieceCounter));
+						piecesOfSide2.add(GreenRobot.get(pieceCounter++));
+						break;
+					case 'r':
+						gameBoard.put(Field.of(j,i), RedRobot.get(pieceCounter));
+						piecesOfSide2.add(RedRobot.get(pieceCounter++));
+						break;
+					case 'y':
+						gameBoard.put(Field.of(j,i), YellowRobot.get(pieceCounter));
+						piecesOfSide2.add(YellowRobot.get(pieceCounter++));
+						break;
+					case 'B':
+						gameBoard.put(Field.of(j,i), BlueRobot.get(pieceCounter));
+						piecesOfSide1.add(BlueRobot.get(pieceCounter++));
+						break;
+					case 'E':
+						gameBoard.put(Field.of(j,i), EvolvedBlueRobot.get(pieceCounter));
+						piecesOfSide1.add(EvolvedBlueRobot.get(pieceCounter++));
+						break;
+					case 'G':
+						gameBoard.put(Field.of(j,i), GreenRobot.get(pieceCounter));
+						piecesOfSide1.add(GreenRobot.get(pieceCounter++));
+						break;
+					case 'R':
+						gameBoard.put(Field.of(j,i), RedRobot.get(pieceCounter));
+						piecesOfSide1.add(RedRobot.get(pieceCounter++));
+						break;
+					case 'Y':
+						gameBoard.put(Field.of(j,i), YellowRobot.get(pieceCounter));
+						piecesOfSide1.add(YellowRobot.get(pieceCounter++));
+						break;
+				}
+			}
+		}
+
 	}
 }

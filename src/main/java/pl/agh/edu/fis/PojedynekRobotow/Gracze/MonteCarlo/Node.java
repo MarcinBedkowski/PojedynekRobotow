@@ -4,6 +4,7 @@ import pl.agh.edu.fis.PojedynekRobotow.Plansza.Board;
 import pl.agh.edu.fis.PojedynekRobotow.Plansza.Move;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 
@@ -17,7 +18,7 @@ public class Node implements Comparable<Node> {
 	private Move lastMove;
 	private int winCount;
 	private int visitCount;
-	private final boolean side1; //A zatem side1 oznacza gracza który BĘDZIE wykonywał ruch
+	private final boolean side1;
 
 	/**
 	 * Creates a root node for the search tree.
@@ -51,6 +52,10 @@ public class Node implements Comparable<Node> {
 		visitCount = 0;
 		winCount = 0;
 		parent = null;
+	}
+
+	public Node findBestNodeWithUCT(){
+		return Collections.max(getChildren());
 	}
 
 	/**
@@ -160,6 +165,8 @@ public class Node implements Comparable<Node> {
 		out.append(visitCount);
 		out.append("\nWC=");
 		out.append(winCount);
+		out.append("\nUCT=");
+		out.append(UCT.uctValue(visitCount, winCount, visitCount));
 		out.append('\n');
 		out.append(boardImage.toString());
 		out.append('\n');

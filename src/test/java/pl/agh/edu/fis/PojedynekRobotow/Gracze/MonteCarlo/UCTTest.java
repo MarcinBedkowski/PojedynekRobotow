@@ -5,11 +5,20 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class UCTTest {
+	@Test
+	void testUctValueNewNode(){
+		double expected = Double.MAX_VALUE;
+
+		assertEquals(expected,UCT.uctValue(1,0,0));
+	}
 
 	@Test
-	void uctValue() {
-		System.out.println(UCT.uctValue(2,1,1));
-		System.out.println(Double.compare(1,2));
+	void testUCTValue(){
+		int parentVisitCount=100;
+		int winCount=1;
+		int visitCount=2;
+		double expected = (double)winCount/visitCount+Math.sqrt(2*Math.log(parentVisitCount)/visitCount);
+		assertEquals(expected,UCT.uctValue(parentVisitCount,winCount,visitCount));
 	}
 
 }

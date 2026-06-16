@@ -2,7 +2,6 @@ package pl.agh.edu.fis.PojedynekRobotow.Gracze;
 
 import pl.agh.edu.fis.PojedynekRobotow.Gracze.MonteCarlo.Node;
 import pl.agh.edu.fis.PojedynekRobotow.Gracze.MonteCarlo.Tree;
-import pl.agh.edu.fis.PojedynekRobotow.Gracze.MonteCarlo.UCT;
 import pl.agh.edu.fis.PojedynekRobotow.Plansza.Board;
 import pl.agh.edu.fis.PojedynekRobotow.Plansza.BoardStatus;
 import pl.agh.edu.fis.PojedynekRobotow.Plansza.Move;
@@ -14,13 +13,21 @@ import java.util.Random;
  * Represents a computer-controlled player. The bot uses the Monte Carlo Tree Search algorithm.
  */
 public class Bot extends Player {
+	private long moveTime;
 	/**
 	 * Creates a bot playing on the selected side of the board.
 	 * @param side1 true if the bot plays on side 1, false otherwise
 	 */
 	public Bot(boolean side1) {
 		super(side1);
+		moveTime=3_000;
 	}
+
+	public Bot(boolean side1,long time) {
+		super(side1);
+		moveTime=time;
+	}
+
 
 	/**
 	 * Calculates and returns the best move for the current board state.
@@ -29,7 +36,7 @@ public class Bot extends Player {
 	 */
 	@Override
 	public Move getMove(Board board){
-		long end = System.currentTimeMillis() + 3_000;
+		long end = System.currentTimeMillis() + moveTime;
 		int iter = 0;
 
 		Tree monteTree = new Tree(board, isSide1());
@@ -64,7 +71,7 @@ public class Bot extends Player {
 	private Node selectPromisingNode(Node parentNode){
 		Node node = parentNode;
 		while(!node.getChildren().isEmpty()){
-			node = UCT.findBestNodeWithUCT(node);
+			node = node.findBestNodeWithUCT();
 		}
 		return node;
 	}
@@ -148,5 +155,13 @@ public class Bot extends Player {
 		}
 
 		return mostPopular;
+	}
+
+	public void setMoveTime(long moveTime) {
+		this.moveTime = moveTime;
+	}
+
+	public long getMoveTime() {
+		return moveTime;
 	}
 }

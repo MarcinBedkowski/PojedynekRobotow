@@ -32,7 +32,7 @@ public class Game extends Application {
     private boolean turn;
     Stage globalStage; //serce mnie boli, kiedy na to patrzę.
     boolean botPresent;
-    private final ExecutorService threadExecutor = Executors.newSingleThreadExecutor();
+    private ExecutorService threadExecutor;
 
     /**
      * Executes the specified move and updates the game state.
@@ -50,6 +50,11 @@ public class Game extends Application {
                     Platform.runLater(() -> {
                         board.performMove(botMove, !turn);
                         prepareBoard(board);
+                        if(board.getStatus() != BoardStatus.IN_PROGRESS){
+                            gameView.showWinDialog(!turn);
+                            menu = new MenuView(globalStage);
+                            attachEventsManu();
+                        }
                     });
                 });
 
@@ -94,12 +99,15 @@ public class Game extends Application {
      * Attaches click handlers to all board fields.
      */
     public void attachEventsGame() {
+        threadExecutor = Executors.newSingleThreadExecutor();
         FieldButton button;
 
         for (Node node : gameView.getBoardView().getChildren()) {
             button = (FieldButton) node;
             button.setOnAction(e-> handleBoardClick(e));
         }
+
+        globalStage.setOnCloseRequest((e)->threadExecutor.shutdown());
     }
 
     /**
@@ -135,9 +143,7 @@ public class Game extends Application {
                     }
                 }
             }
-        } else if(false){
-            //ewentualne przeklikiwanie
-        }else {
+        } else {
             selectedPiece = board.pieceOnField(gameView.getSelectedButton().getField());
 
             if (selectedPiece.equals(piece)) {

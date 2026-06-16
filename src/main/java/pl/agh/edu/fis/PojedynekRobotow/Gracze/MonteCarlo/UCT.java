@@ -19,8 +19,4 @@ public class UCT {
 		}
 		return ((double) nodeWinScore/(double) nodeVisit) + Math.sqrt(2*Math.log(totalVisit) / (double) nodeVisit);
 	}
-
-	public static Node findBestNodeWithUCT(Node node){
-		return Collections.max(node.getChildren());
-	}
 }
