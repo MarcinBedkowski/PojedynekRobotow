@@ -53,6 +53,25 @@ public class GreenRobot implements Piece {
 
     }
 
+    public static GreenRobot getFirst(){
+        if(instances[0]==null){
+            if(instances[1]!=null)
+                instances[0]=new GreenRobot(instances[1].id-1);
+            else
+                instances[0]=new GreenRobot(0);
+        }
+        return instances[0];
+    }
+
+    public static GreenRobot getSecond(){
+        if(instances[1]==null){
+            if(instances[0]!=null)
+                instances[1]=new GreenRobot(instances[0].id+1);
+            else
+                instances[1]=new GreenRobot(1);
+        }
+        return instances[1];
+    }
     /**
      * Returns the sign of a robot.
      * @return 'G''

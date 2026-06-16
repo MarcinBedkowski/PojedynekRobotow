@@ -53,6 +53,26 @@ public class EvolvedBlueRobot implements Piece {
 
     }
 
+    public static EvolvedBlueRobot getFirst(){
+        if(instances[0]==null){
+            if(instances[1]!=null)
+                instances[0]=new EvolvedBlueRobot(instances[1].id-1);
+            else
+                instances[0]=new EvolvedBlueRobot(0);
+        }
+        return instances[0];
+    }
+
+    public static EvolvedBlueRobot getSecond(){
+        if(instances[1]==null){
+            if(instances[0]!=null)
+                instances[1]=new EvolvedBlueRobot(instances[0].id+1);
+            else
+                instances[1]=new EvolvedBlueRobot(1);
+        }
+        return instances[1];
+    }
+
     /**
      * Returns the sign of a robot.
      * @return 'E'

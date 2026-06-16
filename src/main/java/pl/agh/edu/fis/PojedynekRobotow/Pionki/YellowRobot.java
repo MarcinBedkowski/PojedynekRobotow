@@ -53,6 +53,26 @@ public class YellowRobot implements Piece {
 
     }
 
+    public static YellowRobot getFirst(){
+        if(instances[0]==null){
+            if(instances[1]!=null)
+                instances[0]=new YellowRobot(instances[1].id-1);
+            else
+                instances[0]=new YellowRobot(0);
+        }
+        return instances[0];
+    }
+
+    public static YellowRobot getSecond(){
+        if(instances[1]==null){
+            if(instances[0]!=null)
+                instances[1]=new YellowRobot(instances[0].id+1);
+            else
+                instances[1]=new YellowRobot(1);
+        }
+        return instances[1];
+    }
+
     /**
      * Returns the sign of a robot.
      * @return 'Y'

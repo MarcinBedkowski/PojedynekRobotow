@@ -51,6 +51,26 @@ public class BlueRobot implements Piece {
 
     }
 
+    public static BlueRobot getFirst(){
+        if(instances[0]==null){
+            if(instances[1]!=null)
+                instances[0]=new BlueRobot(instances[1].id-1);
+            else
+                instances[0]=new BlueRobot(0);
+        }
+        return instances[0];
+    }
+
+    public static BlueRobot getSecond(){
+        if(instances[1]==null){
+            if(instances[0]!=null)
+                instances[1]=new BlueRobot(instances[0].id+1);
+            else
+                instances[1]=new BlueRobot(1);
+        }
+        return instances[1];
+    }
+
     /**
      * Returns the sign of a robot.
      * @return 'B'

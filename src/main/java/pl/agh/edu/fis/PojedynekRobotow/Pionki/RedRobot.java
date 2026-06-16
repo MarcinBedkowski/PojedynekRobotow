@@ -53,6 +53,26 @@ public class RedRobot implements Piece {
 
 	}
 
+    public static RedRobot getFirst(){
+        if(instances[0]==null){
+            if(instances[1]!=null)
+                instances[0]=new RedRobot(instances[1].id-1);
+            else
+                instances[0]=new RedRobot(0);
+        }
+        return instances[0];
+    }
+
+    public static RedRobot getSecond(){
+        if(instances[1]==null){
+            if(instances[0]!=null)
+                instances[1]=new RedRobot(instances[0].id+1);
+            else
+                instances[1]=new RedRobot(1);
+        }
+        return instances[1];
+    }
+
     /**
      * Returns the sign of a robot.
      * @return 'R'
