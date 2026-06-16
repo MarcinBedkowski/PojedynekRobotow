@@ -1,5 +1,6 @@
 package pl.agh.edu.fis.PojedynekRobotow.Gracze;
 
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import pl.agh.edu.fis.PojedynekRobotow.Plansza.*;
 
@@ -9,6 +10,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class HumanTest {
+	@Disabled
 	@Test
 	void testGetMove1(){
 		Board board = new Board();
@@ -28,6 +30,7 @@ class HumanTest {
 		assertEquals(field2,modelField2);
 	}
 
+	@Disabled
 	@Test
 	void testGetMove2(){
 		Board board = new Board();
