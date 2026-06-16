@@ -152,6 +152,16 @@ public class Game extends Application {
 
             if (selectedPiece.equals(piece)) {
                 prepareBoard(board);
+            }else if(board.isSide1(selectedPiece)==board.isSide1(piece)){
+                prepareBoard(board);
+                gameView.setSelectedButton(button);
+                GameView.paintButton(board, button, Color.rgb(244,244,200), 100);
+                for (Move move : field.getPossibleMoves()) {
+                    if (board.checkMove(move, turn)) {
+                        nextButton = gameView.getButton(move.getEnd());
+                        GameView.paintButton(board, nextButton, Color.rgb(236,236,236), 100);
+                    }
+                }
             } else {
                 Move move = new Move(gameView.getSelectedButton().getField(), field);
                 playOut(move);
@@ -206,6 +216,16 @@ public class Game extends Application {
             selectedPiece = board.pieceOnField(gameView.getSelectedButton().getField());
             if (selectedPiece.equals(piece)) {
                 prepareBoard(board);
+            } else if (board.isSide1(selectedPiece)==board.isSide1(piece)) {
+                prepareBoard(board);
+                gameView.setSelectedButton(button);
+                GameView.paintButton(board, button, Color.rgb(244,244,200), 50);
+                for (Node node : gameView.getBoardView().getChildren()) {
+                    nextButton = (FieldButton) node;
+                    if (board.pieceOnField(nextButton.getField()) == null){
+                        GameView.paintButton(board, nextButton, Color.rgb(236,236,236), 100);
+                    }
+                }
             }
 
         }
