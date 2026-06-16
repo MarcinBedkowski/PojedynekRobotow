@@ -18,7 +18,6 @@ import pl.agh.edu.fis.PojedynekRobotow.Plansza.Move;
 
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
-import java.util.concurrent.Future;
 
 public class Game extends Application {
 //    private static Game instance;
@@ -29,7 +28,7 @@ public class Game extends Application {
     private boolean turn;
     Stage globalStage; //serce mnie boli, kiedy na to patrzę.
     boolean botPresent;
-    private final ExecutorService threadExecutor = Executors.newSingleThreadExecutor();
+    private ExecutorService threadExecutor;
 
     public void playOut(Move move){
         try {
@@ -43,6 +42,11 @@ public class Game extends Application {
                     Platform.runLater(() -> {
                         board.performMove(botMove, !turn);
                         prepareBoard(board);
+                        if(board.getStatus() != BoardStatus.IN_PROGRESS){
+                            gameView.showWinDialog(!turn);
+                            menu = new MenuView(globalStage);
+                            attachEventsManu();
+                        }
                     });
                 });
 
@@ -76,6 +80,7 @@ public class Game extends Application {
     }
 
     public void attachEventsGame() {
+        threadExecutor = Executors.newSingleThreadExecutor();
         FieldButton button;
 
         for (Node node : gameView.getBoardView().getChildren()) {
