@@ -17,20 +17,20 @@ class EvolvedBlueRobotTest {
 
 	@BeforeEach
 	void setUp() {
-		evolvedBlueRobot1 = EvolvedBlueRobot.get(1);
-		evolvedBlueRobot2 = EvolvedBlueRobot.get(2);
+		evolvedBlueRobot1 = EvolvedBlueRobot.get(0);
+		evolvedBlueRobot2 = EvolvedBlueRobot.get(1);
 	}
 
 	@Test
 	void testGetWithBadId() {
-		assertThrows(RuntimeException.class, ()->{EvolvedBlueRobot evolvedBlueRobot = EvolvedBlueRobot.get(0);});
+		assertThrows(RuntimeException.class, ()->{EvolvedBlueRobot evolvedBlueRobot = EvolvedBlueRobot.get(-1);});
 		assertThrows(RuntimeException.class, ()->{EvolvedBlueRobot evolvedBlueRobot = EvolvedBlueRobot.get(3);});
 	}
 
 	@Test
 	void testGetReturnsSameInstance() {
-		EvolvedBlueRobot evolvedBlueRobot3 = EvolvedBlueRobot.get(1);
-		EvolvedBlueRobot evolvedBlueRobot4 = EvolvedBlueRobot.get(2);
+		EvolvedBlueRobot evolvedBlueRobot3 = EvolvedBlueRobot.get(0);
+		EvolvedBlueRobot evolvedBlueRobot4 = EvolvedBlueRobot.get(1);
 
 		assertSame(evolvedBlueRobot1, evolvedBlueRobot3);
 		assertSame(evolvedBlueRobot2, evolvedBlueRobot4);
@@ -44,11 +44,11 @@ class EvolvedBlueRobotTest {
 
 	@Test
 	void testGetId() {
-		EvolvedBlueRobot evolvedBlueRobot3 = EvolvedBlueRobot.get(1);
+		EvolvedBlueRobot evolvedBlueRobot3 = EvolvedBlueRobot.get(0);
 
-		assertEquals(1, evolvedBlueRobot3.getId());
-		assertEquals(1, evolvedBlueRobot1.getId());
-		assertEquals(2, evolvedBlueRobot2.getId());
+		assertEquals(0, evolvedBlueRobot3.getId());
+		assertEquals(0, evolvedBlueRobot1.getId());
+		assertEquals(1, evolvedBlueRobot2.getId());
 	}
 
 	@Test

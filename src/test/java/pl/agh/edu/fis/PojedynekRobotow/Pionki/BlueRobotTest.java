@@ -15,20 +15,20 @@ class BlueRobotTest {
 
 	@BeforeEach
 	void setUp() {
-		blueRobot1 = BlueRobot.get(1);
-		blueRobot2 = BlueRobot.get(2);
+		blueRobot1 = BlueRobot.get(0);
+		blueRobot2 = BlueRobot.get(1);
 	}
 
 	@Test
 	void testGetWithBadId() {
 		assertThrows(RuntimeException.class, ()->{BlueRobot blueRobot3 = BlueRobot.get(3);});
-		assertThrows(RuntimeException.class, ()->{BlueRobot blueRobot3 = BlueRobot.get(0);});
+		assertThrows(RuntimeException.class, ()->{BlueRobot blueRobot3 = BlueRobot.get(-1);});
 	}
 
 	@Test
 	void testGetReturnsSameInstance() {
-		BlueRobot blueRobot3 = BlueRobot.get(1);
-		BlueRobot blueRobot4 = BlueRobot.get(2);
+		BlueRobot blueRobot3 = BlueRobot.get(0);
+		BlueRobot blueRobot4 = BlueRobot.get(1);
 
 		assertSame(blueRobot3, blueRobot1);
 		assertSame(blueRobot4, blueRobot2);
@@ -42,11 +42,11 @@ class BlueRobotTest {
 
 	@Test
 	void testGetId() {
-		BlueRobot blueRobot3 = BlueRobot.get(1);
+		BlueRobot blueRobot3 = BlueRobot.get(0);
 
-		assertEquals(1, blueRobot3.getId());
-		assertEquals(1, blueRobot1.getId());
-		assertEquals(2, blueRobot2.getId());
+		assertEquals(0, blueRobot3.getId());
+		assertEquals(0, blueRobot1.getId());
+		assertEquals(1, blueRobot2.getId());
 	}
 
 	@Test

@@ -13,20 +13,20 @@ class GreenRobotTest {
 
 	@BeforeEach
 	void setUp() {
-		greenRobot1 = GreenRobot.get(1);
-		greenRobot2 = GreenRobot.get(2);
+		greenRobot1 = GreenRobot.get(0);
+		greenRobot2 = GreenRobot.get(1);
 	}
 
 	@Test
 	void testGetWithBadId() {
-		assertThrows(RuntimeException.class, ()->{GreenRobot greenRobot = GreenRobot.get(0);});
+		assertThrows(RuntimeException.class, ()->{GreenRobot greenRobot = GreenRobot.get(-1);});
 		assertThrows(RuntimeException.class, ()->{GreenRobot greenRobot = GreenRobot.get(3);});
 	}
 
 	@Test
 	void testGetReturnsSameInstance() {
-		GreenRobot greenRobot3 = GreenRobot.get(1);
-		GreenRobot greenRobot4 = GreenRobot.get(2);
+		GreenRobot greenRobot3 = GreenRobot.get(0);
+		GreenRobot greenRobot4 = GreenRobot.get(1);
 
 		assertSame(greenRobot1, greenRobot3);
 		assertSame(greenRobot2, greenRobot4);
@@ -40,11 +40,11 @@ class GreenRobotTest {
 
 	@Test
 	void testGetId() {
-		GreenRobot greenRobot3 = GreenRobot.get(1);
+		GreenRobot greenRobot3 = GreenRobot.get(0);
 
-		assertEquals(1, greenRobot3.getId());
-		assertEquals(1, greenRobot1.getId());
-		assertEquals(2, greenRobot2.getId());
+		assertEquals(0, greenRobot3.getId());
+		assertEquals(0, greenRobot1.getId());
+		assertEquals(1, greenRobot2.getId());
 	}
 
 	@Test
