@@ -2,22 +2,28 @@
     -fx-padding: 20;
     -fx-alignment: center;
     -fx-spacing: 10;
-    -fx-font-family: "Verdana";
-    -fx-font-size: 30px;
+    -fx-font-family: "American Captain";
+    -fx-font-size: 40px;
     -fx-pref-width: 300;
     -fx-pref-height: 400;
     -fx-background-color: linear-gradient(to bottom, #1a1a1a, #2f2f2f);
     -fx-background-image: url("tlomenu.png");
 }
 
+@font-face {
+    font-family: "American Captain";
+    src: url("American Captain.ttf");
+}
+
+
 .title {
-    -fx-text-fill: #a7a499;
-    -fx-font-size: 24px;
+    -fx-text-fill: #d8d8d8;
+    -fx-font-size: 26px;
     -fx-font-weight: bold;
 }
 
 .label {
-    -fx-font-size: 20px;
+    -fx-font-size: 26px;
     -fx-font-weight: bold;
 }
 

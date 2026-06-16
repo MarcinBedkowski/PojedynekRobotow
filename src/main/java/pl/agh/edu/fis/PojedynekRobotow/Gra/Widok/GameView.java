@@ -4,6 +4,8 @@ import javafx.geometry.Insets;
 import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.image.Image;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
@@ -93,10 +95,12 @@ public class GameView {
 		Alert winAlert = new Alert(Alert.AlertType.INFORMATION);
 		winAlert.setTitle("Koniec gry");
 		winAlert.setHeaderText(null);
-		winAlert.setContentText(turn ? "Wygrywa gracz dolny." : "Wygrywa gracz górny.");
+		winAlert.setContentText("K o n i e c    g r y\n"+ (turn ? "W y g r y w a    g r a c z    d o l n y ." : "W y g r y w a    g r a c z    g ó r n y ."));
 
 		winAlert.getDialogPane().getStylesheets().add(getClass().getResource("game.css").toExternalForm());
 		winAlert.getDialogPane().getStyleClass().add("win-dialog");
+		Button okButton = (Button) winAlert.getDialogPane().lookupButton(ButtonType.OK);
+		okButton.setText("Powrót do menu");
 
 		winAlert.showAndWait();
 	}
@@ -123,7 +127,7 @@ public class GameView {
 				button = new FieldButton(field.getX(), field.getY());
 				button.getStyleClass().add("captured-field");
 				button.setMinSize(50,50);
-				paintButton(board, button, Color.LIGHTGRAY, 50);
+				paintButton(board, button, Color.rgb(179,179,179), 50);
 				if(board.isSide1(board.pieceOnField(field))) {
 					bottomPieces.getChildren().add(button);
 				} else {
@@ -134,7 +138,7 @@ public class GameView {
 
 		for(Node node : boardView.getChildren()){
 			button = (FieldButton) node;
-			paintButton(board, button, Color.LIGHTGRAY, 100);
+			paintButton(board, button, Color.rgb(179,179,179), 100);
 		}
 	}
 

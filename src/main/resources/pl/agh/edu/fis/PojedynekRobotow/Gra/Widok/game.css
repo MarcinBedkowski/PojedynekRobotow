@@ -5,6 +5,11 @@
     -fx-pref-height: 600;
 }
 
+@font-face {
+    font-family: "American Captain";
+    src: url("American Captain.ttf");
+}
+
 .board {
     -fx-hgap: 4;
     -fx-vgap: 4;
@@ -49,7 +54,7 @@
 
 .field {
 
-    -fx-border-color: #666666;
+    -fx-border-color: #515151;
     -fx-border-width: 1;
 
     -fx-font-size: 18px;
@@ -62,7 +67,7 @@
 }
 
 .field:hover {
-    -fx-effect: dropshadow(gaussian, yellow, 10, 0.5, 0, 0);
+    -fx-effect: dropshadow(gaussian, #b1b100, 10, 0.5, 0, 0);
 }
 
 .board-field {
@@ -92,6 +97,7 @@
 }
 
 .win-dialog .content.label {
+    -fx-font-family: "American Captain";
     -fx-text-fill: gold;
     -fx-font-size: 18px;
     -fx-font-weight: bold;
