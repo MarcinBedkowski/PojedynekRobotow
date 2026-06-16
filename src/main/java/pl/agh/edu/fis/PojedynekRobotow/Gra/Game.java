@@ -50,7 +50,7 @@ public class Game extends Application {
                         board.performMove(botMove, !turn);
                         prepareBoard(board);
                         if(board.getStatus() != BoardStatus.IN_PROGRESS){
-                            gameView.showWinDialog(!turn);
+                            gameView.showWinDialog(board.getStatus()==BoardStatus.SIDE1);
                             menu = new MenuView(globalStage);
                             attachEventsManu();
                         }
@@ -67,7 +67,7 @@ public class Game extends Application {
 
 
         if(board.getStatus() != BoardStatus.IN_PROGRESS){
-            gameView.showWinDialog(!turn);
+            gameView.showWinDialog(board.getStatus()==BoardStatus.SIDE1);
             menu = new MenuView(globalStage);
             attachEventsManu();
         }
