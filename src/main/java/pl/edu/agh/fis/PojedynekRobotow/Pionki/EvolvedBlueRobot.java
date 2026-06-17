@@ -23,8 +23,8 @@ public class EvolvedBlueRobot implements Piece {
     private EvolvedBlueRobot(int id){
         this.id=id;
         this.sign='E';
-        this.imageStyle = "./src/main/resources/pl/agh/edu/fis/PojedynekRobotow/Gra/Widok/evolvedblue.png";
-        this.imageStyleRev = "./src/main/resources/pl/agh/edu/fis/PojedynekRobotow/Gra/Widok/evolvedbluerev.png";
+        this.imageStyle = "./src/main/resources/pl/edu/agh/fis/PojedynekRobotow/Gra/Widok/evolvedblue.png";
+        this.imageStyleRev = "./src/main/resources/pl/edu/agh/fis/PojedynekRobotow/Gra/Widok/evolvedbluerev.png";
     }
 
     /**
