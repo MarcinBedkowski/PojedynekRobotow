@@ -10,7 +10,7 @@
     -fx-background-image: url("tlomenu.png");
     -fx-background-repeat: no-repeat;
     -fx-background-position: center;
-    -fx-background-size: contain;
+    -fx-background-size: cover;
 }
 
 .title {
