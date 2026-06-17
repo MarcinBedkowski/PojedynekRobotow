@@ -212,6 +212,7 @@ public class Game extends Application {
         bot = null;
         gameView = new GameView(globalStage, board);
         botPresent = false;
+        botThinks=false;
         attachEventsGame();
     }
 
