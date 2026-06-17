@@ -8,6 +8,9 @@
     -fx-pref-height: 400;
     -fx-background-color: linear-gradient(to bottom, #1a1a1a, #2f2f2f);
     -fx-background-image: url("tlomenu.png");
+    -fx-background-repeat: no-repeat;
+    -fx-background-position: center;
+    -fx-background-size: contain;
 }
 
 .title {
