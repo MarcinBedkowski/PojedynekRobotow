@@ -190,15 +190,15 @@ class BoardTest {
 
 //	impossible to pass(right now)
 
-//	@Test
-//	void testCreateFromArray() {
-//		Board board = Board.createBoardFromArray(new char[][]{
-//				{'r', 'y', 'g'},
-//				{'_', 'b', '_'},
-//				{'_', 'B', '_'},
-//				{'G', 'Y', 'R'}
-//		});
-//		Board expectedBoard=new Board();
-//		assertEquals(expectedBoard.toString(),board.toString());
-//	}
+	@Test
+	void testCreateFromArray() {
+		Board board = new Board(new char[][]{
+				{'r', 'y', 'g'},
+				{'_', 'b', '_'},
+				{'_', 'B', '_'},
+				{'G', 'Y', 'R'}
+		});
+		Board expectedBoard=new Board();
+		assertEquals(expectedBoard.toString(),board.toString());
+	}
 }

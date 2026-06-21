@@ -336,6 +336,8 @@ public class Board {
 	/**
 	 * Creates board from two-dimensional array of chars. This creator should be used only in tests as its usage can lead to many problems.
 	 * It's possible to create invalid board using this constructor.
+	 * It's impossible to create board with two pieces of the same kind on one side.
+	 * There is no way of indicating that there are any captured pieces.
 	 * @param inputArray two-dimensional array of chars representing board, in example:
 	 *                  {
 	 * 				    {'r', 'y', 'g'},
@@ -346,7 +348,6 @@ public class Board {
 	 * 			        b,g,r,y,e - robots of upper side
 	 * 			        B,G,R,Y,E - robots of bottom size
 	 * 			        any unknown sign is interpreted as empty field
-	 * 			        there is no way of indicating that there are any captured pieces.
 	 */
 	public Board(char[][] inputArray) {
 		if(inputArray.length != (MAX_Y-MIN_Y)) {
